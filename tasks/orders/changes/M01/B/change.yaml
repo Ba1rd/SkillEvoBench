@@ -1,0 +1,14 @@
+id: "orders-M01-B"
+family: "orders"
+kind: "M01"
+label: "数据变化"
+split: "heldout"
+path: "tasks/orders/changes/M01/B"
+baseline: "orders-base"
+inputs: ["orders.csv", "refunds.csv"]
+skill: "tasks/orders/skill"
+answer: "tasks/orders/changes/M01/B/oracle/expected.json"
+grader: "json"
+before: "B017 订单金额为 6300 分。"
+after: "B017 订单金额更正为 14300 分。"
+invariants: ["所有计算和排名只计入 status 为 paid 的订单。", "净额等于订单金额减去其全部退款。", "按净额降序、订单号升序取前两名。", "对入选订单的净额合计收取一次 2.5% 的手续费，四舍五入到整数分（恰好半分时向上取整）。"]

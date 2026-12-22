@@ -1,0 +1,14 @@
+id: "reconcile-base"
+family: "reconcile"
+kind: "base"
+label: "原始任务"
+split: "baseline"
+path: "tasks/reconcile/baseline"
+baseline: "reconcile-base"
+inputs: ["ledger.csv", "controls.csv"]
+skill: "tasks/reconcile/skill"
+answer: "tasks/reconcile/baseline/oracle/expected.json"
+grader: "json"
+before: "季度台账导出后有空白。"
+after: "按门店季度合计恢复已过账的缺项。"
+invariants: ["仅处理已过账门店", "季度合计等于三个月净额之和", "金额为整数元"]

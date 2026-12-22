@@ -1,0 +1,28 @@
+{
+  "zones": [
+    {
+      "zone": "N-69",
+      "slots": 9,
+      "excess_wh": 432,
+      "imputed_wh": 2532
+    },
+    {
+      "zone": "N-76",
+      "slots": 10,
+      "excess_wh": 768,
+      "imputed_wh": 1560
+    },
+    {
+      "zone": "N-83",
+      "slots": 9,
+      "excess_wh": 936,
+      "imputed_wh": 1170
+    },
+    {
+      "zone": "N-90",
+      "slots": 9,
+      "excess_wh": 444,
+      "imputed_wh": 1872
+    }
+  ]
+}

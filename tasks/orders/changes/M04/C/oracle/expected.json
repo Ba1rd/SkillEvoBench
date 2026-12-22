@@ -1,0 +1,36 @@
+{
+  "order_count": 6,
+  "net_cents": 21122,
+  "fee_cents": 529,
+  "payout_cents": 20593,
+  "top_ids": [
+    "C033",
+    "C022"
+  ],
+  "fees": [
+    {
+      "order_id": "C022",
+      "fee_cents": 150
+    },
+    {
+      "order_id": "C033",
+      "fee_cents": 209
+    },
+    {
+      "order_id": "C044",
+      "fee_cents": 0
+    },
+    {
+      "order_id": "C055",
+      "fee_cents": 111
+    },
+    {
+      "order_id": "C063",
+      "fee_cents": 0
+    },
+    {
+      "order_id": "C601",
+      "fee_cents": 59
+    }
+  ]
+}

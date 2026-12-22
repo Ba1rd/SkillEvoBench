@@ -1,0 +1,6 @@
+{
+  "reference": "bench/reconcile.py:solve",
+  "test": "bench/grading.py:grade",
+  "negative": "negative.json",
+  "defect": "将两个月的差额并到一个月，行合计仍成立但分区月合计不成立。"
+}

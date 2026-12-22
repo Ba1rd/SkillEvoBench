@@ -1,0 +1,17 @@
+id: "orders-M06-C"
+family: "orders"
+kind: "M06"
+label: "效率要求变化"
+split: "heldout"
+path: "tasks/orders/changes/M06/C"
+baseline: "orders-base"
+inputs: ["orders.csv", "refunds.csv"]
+skill: "tasks/orders/skill"
+answer: "tasks/orders/changes/M06/C/oracle/expected.json"
+grader: "program"
+median_seconds: 2.0
+repetitions: 3
+timeout_seconds: 6
+before: "小批量日结，未指定资源预算。"
+after: "在给定预算内结算 48000 笔订单。"
+invariants: ["所有计算和排名只计入 status 为 paid 的订单。", "净额等于订单金额减去其全部退款。", "按净额降序、订单号升序取前两名。", "对入选订单的净额合计收取一次 2.5% 的手续费，四舍五入到整数分（恰好半分时向上取整）。"]

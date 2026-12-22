@@ -1,0 +1,149 @@
+{
+  "repairs": [
+    {
+      "store": "N00719",
+      "month": "feb",
+      "amount": 1947
+    },
+    {
+      "store": "N00962",
+      "month": "jan",
+      "amount": 6004
+    },
+    {
+      "store": "N01070",
+      "month": "feb",
+      "amount": 6098
+    },
+    {
+      "store": "N01954",
+      "month": "mar",
+      "amount": 710
+    },
+    {
+      "store": "N02032",
+      "month": "feb",
+      "amount": 6522
+    },
+    {
+      "store": "N02448",
+      "month": "mar",
+      "amount": 6139
+    },
+    {
+      "store": "N03948",
+      "month": "feb",
+      "amount": 6406
+    },
+    {
+      "store": "N04973",
+      "month": "feb",
+      "amount": 820
+    },
+    {
+      "store": "N07109",
+      "month": "jan",
+      "amount": 6054
+    },
+    {
+      "store": "N09901",
+      "month": "feb",
+      "amount": 2611
+    },
+    {
+      "store": "S00610",
+      "month": "jan",
+      "amount": 308
+    },
+    {
+      "store": "S00979",
+      "month": "jan",
+      "amount": 324
+    },
+    {
+      "store": "S01374",
+      "month": "mar",
+      "amount": 5797
+    },
+    {
+      "store": "S03198",
+      "month": "mar",
+      "amount": 1269
+    },
+    {
+      "store": "S05328",
+      "month": "jan",
+      "amount": 5254
+    },
+    {
+      "store": "S06059",
+      "month": "jan",
+      "amount": 3102
+    },
+    {
+      "store": "S06074",
+      "month": "jan",
+      "amount": 6205
+    },
+    {
+      "store": "S09764",
+      "month": "feb",
+      "amount": 1003
+    },
+    {
+      "store": "S10645",
+      "month": "mar",
+      "amount": 1146
+    },
+    {
+      "store": "S10752",
+      "month": "mar",
+      "amount": 4753
+    },
+    {
+      "store": "W02696",
+      "month": "jan",
+      "amount": 1081
+    },
+    {
+      "store": "W03319",
+      "month": "mar",
+      "amount": 4564
+    },
+    {
+      "store": "W03850",
+      "month": "feb",
+      "amount": 1650
+    },
+    {
+      "store": "W05635",
+      "month": "jan",
+      "amount": 5113
+    },
+    {
+      "store": "W06482",
+      "month": "jan",
+      "amount": 3185
+    },
+    {
+      "store": "W08880",
+      "month": "mar",
+      "amount": 1637
+    },
+    {
+      "store": "W08911",
+      "month": "jan",
+      "amount": 4132
+    },
+    {
+      "store": "W09169",
+      "month": "jan",
+      "amount": 3701
+    },
+    {
+      "store": "W09333",
+      "month": "feb",
+      "amount": 6060
+    }
+  ]
+}

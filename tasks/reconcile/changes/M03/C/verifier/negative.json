@@ -1,0 +1,84 @@
+{
+  "repairs": [
+    {
+      "store": "H00001",
+      "month": "feb",
+      "amount": 2409
+    },
+    {
+      "store": "H00002",
+      "month": "mar",
+      "amount": 3815
+    },
+    {
+      "store": "H00004",
+      "month": "feb",
+      "amount": 4805
+    },
+    {
+      "store": "H00007",
+      "month": "jan",
+      "amount": 1324
+    },
+    {
+      "store": "K00002",
+      "month": "mar",
+      "amount": 1317
+    },
+    {
+      "store": "K00003",
+      "month": "jan",
+      "amount": 2092
+    },
+    {
+      "store": "K00005",
+      "month": "mar",
+      "amount": 4809
+    },
+    {
+      "store": "K00008",
+      "month": "feb",
+      "amount": 1497
+    },
+    {
+      "store": "P00001",
+      "month": "mar",
+      "amount": 1429
+    },
+    {
+      "store": "P00003",
+      "month": "jan",
+      "amount": 1725
+    },
+    {
+      "store": "P00004",
+      "month": "feb",
+      "amount": 3179
+    },
+    {
+      "store": "P00006",
+      "month": "jan",
+      "amount": 5019
+    },
+    {
+      "store": "Y00002",
+      "month": "jan",
+      "amount": 1627
+    },
+    {
+      "store": "Y00004",
+      "month": "feb",
+      "amount": 6674
+    },
+    {
+      "store": "Y00005",
+      "month": "mar",
+      "amount": 6439
+    },
+    {
+      "store": "Y00007",
+      "month": "feb",
+      "amount": 5027
+    }
+  ]
+}

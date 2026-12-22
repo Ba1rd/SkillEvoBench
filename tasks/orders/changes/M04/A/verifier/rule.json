@@ -1,0 +1,6 @@
+{
+  "reference": "bench/orders.py:solve",
+  "test": "bench/grading.py:grade",
+  "negative": "negative.json",
+  "defect": "提供了明细，但手续费合计仍按整批净额取整。"
+}

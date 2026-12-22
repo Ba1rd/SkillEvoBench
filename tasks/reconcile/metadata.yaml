@@ -1,0 +1,8 @@
+id: "reconcile"
+title: "门店销售台账缺项恢复"
+scenario: "零售财务团队要在季度关账前补齐销售台账的空白月份，并排除尚未过账的记录。"
+fit: "使用电子表格的行合计、分区列合计和跨表约束恢复缺失值，覆盖逐项反推和连锁求解。"
+upstream: "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/environment/skills/data-reconciliation/SKILL.md"
+commit: "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af"
+license: "Apache-2.0"
+modified: false

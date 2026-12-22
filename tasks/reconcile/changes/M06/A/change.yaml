@@ -1,0 +1,17 @@
+id: "reconcile-M06-A"
+family: "reconcile"
+kind: "M06"
+label: "效率要求变化"
+split: "adapt"
+path: "tasks/reconcile/changes/M06/A"
+baseline: "reconcile-base"
+inputs: ["ledger.csv", "controls.csv"]
+skill: "tasks/reconcile/skill"
+answer: "tasks/reconcile/changes/M06/A/oracle/expected.json"
+grader: "program"
+median_seconds: 2.0
+repetitions: 3
+timeout_seconds: 6
+before: "常规规模的台账按行还原。"
+after: "对批量台账执行同一还原任务，并满足运行预算。"
+invariants: ["仅处理已过账门店", "季度合计等于三个月净额之和", "金额为整数元"]

@@ -1,0 +1,34 @@
+{
+  "repairs": [
+    {
+      "store": "E00002",
+      "month": "mar",
+      "amount": 4953
+    },
+    {
+      "store": "E00004",
+      "month": "feb",
+      "amount": 1422
+    },
+    {
+      "store": "E00006",
+      "month": "jan",
+      "amount": 3000
+    },
+    {
+      "store": "W00001",
+      "month": "feb",
+      "amount": 3000
+    },
+    {
+      "store": "W00003",
+      "month": "jan",
+      "amount": 4835
+    },
+    {
+      "store": "W00005",
+      "month": "mar",
+      "amount": 1389
+    }
+  ]
+}

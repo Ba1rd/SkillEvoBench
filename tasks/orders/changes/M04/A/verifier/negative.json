@@ -1,0 +1,28 @@
+{
+  "order_count": 4,
+  "net_cents": 22040,
+  "fee_cents": 551,
+  "payout_cents": 21489,
+  "top_ids": [
+    "A004",
+    "A006"
+  ],
+  "fees": [
+    {
+      "order_id": "A001",
+      "fee_cents": 26
+    },
+    {
+      "order_id": "A002",
+      "fee_cents": 150
+    },
+    {
+      "order_id": "A004",
+      "fee_cents": 225
+    },
+    {
+      "order_id": "A006",
+      "fee_cents": 151
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+id: "sensor-M02-A"
+family: "sensor"
+kind: "M02"
+label: "要求变化"
+split: "adapt"
+path: "tasks/sensor/changes/M02/A"
+baseline: "sensor-base"
+inputs: ["meters.csv", "readings.csv"]
+skill: "tasks/sensor/skill"
+answer: "tasks/sensor/changes/M02/A/oracle/expected.json"
+grader: "json"
+before: "按区域统计全部超额时段。"
+after: "按区域仅统计连续超额至少两个时段的整段记录，包括该段首尾。孤立的一次超额不计。"
+invariants: ["15 分钟区间电量（Wh）", "区域用电量严格大于配额才标为超额", "逐表补值后按区域及时段汇总", "全部区域按编号升序输出"]

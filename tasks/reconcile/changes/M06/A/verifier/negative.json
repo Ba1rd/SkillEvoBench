@@ -1,0 +1,99 @@
+{
+  "repairs": [
+    {
+      "store": "E00768",
+      "month": "jan",
+      "amount": 5466
+    },
+    {
+      "store": "E00972",
+      "month": "mar",
+      "amount": 3767
+    },
+    {
+      "store": "E00974",
+      "month": "mar",
+      "amount": 1990
+    },
+    {
+      "store": "E03797",
+      "month": "jan",
+      "amount": 1326
+    },
+    {
+      "store": "E04908",
+      "month": "jan",
+      "amount": 5361
+    },
+    {
+      "store": "E05280",
+      "month": "mar",
+      "amount": 6310
+    },
+    {
+      "store": "E07827",
+      "month": "feb",
+      "amount": 5589
+    },
+    {
+      "store": "E09449",
+      "month": "feb",
+      "amount": 3192
+    },
+    {
+      "store": "E10189",
+      "month": "jan",
+      "amount": 310
+    },
+    {
+      "store": "E11022",
+      "month": "mar",
+      "amount": 6563
+    },
+    {
+      "store": "W00365",
+      "month": "jan",
+      "amount": 4468
+    },
+    {
+      "store": "W01699",
+      "month": "jan",
+      "amount": 3873
+    },
+    {
+      "store": "W04054",
+      "month": "jan",
+      "amount": 5402
+    },
+    {
+      "store": "W04146",
+      "month": "jan",
+      "amount": 1904
+    },
+    {
+      "store": "W04417",
+      "month": "mar",
+      "amount": 6273
+    },
+    {
+      "store": "W04732",
+      "month": "mar",
+      "amount": 5160
+    },
+    {
+      "store": "W05573",
+      "month": "mar",
+      "amount": 4111
+    },
+    {
+      "store": "W06762",
+      "month": "mar",
+      "amount": 607
+    },
+    {
+      "store": "W07744",
+      "month": "mar",
+      "amount": 3444
+    }
+  ]
+}

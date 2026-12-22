@@ -1,0 +1,34 @@
+{
+  "zones": [
+    {
+      "zone": "H-62",
+      "slots": 14,
+      "excess_wh": 1068,
+      "imputed_wh": 3216
+    },
+    {
+      "zone": "H-69",
+      "slots": 13,
+      "excess_wh": 684,
+      "imputed_wh": 4128
+    },
+    {
+      "zone": "H-76",
+      "slots": 14,
+      "excess_wh": 960,
+      "imputed_wh": 4224
+    },
+    {
+      "zone": "H-83",
+      "slots": 14,
+      "excess_wh": 1188,
+      "imputed_wh": 2862
+    },
+    {
+      "zone": "H-90",
+      "slots": 14,
+      "excess_wh": 1044,
+      "imputed_wh": 2448
+    }
+  ]
+}

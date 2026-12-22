@@ -1,0 +1,9 @@
+order_id,status,amount_cents
+C601,paid,6260
+C022,paid,6000
+C033,paid,9260
+C040,pending,19000
+C044,paid,6120
+C055,paid,4440
+C063,paid,5000
+C031,cancelled,8890

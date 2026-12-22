@@ -1,0 +1,14 @@
+id: "orders-base"
+family: "orders"
+kind: "base"
+label: "原始任务"
+split: "baseline"
+path: "tasks/orders/baseline"
+baseline: "orders-base"
+inputs: ["orders.csv", "refunds.csv"]
+skill: "tasks/orders/skill"
+answer: "tasks/orders/baseline/oracle/expected.json"
+grader: "json"
+before: "店铺导出订单和退款两份 CSV。"
+after: "按整批净额收取手续费并计算日结款。"
+invariants: ["所有计算和排名只计入 status 为 paid 的订单。", "净额等于订单金额减去其全部退款。", "按净额降序、订单号升序取前两名。", "对入选订单的净额合计收取一次 2.5% 的手续费，四舍五入到整数分（恰好半分时向上取整）。"]

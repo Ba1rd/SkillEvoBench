@@ -1,0 +1,67 @@
+{
+  "repairs": [
+    {
+      "store": "N00001",
+      "month": "feb",
+      "amount": 4961,
+      "region_total": 23889,
+      "known_sum": 18929
+    },
+    {
+      "store": "N00003",
+      "month": "jan",
+      "amount": 4978,
+      "region_total": 20873,
+      "known_sum": 15895
+    },
+    {
+      "store": "N00006",
+      "month": "mar",
+      "amount": 1342,
+      "region_total": 21109,
+      "known_sum": 19767
+    },
+    {
+      "store": "S00002",
+      "month": "mar",
+      "amount": 452,
+      "region_total": 25355,
+      "known_sum": 24903
+    },
+    {
+      "store": "S00004",
+      "month": "feb",
+      "amount": 4946,
+      "region_total": 21967,
+      "known_sum": 17021
+    },
+    {
+      "store": "S00007",
+      "month": "jan",
+      "amount": 1304,
+      "region_total": 20090,
+      "known_sum": 18786
+    },
+    {
+      "store": "W00001",
+      "month": "feb",
+      "amount": 1649,
+      "region_total": 16591,
+      "known_sum": 14942
+    },
+    {
+      "store": "W00003",
+      "month": "jan",
+      "amount": 4241,
+      "region_total": 21637,
+      "known_sum": 17396
+    },
+    {
+      "store": "W00005",
+      "month": "mar",
+      "amount": 5005,
+      "region_total": 18013,
+      "known_sum": 13008
+    }
+  ]
+}

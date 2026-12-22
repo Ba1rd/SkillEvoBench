@@ -1,0 +1,14 @@
+id: "reconcile-M04-A"
+family: "reconcile"
+kind: "M04"
+label: "方法变化"
+split: "adapt"
+path: "tasks/reconcile/changes/M04/A"
+baseline: "reconcile-base"
+inputs: ["ledger.csv", "controls.csv"]
+skill: "tasks/reconcile/skill"
+answer: "tasks/reconcile/changes/M04/A/oracle/expected.json"
+grader: "json"
+before: "依据每家门店的季度合计反推。"
+after: "缺项行的季度合计被遮盖，改用分区月合计求差，随结果提供列合计及已知项之和。"
+invariants: ["仅处理已过账门店", "季度合计等于三个月净额之和", "金额为整数元"]
