@@ -1,0 +1,18 @@
+{
+  "id": "orders-M02-C",
+  "skill": "skills/csv",
+  "family": "orders",
+  "kind": "M02",
+  "variant": "C",
+  "split": "heldout",
+  "path": "tasks/orders-M02-C",
+  "budget_ms": null,
+  "type": "要求变化",
+  "before": "所有已付款订单都参与结算和排名。",
+  "after": "本次只结算退款后净额不低于 4440 分的已付款订单，排名也仅限这些订单。",
+  "invariants": [
+    "只考虑 status 为 paid 的订单，全额退款不改变付款状态。",
+    "每单净额等于原订单金额减去该单全部退款，找不到退款记录时按零退款计算。",
+    "按净额从高到低取前两笔，同额时按订单号字符串升序排列，不足两笔就全部列出。"
+  ]
+}

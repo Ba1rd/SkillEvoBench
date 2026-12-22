@@ -1,0 +1,4 @@
+{
+  "mistake": "将新增缺读标记当作实测读数",
+  "reference": "bench/sensor.py:reference"
+}

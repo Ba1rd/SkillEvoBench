@@ -1,0 +1,32 @@
+{
+  "repairs": [
+    {
+      "store": "E00004",
+      "month": "mar",
+      "region": "东区",
+      "amount": 3000
+    },
+    {
+      "store": "E00005",
+      "month": "feb",
+      "region": "北区",
+      "amount": 6554
+    },
+    {
+      "store": "E00009",
+      "month": "jan",
+      "region": "北区",
+      "amount": 3001
+    },
+    {
+      "store": "E00012",
+      "month": "jan",
+      "region": "东区",
+      "amount": 3000
+    }
+  ],
+  "by_region": {
+    "东区": 6000,
+    "北区": 9555
+  }
+}

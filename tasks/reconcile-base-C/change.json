@@ -1,0 +1,18 @@
+{
+  "id": "reconcile-base-C",
+  "skill": "skills/data-reconciliation",
+  "family": "reconcile",
+  "kind": "base",
+  "variant": "C",
+  "split": "regression",
+  "path": "tasks/reconcile-base-C",
+  "budget_ms": null,
+  "type": "原任务",
+  "before": "门店月度净额存在缺项。",
+  "after": "按季度合计恢复已过账的缺项，并按所在区域汇总。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

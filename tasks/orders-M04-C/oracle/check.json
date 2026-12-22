@@ -1,0 +1,4 @@
+{
+  "mistake": "先合计净额再一次性取整，忽略了逐笔计费的尾差。",
+  "reference": "bench/orders.py:reference"
+}

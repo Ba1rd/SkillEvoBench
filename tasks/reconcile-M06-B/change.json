@@ -1,0 +1,18 @@
+{
+  "id": "reconcile-M06-B",
+  "skill": "skills/data-reconciliation",
+  "family": "reconcile",
+  "kind": "M06",
+  "variant": "B",
+  "split": "heldout",
+  "path": "tasks/reconcile-M06-B",
+  "budget_ms": 120000,
+  "type": "效率要求变化",
+  "before": "常规规模的台账按行还原。",
+  "after": "在交付时限内核对全量 33000 家门店的台账。本批需在 120 秒内交付。从收到任务和数据开始计时，至提交结果为止。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

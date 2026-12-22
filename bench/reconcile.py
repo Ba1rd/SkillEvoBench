@@ -1,72 +1,59 @@
-"""Synthetic books, export rules and a separate solver for store reconciliation."""
+"""Synthetic store ledgers and independent verification from exported sheets."""
 
 import csv
 import hashlib
+from copy import deepcopy
 from io import StringIO
+from pathlib import Path
 
 TITLE = "门店季度台账的缺项恢复与归属"
-SCENARIO = "零售财务团队在季度关账前补齐过账门店缺失的月销售净额，并按归属区域汇总补录金额。"
-FIT = "原始 Skill 提供电子表格合计约束与跨表核对思路。本地处理器将其落实为门店旧版台账的关账流程。"
-OLD_RULES = (
-    "读取 ledger.csv，每个 store 一行。tags 由 | 分隔，首段为 status=posted 或 status=draft，"
-    "仅处理 posted。jan、feb、mar 是整数元月销售净额，负数写作前置减号。每行最多一个月为空，0 有效。"
-    "按季度合计 quarter 减去已知两个月净额，恢复全部过账空项，按门店固定的 region 归集。"
-    "返回 repairs 数组，每项含 store、month、region 和整数 amount，按门店编号字典序、月份时间顺序升序排列。"
-    "by_region 对象保存各区域补录金额之和，仅列有补录的区域。旧版默认每次读 20 行。"
-)
+SCENARIO = "零售财务团队在季度关账前补齐已过账门店的月销售净额，并按归属区域汇总补录金额。"
+FIT = "门店月净额与季度合计构成行约束，区域归属和分摊规则引入跨表核对及比例分配。"
 
 _MONTHS = ("jan", "feb", "mar")
 _AREAS = ("东区", "西区", "南区", "北区")
+_THRESHOLDS = {"A": 3000, "B": 4150, "C": 1975}
 
 
-def _brief(kind, limit):
-    before, after, policy = {
-        "base": ("门店月度净额存在缺项。", "按季度合计恢复已过账的缺项，并按所在区域汇总。", {}),
-        "M01": ("负金额带前置减号。", "财务系统新增会计格式，金额字段中的 (n) 表示负整数 −n，原有减号仍有效。",
-                {"amount_format": "accounting"}),
-        "M02": ("报告全部过账补录。", f"本次只上报单项补录金额大于或等于 {limit} 元的项。按有符号金额筛选，汇总同步过滤。",
-                {"minimum_amount": limit}),
-        "M03": ("status 固定在 tags 首段。", "导出器调整了 status 标签的位置。按精确键名读取，标签顺序不影响过账状态。",
-                {"tag_order": "any"}),
-        "M04": ("一行最多缺一个月。", "门店可能缺两个月，按缺月营业天数用最大余数法分摊未归属金额。",
-                {"allocation": "largest_remainder_days"}),
-        "M05": ("每家门店整季归属固定区域。", "门店可在季度中转区，必须按月查询门店归属的生效区间。",
-                {"region_source": "effective_month"}),
-        "M06": ("旧接口每次默认读取 20 行。", "本期统一处理大批门店台账，须在读取次数预算内完成相同的补录任务。",
-                {"read_mode": "bulk"}),
+def _brief(kind, limit, count):
+    before, after = {
+        "base": ("门店月度净额存在缺项。", "按季度合计恢复已过账的缺项，并按所在区域汇总。"),
+        "M01": ("负金额带前置减号。", "引入会计括号记负数，保留原有负号写法和负季度合计。"),
+        "M02": ("报告全部过账补录。", f"只上报单项补录金额达到 {limit} 元的项，汇总同步过滤。"),
+        "M03": ("status 位于 tags 首段。", "将相同的 status 标签移至中间或末尾，其余标签的相对顺序不变。"),
+        "M04": ("一行最多缺一个月。", "门店可能缺两个月，按缺月营业天数用最大余数法分摊未归属金额。"),
+        "M05": ("每家门店整季归属固定区域。", "门店可在季度中转区，必须按月查询门店归属的生效区间。"),
+        "M06": ("常规规模的台账按行还原。", f"在交付时限内核对全量 {count} 家门店的台账。"),
     }[kind]
-    details = {
-        "M04": (
-            "一个缺月时直接取差额。两个缺月时，差额 D 非负。以缺月对应的 days_jan、days_feb 或 days_mar "
-            "为正整数权重 w，W 为两个缺月权重之和。对每个缺月取 D×w 除以 W 的整数商与余数。"
-            "先分配整数商，剩余整元按余数从大到小依次分配，每月最多加 1 元，同余数优先较早月份。"
-        ),
-        "M05": (
-            "ledger.csv 的 region 只表示季末归属。查询 history.csv，按 store 和月份序号（jan=1、feb=2、mar=3）"
-            "匹配 start 到 end 的闭区间，每店每月唯一匹配。明细和汇总均采用匹配记录的 region。"
-        ),
-    }
     parts = [
-        SCENARIO,
-        "ledger.csv 每行对应唯一门店 store。tags 是用 | 分隔的键值标签，"
-        + ("status 位置不固定。" if kind == "M03" else "首段为 status 标签。")
-        + "只处理 status=posted，忽略 status=draft。jan、feb、mar 分别是前三个月的销售净额，"
-          "quarter 是三个月的完整合计。金额为整数元，空字段代表缺项，0 是有效值。"
-        + ("" if kind == "M05" else "按该行的 region 归属门店。"),
-        after,
-        "用 quarter 减去所有非空月份净额得到待补差额。"
-        + (details["M04"] if kind == "M04" else "每行最多缺一个月，直接按差额补录。")
-        + (details["M05"] if kind == "M05" else "")
-        + ("" if kind == "M02" else "报告所有符合过账条件的缺项，保留零值和负数。"),
-        "输出 JSON 对象。repairs 数组每项包含 store（门店编号字符串）、month（jan、feb 或 mar）、"
-        "region（区域字符串）和 amount（补录整数金额）。按 store 字典序升序，同店按时间先后排列。"
-        "by_region 对象以区域名为键，值为 repairs 中该区域的金额之和，仅含有补录项的区域。"
-        + ("另须给出 allocation_steps 数组，仅列双缺月门店的每个缺月，排序与 repairs 一致。"
+        f"我们在做一季度关账。请帮我核对这 {count} 家门店的销售台账，列出需要补录的月净额，并按区域汇总补录金额。",
+        "ledger.csv 每行对应一家门店，store 是唯一编号。tags 用 | 分隔各项标签。"
+        "只处理 status=posted 的已过账记录，跳过 status=draft。"
+        "jan、feb、mar 分别是一至三月的销售净额，quarter 是三个月的完整合计。金额以整数元计。"
+        "月净额空白才表示缺项，0 是有效记录。"
+        + ("账里同时有括号和减号两种负数写法，例如 (125) 与 -125 均表示负 125 元，季度合计也可能为负。"
+           if kind == "M01" else ""),
+        ("只有一个月缺失时，补入季度合计与已知月净额之和的差额。若缺两个月，我们约定按缺月营业天数，"
+         "用最大余数法分摊这笔非负差额 D。对应的 days_jan、days_feb 或 days_mar 是营业天数 w，"
+         "W 为两个缺月营业天数之和。先给每月分配 D×w 除以 W 的整数商，再将剩余整元按余数从大到小分配，"
+         "每月至多加 1 元。若余数相同，较早的月份优先。"
+         if kind == "M04" else "每家门店最多缺一个月，请根据季度合计和已知月净额还原。"),
+        ("有门店在季中转区，ledger.csv 中的 region 仅表示季末归属。请用 history.csv 对照门店编号 store，"
+         "按缺项所在月份确定当时的 region。每条记录覆盖 start 到 end 的月份，含两端，1、2、3 分别对应一至三月。"
+         "每家门店每月只匹配一条记录，明细与汇总均按当月区域填列。"
+         if kind == "M05" else "门店所属区域以 ledger.csv 的 region 为准。")
+        + (f"本次仅上报单项补录金额大于或等于 {limit} 元的记录，按实际金额判断，不取绝对值。汇总也只计入上报项。"
+           if kind == "M02" else "所有符合条件的缺项都要列出，即使补录金额为零或负数。"),
+        "请交付一个 JSON 对象。repairs 数组记录每个补录项，字段为 store（门店编号字符串）、"
+        "month（jan、feb 或 mar）、region（区域字符串）和 amount（补录整数金额）。"
+        "按 store 字典序升序排列，同店按月份先后排列。by_region 对象以区域名为键，"
+        "值为 repairs 中该区域的补录金额之和，仅含有补录项的区域。"
+        + ("请附上 allocation_steps 数组供复核，每个双缺月门店的每个缺月各占一项，排序与 repairs 一致。"
            "每项包含 store、month 及四个整数 floor（商）、remainder（余数）、divisor（W）、"
            "extra（分配的额外元数，为 0 或 1）。" if kind == "M04" else "")
         + "不添加其他字段。",
     ]
-    return dict(prompt="\n\n".join(parts), before=before, after=after, policy=policy,
+    return dict(prompt="\n\n".join(parts), before=before, after=after,
                 invariants=["仅处理已过账门店", "季度合计等于三个月净额之和", "汇总只计入明细中的补录项"])
 
 
@@ -78,9 +65,9 @@ def _csv(rows):
 
 def make(kind, variant):
     v = "ABC".index(variant)
-    limit = (3000, 4150, 1975)[v]
-    task = _brief(kind, limit)
-    count = (768, 1157, 2039)[v] if kind == "M06" else (12, 17, 23)[v]
+    limit = _THRESHOLDS[variant]
+    count = (24000, 33000, 40000)[v] if kind == "M06" else (12, 17, 23)[v]
+    task = _brief(kind, limit, count)
     # Hidden variants use different books. The position controls use identical
     # records, including draft noise, and change only the ordering of tags.
     seed = "visible" if v == 0 else f"{variant}/{kind}"
@@ -92,7 +79,7 @@ def make(kind, variant):
     repairs, evidence = [], []
     for i in range(count):
         digest = hashlib.sha256(f"store/{seed}/{i}".encode()).digest()
-        store = f"{'ESW'[v]}{count - i:04}"
+        store = f"{'ESW'[v]}{count - i:05}"
         area = (i + v) % 4
         ownership = [_AREAS[area]] * 3
         if kind == "M05":
@@ -117,7 +104,7 @@ def make(kind, variant):
         m = (i + v) % 3
         gaps = [] if i % 8 == 5 else [m]
         if kind == "M06":
-            gaps = [m] if digest[8] < 11 else []
+            gaps = [m] if int.from_bytes(digest[8:10], "big") < 125 else []
         if i % 8 == 0:
             amounts[m] = limit
             amounts[(m + 1) % 3] = -125 - digest[6]
@@ -179,27 +166,52 @@ def make(kind, variant):
         task["control_files"] = {"ledger.csv": _csv(controls)}
     elif kind == "M05":
         files["history.csv"] = _csv([["store", "start", "end", "region"], *reversed(history)])
-    return dict(**task, files=files, expected=expected)
+    negative = deepcopy(expected)
+    items = negative["repairs"]
+    if kind == "M01":
+        # Reproduce a sign error on one concrete accounting entry.
+        row = next(row for row in rows[1:] if str(row[6]).startswith("(") and "status=posted" in row[2])
+        item = next(item for item in items if item["store"] == row[0])
+        item["amount"] += 2 * int(row[6][1:-1])
+        trap = "把带括号的一笔季度负合计当作正数，导致补录和区域汇总错误。"
+    elif kind == "M02":
+        items[:] = [r for r in items if r["amount"] > limit]
+        trap = "严格大于筛选遗漏恰好达到上报门槛的补录。"
+    elif kind == "M03":
+        items.clear()
+        trap = "只在 tags 首段识别过账关键字，误判为没有待补记录。"
+    elif kind == "M04":
+        negative["allocation_steps"][0]["remainder"] += 1
+        trap = "补录金额正确，但第一项分摊的余数核算有误。"
+    elif kind == "M05":
+        closing = {r[0]: r[1] for r in rows[1:]}
+        for item in items:
+            item["region"] = closing[item["store"]]
+        trap = "统一使用季末归属，忽略调区生效月份。"
+    elif kind == "M06":
+        items.pop()
+        trap = "合并批量核对结果时遗漏一个门店。"
+    else:
+        items[:] = [r for r in items if r["amount"] != 0]
+        trap = "将已恢复的零值当作无记录，遗漏零销售月。"
+    negative["by_region"] = {area: sum(r["amount"] for r in items if r["region"] == area)
+                             for area in _AREAS if any(r["region"] == area for r in items)}
+    return dict(**task, files=files, expected=expected, negative=negative, trap=trap)
 
 
-def reference(read, policy):
-    """Recompute from the exported cells and public policy, without the latent book."""
+def reference(folder: Path, kind: str, variant: str) -> dict:
+    """Reconstruct the requested report from CSV values alone."""
     def stream(name):
-        offset = 0
-        while True:
-            batch = read(name, offset, 256)
-            yield from batch
-            if len(batch) < 256:
-                return
-            offset += len(batch)
+        with (folder / name).open(encoding="utf-8-sig", newline="") as src:
+            yield from csv.DictReader(src)
 
     def amount(value):
-        if policy.get("amount_format") == "accounting" and value.startswith("(") and value.endswith(")"):
+        if kind == "M01" and value.startswith("(") and value.endswith(")"):
             return -int(value[1:-1])
         return int(value)
 
     regions = {}
-    if policy.get("region_source") == "effective_month":
+    if kind == "M05":
         for record in stream("history.csv"):
             for n in range(int(record["start"]), int(record["end"]) + 1):
                 key = record["store"], _MONTHS[n - 1]
@@ -207,7 +219,7 @@ def reference(read, policy):
                     raise ValueError("Overlapping regions")
                 regions[key] = record["region"]
     repairs, by_region, evidence = [], {}, []
-    for row in sorted(stream("ledger.csv"), key=lambda r: r["store"]):
+    for row in stream("ledger.csv"):
         if dict(tag.split("=", 1) for tag in row["tags"].split("|"))["status"] != "posted":
             continue
         store = row["store"]
@@ -219,7 +231,7 @@ def reference(read, policy):
             continue
         if len(missing) == 1:
             allocated = {missing[0]: residual}
-        elif policy.get("allocation") == "largest_remainder_days":
+        elif kind == "M04":
             days = {key: int(row["days_" + key]) for key in missing}
             divisor = sum(days.values())
             parts = {key: divmod(residual * days[key], divisor) for key in missing}
@@ -232,14 +244,16 @@ def reference(read, policy):
                 evidence.append(dict(store=store, month=key, floor=floor, remainder=remainder,
                                      divisor=divisor, extra=bonus))
         else:
-            raise ValueError("Missing allocation policy")
+            raise ValueError("Missing allocation rule")
         for key, value in allocated.items():
-            if "minimum_amount" in policy and value < policy["minimum_amount"]:
+            if kind == "M02" and value < _THRESHOLDS[variant]:
                 continue
             region = regions[store, key] if regions else row["region"]
             repairs.append(dict(store=store, month=key, region=region, amount=value))
             by_region[region] = by_region.get(region, 0) + value
+    repairs.sort(key=lambda r: r["store"])
+    evidence.sort(key=lambda r: r["store"])
     result = dict(repairs=repairs, by_region=by_region)
-    if policy.get("allocation") == "largest_remainder_days":
+    if kind == "M04":
         result["allocation_steps"] = evidence
     return result

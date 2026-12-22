@@ -1,0 +1,18 @@
+{
+  "id": "reconcile-M04-C",
+  "skill": "skills/data-reconciliation",
+  "family": "reconcile",
+  "kind": "M04",
+  "variant": "C",
+  "split": "heldout",
+  "path": "tasks/reconcile-M04-C",
+  "budget_ms": null,
+  "type": "方法变化",
+  "before": "一行最多缺一个月。",
+  "after": "门店可能缺两个月，按缺月营业天数用最大余数法分摊未归属金额。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

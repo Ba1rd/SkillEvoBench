@@ -1,0 +1,4 @@
+{
+  "mistake": "补录金额正确，但第一项分摊的余数核算有误。",
+  "reference": "bench/reconcile.py:reference"
+}

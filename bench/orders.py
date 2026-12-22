@@ -1,36 +1,35 @@
-"""日结任务族。构造时从已知净额倒推订单流水，验算时从流水正向计算。"""
+"""订单日结任务。先从净额反推订单金额，再用磁盘中的原始流水独立复核。"""
 
 import csv
 from decimal import Decimal, ROUND_HALF_UP
 from heapq import nsmallest
 from io import StringIO
+from pathlib import Path
 
 
 TITLE = "电商订单退款与商户日结"
-SCENARIO = "店铺运营组从订单和退款流水核对商户实收款，并列出当日净额最高的两笔订单。"
-FIT = "上游 csv Skill 支持 CSV 筛选、列提取、数值排序与汇总。本地处理器把这些操作用于商户日结。"
-PAID = "只处理 status 为 paid 的订单。全额退款仍保留已付款状态。"
-NET = "每单净额为订单金额减去该单全部退款，未发生退款按零退款计算。"
-RANK = "按净额降序、同额按订单号字符串升序取前两笔，不足两笔全部列出。"
-BATCH = "对入选订单的净额合计收取一次 2.5% 的手续费。"
-SINGLE = "每个订单最多一笔退款。"
-ROUNDING = "手续费四舍五入到整数分，恰好半分时向上取整。商户实收为入选订单净额合计减手续费合计。"
+SCENARIO = "店铺运营组要核对当天的商户实收款，并找出退款后净额最高的两笔订单。"
+FIT = (
+    "Vercel 的 csv Skill 提供 filter.sh 按状态筛选、select.sh 提取订单号与金额、"
+    "sort.sh 对算好的净额做数值排序。两表关联、手续费和同额排名规则由本任务给出。"
+)
+PAID = "只考虑 status 为 paid 的订单，全额退款不改变付款状态。"
+NET = "每单净额等于原订单金额减去该单全部退款，找不到退款记录时按零退款计算。"
+RANK = "按净额从高到低取前两笔，同额时按订单号字符串升序排列，不足两笔就全部列出。"
+BATCH = "先把入选订单的净额相加，再按合计的 2.5% 收一次手续费。"
+SINGLE = "每笔订单最多有一条退款记录。"
 OUTPUT = (
-    "返回一个对象，只含 order_count（入选订单数）、net_cents（净额合计）、fee_cents（手续费合计）、"
-    "payout_cents（商户实收）、top_ids（入选订单的前两名订单号）。前四项为整数，所有输出金额均以分计。"
-    "top_ids 是字符串数组。" + RANK
+    "请用一个 JSON 对象返回日结摘要，只包含五个字段。order_count 是入选订单数，net_cents 是入选净额合计，"
+    "fee_cents 是手续费合计，payout_cents 是商户实收，这四项都用整数，金额以分计。"
+    "top_ids 是入选订单的订单号字符串数组。" + RANK
 )
-OLD_RULES = (
-    "orders.csv 依次为唯一订单号 order_id、状态 status、退款前金额 amount_cents（整数分）。"
-    "refunds.csv 用 order_id 关联订单，refund_cents 为整数分，空值表示未退款。" + SINGLE + PAID + NET +
-    "所有已付款订单均入选。" + BATCH + ROUNDING + OUTPUT + "原业务使用空 policy，每页读取 20 行。"
-)
+MINIMUM = {"A": 6000, "B": 6220, "C": 4440}
 
 
 def _ledger(kind, variant):
     # 保存真实净额和退款事件。未付款行的金额是下单时的标价。
     if kind == "M06":
-        size = {"A": 512, "B": 1025, "C": 3081}[variant]
+        size = {"A": 24000, "B": 36000, "C": 48000}[variant]
         salt = ord(variant)
         for i in range(size):
             status = "pending" if i % 9 == 0 else "cancelled" if i % 17 == 0 else "paid"
@@ -118,27 +117,33 @@ def make(kind: str, variant: str) -> dict:
         "orders.csv": _csv(order_fields, sales),
         "refunds.csv": _csv(refund_fields, refunds[1::2] + refunds[::2]),
     }
-    policy = {}
     extra = {}
-    eligibility = "所有已付款订单均入选。"
-    source = "退款表的 refund_cents 是整数分，空值表示未退款。"
+    eligibility = "所有已付款订单都参与结算和排名。"
+    source = "每次退款的金额记在 refund_cents 列，单位为分。"
     fee_rule, relation = BATCH, SINGLE
-    position = "订单表依次为 order_id、status、amount_cents。"
-    budget = ""
+    paid = [(oid, net) for oid, status, net, _ in ledger if status == "paid"]
+    selected = paid
     if kind == "base":
-        before, after = "店铺导出订单和退款流水。", "按整批净额核算日结金额。"
+        before, after = "店铺导出订单与退款流水。", "核算商户实收并给出两笔净额最高的订单。"
+        negative = _gold([(oid, n + sum(r)) for oid, s, n, r in ledger if s == "paid"], False)
+        trap = "把退款前金额当成净额。"
     elif kind == "M01":
         before = source
-        source = ("部分渠道以元导出退款，退款表新增 refund_yuan。每行只填 refund_cents（整数分）或 "
-                  "refund_yuan（两位小数的元字符串）之一，按行识别并精确换算为分。同批可以混用两种表示。"
-                  "旧表没有 refund_yuan 列，仍以分为单位，空值表示未退款。")
+        source = ("各渠道的退款单位有区别，每条流水只填一个金额字段。refund_cents 是整数分，"
+                  "refund_yuan 是保留两位小数的元金额。请逐行识别单位，按 1 元等于 100 分换算。")
         after = source
+        ignored = {r["order_id"] for r in refunds if "refund_yuan" in r}
+        negative = _gold([(oid, n + sum(r) if oid in ignored else n)
+                          for oid, s, n, r in ledger if s == "paid"], False)
+        trap = "只扣除 refund_cents，漏掉以元记录的退款。"
     elif kind == "M02":
         before = eligibility
-        policy["min_net_cents"] = {"A": 6000, "B": 6220, "C": 4440}[variant]
-        eligibility = ("只有退款后净额不低于 policy 中 min_net_cents 的已付款订单才参与日结和排名。"
-                       "门槛以整数分计，每批可能不同。缺少此参数时所有已付款订单均入选。")
+        threshold = MINIMUM[variant]
+        eligibility = f"本次只结算退款后净额不低于 {threshold} 分的已付款订单，排名也仅限这些订单。"
         after = eligibility
+        selected = [(oid, net) for oid, net in paid if net >= threshold]
+        negative = _gold([(oid, net) for oid, net in paid if net > threshold], False)
+        trap = f"遗漏净额恰为 {threshold} 分的订单。"
     elif kind == "M03":
         extra["control_files"] = files.copy()
         fields = {
@@ -147,73 +152,70 @@ def make(kind: str, variant: str) -> dict:
             "C": ["amount_cents", "order_id", "status"],
         }[variant]
         files["orders.csv"] = _csv(fields, sales)
-        before = position
-        position = "不同渠道的订单表列顺序不固定，状态关键词 status 可能移到首列或末列。各字段含义不变。"
-        after = position
+        before = "订单表中 status 位于第 2 列。"
+        after = f"订单表中 status 移至第 {fields.index('status') + 1} 列，字段含义与交易数据均不变。"
+        matches = {row["order_id"] for row in sales if row[fields[1]] == "paid"}
+        negative = _gold([(oid, net) for oid, net in paid if oid in matches], False)
+        trap = "仍按第 2 列筛选 paid，导致没有订单入选。"
     elif kind == "M04":
-        policy["fee_basis"] = "per_order"
         before = BATCH
-        fee_rule = ("当 policy 中 fee_basis 为 per_order 时，按每单净额的 2.5% 逐单计费，"
-                    "分别四舍五入后再相加。没有这个参数时仍按净额合计收费。")
+        fee_rule = "按每笔入选订单净额的 2.5% 分别收取手续费，先逐单取整，再把各单手续费相加。"
         after = fee_rule
+        negative = _gold(selected, False)
+        trap = "先合计净额再一次性取整，忽略了逐笔计费的尾差。"
     elif kind == "M05":
         before = SINGLE
-        relation = "每个订单允许多次退款。每行都是独立事件，金额相同或不相邻的记录均须计入。"
+        relation = "一笔订单可能分多次退款。退款表每行都是独立流水，同一订单的记录即使金额相同也要分别扣除。"
         after = relation
+        last = {r["order_id"]: r["refund_cents"] for r in refunds[1::2] + refunds[::2]}
+        negative = _gold([(oid, n + sum(r) - last.get(oid, 0))
+                          for oid, s, n, r in ledger if s == "paid"], False)
+        trap = "每笔订单只保留最后一条退款记录。"
     elif kind == "M06":
-        before = "旧系统每页读取 20 行，未限制总调用次数。"
-        budget = "全店批量结算时，两份表的分页读取总次数须满足给定预算。"
-        after = budget
+        before = "小批量日结，无额外时限。"
+        after = f"限时核算全部 {len(ledger)} 笔订单与配套退款流水。"
+        negative = _gold([(oid, n) for oid, s, n, _ in ledger[:1000] if s == "paid"], False)
+        trap = "仅汇总前 1000 笔订单。"
     else:
         raise ValueError(kind)
 
-    pairs = [(oid, net) for oid, status, net, _ in ledger if status == "paid"]
-    if kind == "M02":
-        pairs = [(oid, net) for oid, net in pairs if net >= policy["min_net_cents"]]
     sections = [
-        "请维护日结处理器，使其支持本批交易并兼容旧导出和旧口径。" + budget,
-        "orders.csv 的 order_id 是唯一订单号，status 是付款状态，amount_cents 是退款前订单金额（整数分）。"
-        + position,
-        "refunds.csv 通过 order_id 关联订单。" + source + relation,
+        "店铺今天要对账，麻烦帮我算出扣除退款和手续费后的实收款，并找出净额最高的订单。",
+        "orders.csv 中，order_id 是唯一订单号，status 是付款状态，amount_cents 是退款前的订单金额（整数分）。"
+        "请按 order_id 关联 refunds.csv。" + source + relation,
         PAID + NET + eligibility,
-        fee_rule + ROUNDING,
+        fee_rule + "手续费四舍五入到整数分，恰好半分时向上取整。商户实收等于入选净额合计减去手续费合计。",
         OUTPUT,
     ]
-    return dict(prompt="\n\n".join(sections), files=files, policy=policy, before=before, after=after,
-                invariants=[PAID, NET, RANK], expected=_gold(pairs, kind == "M04"), **extra)
+    return dict(prompt="\n\n".join(sections), files=files, before=before, after=after,
+                invariants=[PAID, NET, RANK], expected=_gold(selected, kind == "M04"),
+                negative=negative, trap=trap, **extra)
 
 
-def reference(read, policy) -> dict:
-    """从分页接口读表，用整数分完成核算。"""
-    def pages(filename):
-        offset = 0
-        while True:
-            chunk = read(filename, offset, 256)
-            yield from chunk
-            if len(chunk) < 256:
-                return
-            offset += len(chunk)
-
+def reference(folder: Path, kind: str, variant: str) -> dict:
+    """按表头读取订单与退款，独立计算排序和手续费，所有金额都用整数分。"""
     refunds = {}
-    for row in pages("refunds.csv"):
-        oid = row["order_id"]
-        if row.get("refund_yuan"):
-            yuan, cents = row["refund_yuan"].split(".")
-            amount = int(yuan) * 100 + int(cents)
-        else:
-            amount = int(row["refund_cents"] or 0)
-        refunds[oid] = refunds.get(oid, 0) + amount
+    with (folder / "refunds.csv").open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            oid = row["order_id"]
+            if row.get("refund_yuan"):
+                yuan, cents = row["refund_yuan"].split(".")
+                amount = int(yuan) * 100 + int(cents)
+            else:
+                amount = int(row["refund_cents"])
+            refunds[oid] = refunds.get(oid, 0) + amount
 
     net_by_id = {}
-    for row in pages("orders.csv"):
-        if row["status"] != "paid":
-            continue
-        oid = row["order_id"]
-        net = int(row["amount_cents"]) - refunds.get(oid, 0)
-        if "min_net_cents" not in policy or net >= policy["min_net_cents"]:
-            net_by_id[oid] = net
+    with (folder / "orders.csv").open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["status"] != "paid":
+                continue
+            oid = row["order_id"]
+            net = int(row["amount_cents"]) - refunds.get(oid, 0)
+            if kind != "M02" or net >= MINIMUM[variant]:
+                net_by_id[oid] = net
     total = sum(net_by_id.values())
-    if policy.get("fee_basis") == "per_order":
+    if kind == "M04":
         fee = sum((v + 20) // 40 for v in net_by_id.values())
     else:
         fee = (total + 20) // 40

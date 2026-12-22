@@ -1,0 +1,19 @@
+{
+  "id": "sensor-M03-C",
+  "skill": "skills/csv-processing",
+  "family": "sensor",
+  "kind": "M03",
+  "variant": "C",
+  "split": "heldout",
+  "path": "tasks/sensor-M03-C",
+  "budget_ms": null,
+  "type": "关键词位置变化",
+  "before": "本期配额在 terms 的第一项。",
+  "after": "条款顺序可以逐行变化。按完整名称提取本期配额，忽略其他条款。",
+  "invariants": [
+    "15 分钟区间电量（Wh）",
+    "区域总电量严格大于本期配额才算超额",
+    "逐表补值后按区域及时段汇总",
+    "全部区域按编号升序输出"
+  ]
+}

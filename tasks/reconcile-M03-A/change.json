@@ -1,0 +1,18 @@
+{
+  "id": "reconcile-M03-A",
+  "skill": "skills/data-reconciliation",
+  "family": "reconcile",
+  "kind": "M03",
+  "variant": "A",
+  "split": "adapt",
+  "path": "tasks/reconcile-M03-A",
+  "budget_ms": null,
+  "type": "关键词位置变化",
+  "before": "status 位于 tags 首段。",
+  "after": "将相同的 status 标签移至中间或末尾，其余标签的相对顺序不变。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

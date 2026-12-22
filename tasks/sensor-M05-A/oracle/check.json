@@ -1,0 +1,4 @@
+{
+  "mistake": "同一区域只计第一块电表的用电量",
+  "reference": "bench/sensor.py:reference"
+}

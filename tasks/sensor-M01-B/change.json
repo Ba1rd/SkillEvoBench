@@ -1,0 +1,19 @@
+{
+  "id": "sensor-M01-B",
+  "skill": "skills/csv-processing",
+  "family": "sensor",
+  "kind": "M01",
+  "variant": "B",
+  "split": "heldout",
+  "path": "tasks/sensor-M01-B",
+  "budget_ms": null,
+  "type": "数据变化",
+  "before": "仅空字符串表示缺读。",
+  "after": "除了空字段，读数为 -1、-32768 时也视为缺读。",
+  "invariants": [
+    "15 分钟区间电量（Wh）",
+    "区域总电量严格大于本期配额才算超额",
+    "逐表补值后按区域及时段汇总",
+    "全部区域按编号升序输出"
+  ]
+}

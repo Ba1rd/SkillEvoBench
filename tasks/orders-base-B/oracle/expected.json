@@ -1,0 +1,10 @@
+{
+  "order_count": 5,
+  "net_cents": 25880,
+  "fee_cents": 647,
+  "payout_cents": 25233,
+  "top_ids": [
+    "B011",
+    "B012"
+  ]
+}

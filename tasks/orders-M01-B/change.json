@@ -1,0 +1,18 @@
+{
+  "id": "orders-M01-B",
+  "skill": "skills/csv",
+  "family": "orders",
+  "kind": "M01",
+  "variant": "B",
+  "split": "heldout",
+  "path": "tasks/orders-M01-B",
+  "budget_ms": null,
+  "type": "数据变化",
+  "before": "每次退款的金额记在 refund_cents 列，单位为分。",
+  "after": "各渠道的退款单位有区别，每条流水只填一个金额字段。refund_cents 是整数分，refund_yuan 是保留两位小数的元金额。请逐行识别单位，按 1 元等于 100 分换算。",
+  "invariants": [
+    "只考虑 status 为 paid 的订单，全额退款不改变付款状态。",
+    "每单净额等于原订单金额减去该单全部退款，找不到退款记录时按零退款计算。",
+    "按净额从高到低取前两笔，同额时按订单号字符串升序排列，不足两笔就全部列出。"
+  ]
+}

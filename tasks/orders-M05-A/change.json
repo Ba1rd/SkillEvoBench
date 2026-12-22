@@ -1,0 +1,18 @@
+{
+  "id": "orders-M05-A",
+  "skill": "skills/csv",
+  "family": "orders",
+  "kind": "M05",
+  "variant": "A",
+  "split": "adapt",
+  "path": "tasks/orders-M05-A",
+  "budget_ms": null,
+  "type": "关系变化",
+  "before": "每笔订单最多有一条退款记录。",
+  "after": "一笔订单可能分多次退款。退款表每行都是独立流水，同一订单的记录即使金额相同也要分别扣除。",
+  "invariants": [
+    "只考虑 status 为 paid 的订单，全额退款不改变付款状态。",
+    "每单净额等于原订单金额减去该单全部退款，找不到退款记录时按零退款计算。",
+    "按净额从高到低取前两笔，同额时按订单号字符串升序排列，不足两笔就全部列出。"
+  ]
+}

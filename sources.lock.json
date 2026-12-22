@@ -1,19 +1,21 @@
 [
   {
-    "local": "tasks/sensor/skill/SKILL.md",
+    "local": "skills/csv-processing/SKILL.md",
     "repo": "benchflow-ai/skillsbench",
     "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
     "path": "tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md",
     "blob": "8751d8b523b244492cc81743f4788ac504bcd7a2",
-    "spdx": "Apache-2.0"
+    "spdx": "Apache-2.0",
+    "sha256": "bba82e4a401fefe9cd040ff6ba9ccaaed6062876264e358c306089fdb7a13cee"
   },
   {
-    "local": "tasks/reconcile/skill/SKILL.md",
+    "local": "skills/data-reconciliation/SKILL.md",
     "repo": "benchflow-ai/skillsbench",
     "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
     "path": "tasks/xlsx-recover-data/environment/skills/data-reconciliation/SKILL.md",
     "blob": "5c58d2f04bef12089462bc85f2b6103ded12d666",
-    "spdx": "Apache-2.0"
+    "spdx": "Apache-2.0",
+    "sha256": "341dd818dfc713e5413bb74923c905f9990996c0876037a3918bce826b6a0c8d"
   },
   {
     "local": "licenses/SkillsBench-LICENSE",
@@ -21,7 +23,8 @@
     "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
     "path": "LICENSE",
     "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
-    "spdx": "Apache-2.0"
+    "spdx": "Apache-2.0",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
   {
     "local": "licenses/bash-tool-LICENSE",
@@ -29,46 +32,52 @@
     "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
     "path": "LICENSE",
     "blob": "23f6a8fb86e7f7a245195757758999c460f53dda",
-    "spdx": "MIT"
+    "spdx": "MIT",
+    "sha256": "779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee"
   },
   {
-    "local": "tasks/orders/skill/SKILL.md",
+    "local": "skills/csv/SKILL.md",
     "repo": "vercel-labs/bash-tool",
     "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
     "path": "examples/skills-tool/skills/csv/SKILL.md",
     "blob": "d769d02af69c3edc58fb28f7ee6461686df4dfe2",
-    "spdx": "MIT"
+    "spdx": "MIT",
+    "sha256": "98dba329738fc9a27204805666252996703d3cce1545359484c4d93990e3b1c9"
   },
   {
-    "local": "tasks/orders/skill/scripts/analyze.sh",
+    "local": "skills/csv/scripts/analyze.sh",
     "repo": "vercel-labs/bash-tool",
     "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
     "path": "examples/skills-tool/skills/csv/scripts/analyze.sh",
     "blob": "067db4984e1ad46bd0be22be34222b70b7de7c36",
-    "spdx": "MIT"
+    "spdx": "MIT",
+    "sha256": "c6ea556aefb4cd3abf2c792b042c528c1eaa9d3a05e5b24b22e2bae7ec2be05e"
   },
   {
-    "local": "tasks/orders/skill/scripts/filter.sh",
+    "local": "skills/csv/scripts/filter.sh",
     "repo": "vercel-labs/bash-tool",
     "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
     "path": "examples/skills-tool/skills/csv/scripts/filter.sh",
     "blob": "e97acaa33caff0137e3ca5cb8f307e03d39f33f1",
-    "spdx": "MIT"
+    "spdx": "MIT",
+    "sha256": "d9a94a74e90b8da26714a91b44ef8e8b8f284ee1d1fb4652a86c7d2694a5103e"
   },
   {
-    "local": "tasks/orders/skill/scripts/select.sh",
+    "local": "skills/csv/scripts/select.sh",
     "repo": "vercel-labs/bash-tool",
     "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
     "path": "examples/skills-tool/skills/csv/scripts/select.sh",
     "blob": "6248eb58c26d27cd7742da3cf54d5cc45c05db6b",
-    "spdx": "MIT"
+    "spdx": "MIT",
+    "sha256": "59c3e233dce4d07e4933d62a07e593dd141d4b7e86049a064da6aa2ba3fb7319"
   },
   {
-    "local": "tasks/orders/skill/scripts/sort.sh",
+    "local": "skills/csv/scripts/sort.sh",
     "repo": "vercel-labs/bash-tool",
     "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
     "path": "examples/skills-tool/skills/csv/scripts/sort.sh",
     "blob": "9d7910087982e160c4bffeacf91fd3541e2b581e",
-    "spdx": "MIT"
+    "spdx": "MIT",
+    "sha256": "aa7da5b2af6c606eb40c472ae88109ee9f94a8a36989d1cb0c4090a53203f612"
   }
 ]

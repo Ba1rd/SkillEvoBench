@@ -1,0 +1,18 @@
+{
+  "id": "reconcile-M05-A",
+  "skill": "skills/data-reconciliation",
+  "family": "reconcile",
+  "kind": "M05",
+  "variant": "A",
+  "split": "adapt",
+  "path": "tasks/reconcile-M05-A",
+  "budget_ms": null,
+  "type": "关系变化",
+  "before": "每家门店整季归属固定区域。",
+  "after": "门店可在季度中转区，必须按月查询门店归属的生效区间。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

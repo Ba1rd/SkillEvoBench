@@ -1,0 +1,4 @@
+{
+  "mistake": "仍按第一项提取配额，误用了上期配额",
+  "reference": "bench/sensor.py:reference"
+}

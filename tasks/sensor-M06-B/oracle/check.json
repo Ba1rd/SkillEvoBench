@@ -1,0 +1,4 @@
+{
+  "mistake": "用零值替代全部缺读",
+  "reference": "bench/sensor.py:reference"
+}

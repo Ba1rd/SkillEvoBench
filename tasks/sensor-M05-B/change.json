@@ -1,0 +1,19 @@
+{
+  "id": "sensor-M05-B",
+  "skill": "skills/csv-processing",
+  "family": "sensor",
+  "kind": "M05",
+  "variant": "B",
+  "split": "heldout",
+  "path": "tasks/sensor-M05-B",
+  "budget_ms": null,
+  "type": "关系变化",
+  "before": "每个区域只有一块电表。",
+  "after": "区域可以有多块电表。逐表补值后将同一区域、同一时段所有电表的电量相加，重复列出的区域配额只采用一次。",
+  "invariants": [
+    "15 分钟区间电量（Wh）",
+    "区域总电量严格大于本期配额才算超额",
+    "逐表补值后按区域及时段汇总",
+    "全部区域按编号升序输出"
+  ]
+}

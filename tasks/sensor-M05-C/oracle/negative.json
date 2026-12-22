@@ -1,0 +1,16 @@
+{
+  "zones": [
+    {
+      "zone": "H-83",
+      "slots": 0,
+      "excess_wh": 0,
+      "imputed_wh": 2772
+    },
+    {
+      "zone": "H-90",
+      "slots": 0,
+      "excess_wh": 0,
+      "imputed_wh": 2688
+    }
+  ]
+}

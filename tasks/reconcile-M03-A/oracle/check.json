@@ -1,0 +1,4 @@
+{
+  "mistake": "只在 tags 首段识别过账关键字，误判为没有待补记录。",
+  "reference": "bench/reconcile.py:reference"
+}

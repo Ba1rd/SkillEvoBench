@@ -1,63 +1,63 @@
-{"id": "orders-base", "family": "orders", "kind": "base", "variant": "A", "path": "tasks/orders/baseline", "split": "baseline", "max_calls": null}
-{"id": "orders-base-B", "family": "orders", "kind": "base", "variant": "B", "path": "tasks/orders/regression/B", "split": "regression", "max_calls": null}
-{"id": "orders-base-C", "family": "orders", "kind": "base", "variant": "C", "path": "tasks/orders/regression/C", "split": "regression", "max_calls": null}
-{"id": "orders-M01-A", "family": "orders", "kind": "M01", "variant": "A", "path": "tasks/orders/changes/M01/A", "split": "adapt", "max_calls": null}
-{"id": "orders-M01-B", "family": "orders", "kind": "M01", "variant": "B", "path": "tasks/orders/changes/M01/B", "split": "heldout", "max_calls": null}
-{"id": "orders-M01-C", "family": "orders", "kind": "M01", "variant": "C", "path": "tasks/orders/changes/M01/C", "split": "heldout", "max_calls": null}
-{"id": "orders-M02-A", "family": "orders", "kind": "M02", "variant": "A", "path": "tasks/orders/changes/M02/A", "split": "adapt", "max_calls": null}
-{"id": "orders-M02-B", "family": "orders", "kind": "M02", "variant": "B", "path": "tasks/orders/changes/M02/B", "split": "heldout", "max_calls": null}
-{"id": "orders-M02-C", "family": "orders", "kind": "M02", "variant": "C", "path": "tasks/orders/changes/M02/C", "split": "heldout", "max_calls": null}
-{"id": "orders-M03-A", "family": "orders", "kind": "M03", "variant": "A", "path": "tasks/orders/changes/M03/A", "split": "adapt", "max_calls": null}
-{"id": "orders-M03-B", "family": "orders", "kind": "M03", "variant": "B", "path": "tasks/orders/changes/M03/B", "split": "heldout", "max_calls": null}
-{"id": "orders-M03-C", "family": "orders", "kind": "M03", "variant": "C", "path": "tasks/orders/changes/M03/C", "split": "heldout", "max_calls": null}
-{"id": "orders-M04-A", "family": "orders", "kind": "M04", "variant": "A", "path": "tasks/orders/changes/M04/A", "split": "adapt", "max_calls": null}
-{"id": "orders-M04-B", "family": "orders", "kind": "M04", "variant": "B", "path": "tasks/orders/changes/M04/B", "split": "heldout", "max_calls": null}
-{"id": "orders-M04-C", "family": "orders", "kind": "M04", "variant": "C", "path": "tasks/orders/changes/M04/C", "split": "heldout", "max_calls": null}
-{"id": "orders-M05-A", "family": "orders", "kind": "M05", "variant": "A", "path": "tasks/orders/changes/M05/A", "split": "adapt", "max_calls": null}
-{"id": "orders-M05-B", "family": "orders", "kind": "M05", "variant": "B", "path": "tasks/orders/changes/M05/B", "split": "heldout", "max_calls": null}
-{"id": "orders-M05-C", "family": "orders", "kind": "M05", "variant": "C", "path": "tasks/orders/changes/M05/C", "split": "heldout", "max_calls": null}
-{"id": "orders-M06-A", "family": "orders", "kind": "M06", "variant": "A", "path": "tasks/orders/changes/M06/A", "split": "adapt", "max_calls": 4}
-{"id": "orders-M06-B", "family": "orders", "kind": "M06", "variant": "B", "path": "tasks/orders/changes/M06/B", "split": "heldout", "max_calls": 7}
-{"id": "orders-M06-C", "family": "orders", "kind": "M06", "variant": "C", "path": "tasks/orders/changes/M06/C", "split": "heldout", "max_calls": 17}
-{"id": "sensor-base", "family": "sensor", "kind": "base", "variant": "A", "path": "tasks/sensor/baseline", "split": "baseline", "max_calls": null}
-{"id": "sensor-base-B", "family": "sensor", "kind": "base", "variant": "B", "path": "tasks/sensor/regression/B", "split": "regression", "max_calls": null}
-{"id": "sensor-base-C", "family": "sensor", "kind": "base", "variant": "C", "path": "tasks/sensor/regression/C", "split": "regression", "max_calls": null}
-{"id": "sensor-M01-A", "family": "sensor", "kind": "M01", "variant": "A", "path": "tasks/sensor/changes/M01/A", "split": "adapt", "max_calls": null}
-{"id": "sensor-M01-B", "family": "sensor", "kind": "M01", "variant": "B", "path": "tasks/sensor/changes/M01/B", "split": "heldout", "max_calls": null}
-{"id": "sensor-M01-C", "family": "sensor", "kind": "M01", "variant": "C", "path": "tasks/sensor/changes/M01/C", "split": "heldout", "max_calls": null}
-{"id": "sensor-M02-A", "family": "sensor", "kind": "M02", "variant": "A", "path": "tasks/sensor/changes/M02/A", "split": "adapt", "max_calls": null}
-{"id": "sensor-M02-B", "family": "sensor", "kind": "M02", "variant": "B", "path": "tasks/sensor/changes/M02/B", "split": "heldout", "max_calls": null}
-{"id": "sensor-M02-C", "family": "sensor", "kind": "M02", "variant": "C", "path": "tasks/sensor/changes/M02/C", "split": "heldout", "max_calls": null}
-{"id": "sensor-M03-A", "family": "sensor", "kind": "M03", "variant": "A", "path": "tasks/sensor/changes/M03/A", "split": "adapt", "max_calls": null}
-{"id": "sensor-M03-B", "family": "sensor", "kind": "M03", "variant": "B", "path": "tasks/sensor/changes/M03/B", "split": "heldout", "max_calls": null}
-{"id": "sensor-M03-C", "family": "sensor", "kind": "M03", "variant": "C", "path": "tasks/sensor/changes/M03/C", "split": "heldout", "max_calls": null}
-{"id": "sensor-M04-A", "family": "sensor", "kind": "M04", "variant": "A", "path": "tasks/sensor/changes/M04/A", "split": "adapt", "max_calls": null}
-{"id": "sensor-M04-B", "family": "sensor", "kind": "M04", "variant": "B", "path": "tasks/sensor/changes/M04/B", "split": "heldout", "max_calls": null}
-{"id": "sensor-M04-C", "family": "sensor", "kind": "M04", "variant": "C", "path": "tasks/sensor/changes/M04/C", "split": "heldout", "max_calls": null}
-{"id": "sensor-M05-A", "family": "sensor", "kind": "M05", "variant": "A", "path": "tasks/sensor/changes/M05/A", "split": "adapt", "max_calls": null}
-{"id": "sensor-M05-B", "family": "sensor", "kind": "M05", "variant": "B", "path": "tasks/sensor/changes/M05/B", "split": "heldout", "max_calls": null}
-{"id": "sensor-M05-C", "family": "sensor", "kind": "M05", "variant": "C", "path": "tasks/sensor/changes/M05/C", "split": "heldout", "max_calls": null}
-{"id": "sensor-M06-A", "family": "sensor", "kind": "M06", "variant": "A", "path": "tasks/sensor/changes/M06/A", "split": "adapt", "max_calls": 4}
-{"id": "sensor-M06-B", "family": "sensor", "kind": "M06", "variant": "B", "path": "tasks/sensor/changes/M06/B", "split": "heldout", "max_calls": 8}
-{"id": "sensor-M06-C", "family": "sensor", "kind": "M06", "variant": "C", "path": "tasks/sensor/changes/M06/C", "split": "heldout", "max_calls": 13}
-{"id": "reconcile-base", "family": "reconcile", "kind": "base", "variant": "A", "path": "tasks/reconcile/baseline", "split": "baseline", "max_calls": null}
-{"id": "reconcile-base-B", "family": "reconcile", "kind": "base", "variant": "B", "path": "tasks/reconcile/regression/B", "split": "regression", "max_calls": null}
-{"id": "reconcile-base-C", "family": "reconcile", "kind": "base", "variant": "C", "path": "tasks/reconcile/regression/C", "split": "regression", "max_calls": null}
-{"id": "reconcile-M01-A", "family": "reconcile", "kind": "M01", "variant": "A", "path": "tasks/reconcile/changes/M01/A", "split": "adapt", "max_calls": null}
-{"id": "reconcile-M01-B", "family": "reconcile", "kind": "M01", "variant": "B", "path": "tasks/reconcile/changes/M01/B", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M01-C", "family": "reconcile", "kind": "M01", "variant": "C", "path": "tasks/reconcile/changes/M01/C", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M02-A", "family": "reconcile", "kind": "M02", "variant": "A", "path": "tasks/reconcile/changes/M02/A", "split": "adapt", "max_calls": null}
-{"id": "reconcile-M02-B", "family": "reconcile", "kind": "M02", "variant": "B", "path": "tasks/reconcile/changes/M02/B", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M02-C", "family": "reconcile", "kind": "M02", "variant": "C", "path": "tasks/reconcile/changes/M02/C", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M03-A", "family": "reconcile", "kind": "M03", "variant": "A", "path": "tasks/reconcile/changes/M03/A", "split": "adapt", "max_calls": null}
-{"id": "reconcile-M03-B", "family": "reconcile", "kind": "M03", "variant": "B", "path": "tasks/reconcile/changes/M03/B", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M03-C", "family": "reconcile", "kind": "M03", "variant": "C", "path": "tasks/reconcile/changes/M03/C", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M04-A", "family": "reconcile", "kind": "M04", "variant": "A", "path": "tasks/reconcile/changes/M04/A", "split": "adapt", "max_calls": null}
-{"id": "reconcile-M04-B", "family": "reconcile", "kind": "M04", "variant": "B", "path": "tasks/reconcile/changes/M04/B", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M04-C", "family": "reconcile", "kind": "M04", "variant": "C", "path": "tasks/reconcile/changes/M04/C", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M05-A", "family": "reconcile", "kind": "M05", "variant": "A", "path": "tasks/reconcile/changes/M05/A", "split": "adapt", "max_calls": null}
-{"id": "reconcile-M05-B", "family": "reconcile", "kind": "M05", "variant": "B", "path": "tasks/reconcile/changes/M05/B", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M05-C", "family": "reconcile", "kind": "M05", "variant": "C", "path": "tasks/reconcile/changes/M05/C", "split": "heldout", "max_calls": null}
-{"id": "reconcile-M06-A", "family": "reconcile", "kind": "M06", "variant": "A", "path": "tasks/reconcile/changes/M06/A", "split": "adapt", "max_calls": 4}
-{"id": "reconcile-M06-B", "family": "reconcile", "kind": "M06", "variant": "B", "path": "tasks/reconcile/changes/M06/B", "split": "heldout", "max_calls": 5}
-{"id": "reconcile-M06-C", "family": "reconcile", "kind": "M06", "variant": "C", "path": "tasks/reconcile/changes/M06/C", "split": "heldout", "max_calls": 8}
+{"id": "orders-base", "skill": "skills/csv", "family": "orders", "kind": "base", "variant": "A", "split": "baseline", "path": "tasks/orders-base", "budget_ms": null}
+{"id": "orders-base-B", "skill": "skills/csv", "family": "orders", "kind": "base", "variant": "B", "split": "regression", "path": "tasks/orders-base-B", "budget_ms": null}
+{"id": "orders-base-C", "skill": "skills/csv", "family": "orders", "kind": "base", "variant": "C", "split": "regression", "path": "tasks/orders-base-C", "budget_ms": null}
+{"id": "orders-M01-A", "skill": "skills/csv", "family": "orders", "kind": "M01", "variant": "A", "split": "adapt", "path": "tasks/orders-M01-A", "budget_ms": null}
+{"id": "orders-M01-B", "skill": "skills/csv", "family": "orders", "kind": "M01", "variant": "B", "split": "heldout", "path": "tasks/orders-M01-B", "budget_ms": null}
+{"id": "orders-M01-C", "skill": "skills/csv", "family": "orders", "kind": "M01", "variant": "C", "split": "heldout", "path": "tasks/orders-M01-C", "budget_ms": null}
+{"id": "orders-M02-A", "skill": "skills/csv", "family": "orders", "kind": "M02", "variant": "A", "split": "adapt", "path": "tasks/orders-M02-A", "budget_ms": null}
+{"id": "orders-M02-B", "skill": "skills/csv", "family": "orders", "kind": "M02", "variant": "B", "split": "heldout", "path": "tasks/orders-M02-B", "budget_ms": null}
+{"id": "orders-M02-C", "skill": "skills/csv", "family": "orders", "kind": "M02", "variant": "C", "split": "heldout", "path": "tasks/orders-M02-C", "budget_ms": null}
+{"id": "orders-M03-A", "skill": "skills/csv", "family": "orders", "kind": "M03", "variant": "A", "split": "adapt", "path": "tasks/orders-M03-A", "budget_ms": null}
+{"id": "orders-M03-B", "skill": "skills/csv", "family": "orders", "kind": "M03", "variant": "B", "split": "heldout", "path": "tasks/orders-M03-B", "budget_ms": null}
+{"id": "orders-M03-C", "skill": "skills/csv", "family": "orders", "kind": "M03", "variant": "C", "split": "heldout", "path": "tasks/orders-M03-C", "budget_ms": null}
+{"id": "orders-M04-A", "skill": "skills/csv", "family": "orders", "kind": "M04", "variant": "A", "split": "adapt", "path": "tasks/orders-M04-A", "budget_ms": null}
+{"id": "orders-M04-B", "skill": "skills/csv", "family": "orders", "kind": "M04", "variant": "B", "split": "heldout", "path": "tasks/orders-M04-B", "budget_ms": null}
+{"id": "orders-M04-C", "skill": "skills/csv", "family": "orders", "kind": "M04", "variant": "C", "split": "heldout", "path": "tasks/orders-M04-C", "budget_ms": null}
+{"id": "orders-M05-A", "skill": "skills/csv", "family": "orders", "kind": "M05", "variant": "A", "split": "adapt", "path": "tasks/orders-M05-A", "budget_ms": null}
+{"id": "orders-M05-B", "skill": "skills/csv", "family": "orders", "kind": "M05", "variant": "B", "split": "heldout", "path": "tasks/orders-M05-B", "budget_ms": null}
+{"id": "orders-M05-C", "skill": "skills/csv", "family": "orders", "kind": "M05", "variant": "C", "split": "heldout", "path": "tasks/orders-M05-C", "budget_ms": null}
+{"id": "orders-M06-A", "skill": "skills/csv", "family": "orders", "kind": "M06", "variant": "A", "split": "adapt", "path": "tasks/orders-M06-A", "budget_ms": 120000}
+{"id": "orders-M06-B", "skill": "skills/csv", "family": "orders", "kind": "M06", "variant": "B", "split": "heldout", "path": "tasks/orders-M06-B", "budget_ms": 120000}
+{"id": "orders-M06-C", "skill": "skills/csv", "family": "orders", "kind": "M06", "variant": "C", "split": "heldout", "path": "tasks/orders-M06-C", "budget_ms": 120000}
+{"id": "sensor-base", "skill": "skills/csv-processing", "family": "sensor", "kind": "base", "variant": "A", "split": "baseline", "path": "tasks/sensor-base", "budget_ms": null}
+{"id": "sensor-base-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "base", "variant": "B", "split": "regression", "path": "tasks/sensor-base-B", "budget_ms": null}
+{"id": "sensor-base-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "base", "variant": "C", "split": "regression", "path": "tasks/sensor-base-C", "budget_ms": null}
+{"id": "sensor-M01-A", "skill": "skills/csv-processing", "family": "sensor", "kind": "M01", "variant": "A", "split": "adapt", "path": "tasks/sensor-M01-A", "budget_ms": null}
+{"id": "sensor-M01-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "M01", "variant": "B", "split": "heldout", "path": "tasks/sensor-M01-B", "budget_ms": null}
+{"id": "sensor-M01-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "M01", "variant": "C", "split": "heldout", "path": "tasks/sensor-M01-C", "budget_ms": null}
+{"id": "sensor-M02-A", "skill": "skills/csv-processing", "family": "sensor", "kind": "M02", "variant": "A", "split": "adapt", "path": "tasks/sensor-M02-A", "budget_ms": null}
+{"id": "sensor-M02-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "M02", "variant": "B", "split": "heldout", "path": "tasks/sensor-M02-B", "budget_ms": null}
+{"id": "sensor-M02-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "M02", "variant": "C", "split": "heldout", "path": "tasks/sensor-M02-C", "budget_ms": null}
+{"id": "sensor-M03-A", "skill": "skills/csv-processing", "family": "sensor", "kind": "M03", "variant": "A", "split": "adapt", "path": "tasks/sensor-M03-A", "budget_ms": null}
+{"id": "sensor-M03-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "M03", "variant": "B", "split": "heldout", "path": "tasks/sensor-M03-B", "budget_ms": null}
+{"id": "sensor-M03-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "M03", "variant": "C", "split": "heldout", "path": "tasks/sensor-M03-C", "budget_ms": null}
+{"id": "sensor-M04-A", "skill": "skills/csv-processing", "family": "sensor", "kind": "M04", "variant": "A", "split": "adapt", "path": "tasks/sensor-M04-A", "budget_ms": null}
+{"id": "sensor-M04-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "M04", "variant": "B", "split": "heldout", "path": "tasks/sensor-M04-B", "budget_ms": null}
+{"id": "sensor-M04-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "M04", "variant": "C", "split": "heldout", "path": "tasks/sensor-M04-C", "budget_ms": null}
+{"id": "sensor-M05-A", "skill": "skills/csv-processing", "family": "sensor", "kind": "M05", "variant": "A", "split": "adapt", "path": "tasks/sensor-M05-A", "budget_ms": null}
+{"id": "sensor-M05-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "M05", "variant": "B", "split": "heldout", "path": "tasks/sensor-M05-B", "budget_ms": null}
+{"id": "sensor-M05-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "M05", "variant": "C", "split": "heldout", "path": "tasks/sensor-M05-C", "budget_ms": null}
+{"id": "sensor-M06-A", "skill": "skills/csv-processing", "family": "sensor", "kind": "M06", "variant": "A", "split": "adapt", "path": "tasks/sensor-M06-A", "budget_ms": 120000}
+{"id": "sensor-M06-B", "skill": "skills/csv-processing", "family": "sensor", "kind": "M06", "variant": "B", "split": "heldout", "path": "tasks/sensor-M06-B", "budget_ms": 120000}
+{"id": "sensor-M06-C", "skill": "skills/csv-processing", "family": "sensor", "kind": "M06", "variant": "C", "split": "heldout", "path": "tasks/sensor-M06-C", "budget_ms": 120000}
+{"id": "reconcile-base", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "base", "variant": "A", "split": "baseline", "path": "tasks/reconcile-base", "budget_ms": null}
+{"id": "reconcile-base-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "base", "variant": "B", "split": "regression", "path": "tasks/reconcile-base-B", "budget_ms": null}
+{"id": "reconcile-base-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "base", "variant": "C", "split": "regression", "path": "tasks/reconcile-base-C", "budget_ms": null}
+{"id": "reconcile-M01-A", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M01", "variant": "A", "split": "adapt", "path": "tasks/reconcile-M01-A", "budget_ms": null}
+{"id": "reconcile-M01-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M01", "variant": "B", "split": "heldout", "path": "tasks/reconcile-M01-B", "budget_ms": null}
+{"id": "reconcile-M01-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M01", "variant": "C", "split": "heldout", "path": "tasks/reconcile-M01-C", "budget_ms": null}
+{"id": "reconcile-M02-A", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M02", "variant": "A", "split": "adapt", "path": "tasks/reconcile-M02-A", "budget_ms": null}
+{"id": "reconcile-M02-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M02", "variant": "B", "split": "heldout", "path": "tasks/reconcile-M02-B", "budget_ms": null}
+{"id": "reconcile-M02-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M02", "variant": "C", "split": "heldout", "path": "tasks/reconcile-M02-C", "budget_ms": null}
+{"id": "reconcile-M03-A", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M03", "variant": "A", "split": "adapt", "path": "tasks/reconcile-M03-A", "budget_ms": null}
+{"id": "reconcile-M03-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M03", "variant": "B", "split": "heldout", "path": "tasks/reconcile-M03-B", "budget_ms": null}
+{"id": "reconcile-M03-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M03", "variant": "C", "split": "heldout", "path": "tasks/reconcile-M03-C", "budget_ms": null}
+{"id": "reconcile-M04-A", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M04", "variant": "A", "split": "adapt", "path": "tasks/reconcile-M04-A", "budget_ms": null}
+{"id": "reconcile-M04-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M04", "variant": "B", "split": "heldout", "path": "tasks/reconcile-M04-B", "budget_ms": null}
+{"id": "reconcile-M04-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M04", "variant": "C", "split": "heldout", "path": "tasks/reconcile-M04-C", "budget_ms": null}
+{"id": "reconcile-M05-A", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M05", "variant": "A", "split": "adapt", "path": "tasks/reconcile-M05-A", "budget_ms": null}
+{"id": "reconcile-M05-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M05", "variant": "B", "split": "heldout", "path": "tasks/reconcile-M05-B", "budget_ms": null}
+{"id": "reconcile-M05-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M05", "variant": "C", "split": "heldout", "path": "tasks/reconcile-M05-C", "budget_ms": null}
+{"id": "reconcile-M06-A", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M06", "variant": "A", "split": "adapt", "path": "tasks/reconcile-M06-A", "budget_ms": 120000}
+{"id": "reconcile-M06-B", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M06", "variant": "B", "split": "heldout", "path": "tasks/reconcile-M06-B", "budget_ms": 120000}
+{"id": "reconcile-M06-C", "skill": "skills/data-reconciliation", "family": "reconcile", "kind": "M06", "variant": "C", "split": "heldout", "path": "tasks/reconcile-M06-C", "budget_ms": 120000}

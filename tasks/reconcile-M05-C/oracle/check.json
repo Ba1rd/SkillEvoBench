@@ -1,0 +1,4 @@
+{
+  "mistake": "统一使用季末归属，忽略调区生效月份。",
+  "reference": "bench/reconcile.py:reference"
+}

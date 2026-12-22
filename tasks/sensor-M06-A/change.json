@@ -1,0 +1,19 @@
+{
+  "id": "sensor-M06-A",
+  "skill": "skills/csv-processing",
+  "family": "sensor",
+  "kind": "M06",
+  "variant": "A",
+  "split": "adapt",
+  "path": "tasks/sensor-M06-A",
+  "budget_ms": 120000,
+  "type": "效率要求变化",
+  "before": "短时段核算",
+  "after": "这次要一次核完 90 天的全部记录，统计口径不变。本批需在 120 秒内交付。从收到任务和数据开始计时，至提交结果为止。",
+  "invariants": [
+    "15 分钟区间电量（Wh）",
+    "区域总电量严格大于本期配额才算超额",
+    "逐表补值后按区域及时段汇总",
+    "全部区域按编号升序输出"
+  ]
+}

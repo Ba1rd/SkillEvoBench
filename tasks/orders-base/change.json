@@ -1,0 +1,18 @@
+{
+  "id": "orders-base",
+  "skill": "skills/csv",
+  "family": "orders",
+  "kind": "base",
+  "variant": "A",
+  "split": "baseline",
+  "path": "tasks/orders-base",
+  "budget_ms": null,
+  "type": "原任务",
+  "before": "店铺导出订单与退款流水。",
+  "after": "核算商户实收并给出两笔净额最高的订单。",
+  "invariants": [
+    "只考虑 status 为 paid 的订单，全额退款不改变付款状态。",
+    "每单净额等于原订单金额减去该单全部退款，找不到退款记录时按零退款计算。",
+    "按净额从高到低取前两笔，同额时按订单号字符串升序排列，不足两笔就全部列出。"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "mistake": "仍按第 2 列筛选 paid，导致没有订单入选。",
+  "reference": "bench/orders.py:reference"
+}

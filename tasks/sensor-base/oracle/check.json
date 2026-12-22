@@ -1,0 +1,4 @@
+{
+  "mistake": "将恰好达到配额也算作超额",
+  "reference": "bench/sensor.py:reference"
+}

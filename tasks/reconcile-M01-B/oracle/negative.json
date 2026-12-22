@@ -1,0 +1,88 @@
+{
+  "repairs": [
+    {
+      "store": "S00001",
+      "month": "mar",
+      "region": "西区",
+      "amount": 4150
+    },
+    {
+      "store": "S00002",
+      "month": "feb",
+      "region": "东区",
+      "amount": 640
+    },
+    {
+      "store": "S00005",
+      "month": "feb",
+      "region": "西区",
+      "amount": 2556
+    },
+    {
+      "store": "S00006",
+      "month": "jan",
+      "region": "东区",
+      "amount": 1965
+    },
+    {
+      "store": "S00007",
+      "month": "mar",
+      "region": "北区",
+      "amount": 0
+    },
+    {
+      "store": "S00008",
+      "month": "feb",
+      "region": "南区",
+      "amount": -17098
+    },
+    {
+      "store": "S00009",
+      "month": "jan",
+      "region": "西区",
+      "amount": 4150
+    },
+    {
+      "store": "S00010",
+      "month": "mar",
+      "region": "东区",
+      "amount": 5240
+    },
+    {
+      "store": "S00013",
+      "month": "mar",
+      "region": "西区",
+      "amount": 4149
+    },
+    {
+      "store": "S00014",
+      "month": "feb",
+      "region": "东区",
+      "amount": 4151
+    },
+    {
+      "store": "S00015",
+      "month": "jan",
+      "region": "北区",
+      "amount": 0
+    },
+    {
+      "store": "S00016",
+      "month": "mar",
+      "region": "南区",
+      "amount": 4898
+    },
+    {
+      "store": "S00017",
+      "month": "feb",
+      "region": "西区",
+      "amount": 4150
+    }
+  ],
+  "by_region": {
+    "东区": 11996,
+    "西区": 19155,
+    "南区": -12200,
+    "北区": 0
+  }
+}
