@@ -1,0 +1,30 @@
+{
+  "id": "station-M03-C",
+  "domain": "科学计算",
+  "family": "station",
+  "scenario": "观测站重复脉冲测时",
+  "skill": "skills/statistical-analysis",
+  "license": "licenses/data-LICENSE",
+  "kind": "M03",
+  "change_type": "关键词位置",
+  "variant": "C",
+  "split": "test",
+  "delta": "移位指定测点的关键要求，数据及其余文字不变。",
+  "basis": "上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/README.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/station-M03-C/before",
+      "oracle": "oracle/station-M03-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/station-M03-C/after",
+      "oracle": "oracle/station-M03-C/after",
+      "budget_ms": null
+    }
+  }
+}

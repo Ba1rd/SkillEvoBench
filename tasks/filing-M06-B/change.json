@@ -1,0 +1,30 @@
+{
+  "id": "filing-M06-B",
+  "domain": "政企服务",
+  "family": "filing",
+  "scenario": "企业办件数据复核",
+  "skill": "skills/validate-data",
+  "license": "licenses/data-LICENSE",
+  "kind": "M06",
+  "change_type": "效率要求",
+  "variant": "B",
+  "split": "validation",
+  "delta": "同一批数据的交付时限从 300 秒缩短至 120 秒。",
+  "basis": "validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/README.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/filing-M06-B/before",
+      "oracle": "oracle/filing-M06-B/before",
+      "budget_ms": 300000
+    },
+    "after": {
+      "path": "tasks/filing-M06-B/after",
+      "oracle": "oracle/filing-M06-B/after",
+      "budget_ms": 120000
+    }
+  }
+}

@@ -3,10 +3,11 @@ from pathlib import Path
 import argparse, json, sys, hashlib, shutil, tempfile
 sys.dont_write_bytecode = True
 from snapshot import SOURCES
-from builders import legacy, service, factory, finance, flood
+from builders import legacy, service, factory, finance, flood, small_numeric, small_business
 
 ROOT = Path(__file__).resolve().parent
-MODULE = dict(acc=legacy,budget=legacy,ticket=service,hvac=factory,reflow=factory,
+MODULE = dict(servo=small_numeric,station=small_numeric,prepaid=small_business,filing=small_business,
+              acc=legacy,budget=legacy,ticket=service,hvac=factory,reflow=factory,
               recon=finance,variance=finance,flood=flood)
 TYPES = dict(M01='数据',M02='要求',M03='关键词位置',M04='方法',M05='关系',M06='效率要求')
 SIDES = ('before','after')
@@ -44,7 +45,7 @@ def inventory(folder):
 def originals():
     lock = read(ROOT / "sources.lock.json")
     paths = {r["local"] for r in lock}
-    require(paths - {"CONNECTORS.md"} == {f"{d}/{k}" for d in ("skills", "licenses") for k in inventory(ROOT/d)},
+    require(paths - {"CONNECTORS.md"} == {f"{d}/{k}" for d in ("skills", "licenses", "support") for k in inventory(ROOT/d)},
             "上游快照清单不完整")
     for row in lock:
         raw = (ROOT/row["local"]).read_bytes()
@@ -102,8 +103,9 @@ def build(out):
         loc='skills/'+skill
         lock=locks[loc+'/SKILL.md']
         prefix=f"https://github.com/{lock['repo']}/blob/{lock['commit']}/"
-        source=prefix+(task+'/README.md' if task in ('customer-support','finance') else 'tasks/'+task+'/task.md')
-        license_path='licenses/'+(task if task in ('customer-support','finance') else 'SkillsBench')+'-LICENSE'
+        plugin=task in ('customer-support','finance','data')
+        source=prefix+(task+'/README.md' if plugin else 'tasks/'+task+'/task.md')
+        license_path='licenses/'+(task if plugin else 'SkillsBench')+'-LICENSE'
         review+=[f'## {domain} · {title}', '', f'[{skill}]({loc}/SKILL.md) · [原件]({prefix+lock["path"]}) · [上游场景]({source})','']
         for kind,label in TYPES.items():
             for v in 'ABC':
@@ -156,6 +158,8 @@ def export(r,side,dest):
     shutil.copyfile(ROOT/r['license'],dest/'LICENSE')
     if r['family']=='ticket':
         shutil.copyfile(ROOT/'CONNECTORS.md',dest/'CONNECTORS.md')
+    if r['family']=='filing':
+        shutil.copyfile(ROOT/'support/data/CONNECTORS.md',dest/'CONNECTORS.md')
 
 def verify():
     results=[]
@@ -188,7 +192,7 @@ def verify():
                 dest=other/'exports'/uid/side
                 export(row,side,dest)
                 allowed={'instruction.md','LICENSE',row['skill']+'/SKILL.md'}|{'inputs/'+n for n in inp}
-                if fam=='ticket':
+                if fam in ('ticket','filing'):
                     allowed.add('CONNECTORS.md')
                 require(set(inventory(dest))==allowed and inputs(dest)==inp,uid+' export')
                 text=(data/'instruction.md').read_text('utf8')

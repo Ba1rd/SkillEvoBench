@@ -1,0 +1,7 @@
+case,desk,mode,status,days
+F210-1,p210,real,done,3
+F210-2,q210,real,done,4
+F210-3,p210,test,done,1
+F210-4,r210,real,done,1
+F210-5,p210,real,open,0
+F210-6,p210,real,done,2

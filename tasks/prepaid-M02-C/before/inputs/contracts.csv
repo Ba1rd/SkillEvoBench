@@ -1,0 +1,8 @@
+id,type,amount,unit,months,share_pct,status
+K220-0,care,480,yuan,12,25,active
+K220-1,cloud,120,yuan,4,50,active
+K220-2,cloud,600,yuan,6,10,draft
+K220-3,care,300,yuan,3,40,active
+K220-4,care,160,yuan,4,25,active
+K220-5,care,30,yuan,1,100,active
+K220-6,care,60,yuan,3,0,active

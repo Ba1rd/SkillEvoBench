@@ -1,0 +1,30 @@
+{
+  "id": "servo-M06-B",
+  "domain": "工厂机器操控",
+  "family": "servo",
+  "scenario": "伺服位移台离线阶跃回放",
+  "skill": "skills/simulation-metrics",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M06",
+  "change_type": "效率要求",
+  "variant": "B",
+  "split": "validation",
+  "delta": "同一批数据的交付时限从 300 秒缩短至 120 秒。",
+  "basis": "上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/adaptive-cruise-control/task.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/servo-M06-B/before",
+      "oracle": "oracle/servo-M06-B/before",
+      "budget_ms": 300000
+    },
+    "after": {
+      "path": "tasks/servo-M06-B/after",
+      "oracle": "oracle/servo-M06-B/after",
+      "budget_ms": 120000
+    }
+  }
+}

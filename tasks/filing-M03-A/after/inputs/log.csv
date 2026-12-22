@@ -1,0 +1,4 @@
+case,desk,mode,status,days
+F300-1,p300,real,done,2
+F300-2,q300,real,done,3
+F300-3,p300,test,done,1

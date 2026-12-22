@@ -1,0 +1,9 @@
+case,desk,mode,status,days
+F120-1,p120,real,1,5
+F120-2,q120,real,done,6
+F120-3,p120,test,1,1
+F120-4,r120,real,done,1
+F120-5,p120,real,0,0
+F120-6,p120,real,done,4
+F120-7,p120,real,1,0
+F120-8,p120,real,done,5

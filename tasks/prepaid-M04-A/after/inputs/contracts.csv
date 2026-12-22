@@ -1,0 +1,4 @@
+id,type,amount,unit,months,share_pct,status
+K400-0,care,480,yuan,12,25,active
+K400-1,cloud,200,yuan,4,50,active
+K400-2,cloud,600,yuan,6,10,draft

@@ -2,6 +2,262 @@
 
 每行一组变化在一批输入上的对照。A 可用于开发，B/C 分开留出。答案留在评测端。
 
+## 政企服务 · 企业办件数据复核
+
+[validate-data](skills/validate-data/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/validate-data/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/README.md)
+
+### M01 数据
+
+validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/filing-M01-A/change.json)|办结状态从文本编码切换至数字编码。|[题面](tasks/filing-M01-A/before/instruction.md)|[答案](oracle/filing-M01-A/before/expected.json)|[题面](tasks/filing-M01-A/after/instruction.md)|[答案](oracle/filing-M01-A/after/expected.json)|
+|[B](tasks/filing-M01-B/change.json)|办结状态从文本编码切换至数字编码。|[题面](tasks/filing-M01-B/before/instruction.md)|[答案](oracle/filing-M01-B/before/expected.json)|[题面](tasks/filing-M01-B/after/instruction.md)|[答案](oracle/filing-M01-B/after/expected.json)|
+|[C](tasks/filing-M01-C/change.json)|办结状态从文本编码切换至数字编码。|[题面](tasks/filing-M01-C/before/instruction.md)|[答案](oracle/filing-M01-C/before/expected.json)|[题面](tasks/filing-M01-C/after/instruction.md)|[答案](oracle/filing-M01-C/after/expected.json)|
+
+### M02 要求
+
+validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/filing-M02-A/change.json)|从全部办结记录改为统计 2 天内办结的记录，含当天数。|[题面](tasks/filing-M02-A/before/instruction.md)|[答案](oracle/filing-M02-A/before/expected.json)|[题面](tasks/filing-M02-A/after/instruction.md)|[答案](oracle/filing-M02-A/after/expected.json)|
+|[B](tasks/filing-M02-B/change.json)|从全部办结记录改为统计 3 天内办结的记录，含当天数。|[题面](tasks/filing-M02-B/before/instruction.md)|[答案](oracle/filing-M02-B/before/expected.json)|[题面](tasks/filing-M02-B/after/instruction.md)|[答案](oracle/filing-M02-B/after/expected.json)|
+|[C](tasks/filing-M02-C/change.json)|从全部办结记录改为统计 5 天内办结的记录，含当天数。|[题面](tasks/filing-M02-C/before/instruction.md)|[答案](oracle/filing-M02-C/before/expected.json)|[题面](tasks/filing-M02-C/after/instruction.md)|[答案](oracle/filing-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/filing-M03-A/change.json)|将排除演练办件的条件移到题面末尾。|[题面](tasks/filing-M03-A/before/instruction.md)|[答案](oracle/filing-M03-A/before/expected.json)|[题面](tasks/filing-M03-A/after/instruction.md)|[答案](oracle/filing-M03-A/after/expected.json)|
+|[B](tasks/filing-M03-B/change.json)|将排除演练办件的条件移到题面末尾。|[题面](tasks/filing-M03-B/before/instruction.md)|[答案](oracle/filing-M03-B/before/expected.json)|[题面](tasks/filing-M03-B/after/instruction.md)|[答案](oracle/filing-M03-B/after/expected.json)|
+|[C](tasks/filing-M03-C/change.json)|将排除演练办件的条件移到题面末尾。|[题面](tasks/filing-M03-C/before/instruction.md)|[答案](oracle/filing-M03-C/before/expected.json)|[题面](tasks/filing-M03-C/after/instruction.md)|[答案](oracle/filing-M03-C/after/expected.json)|
+
+### M04 方法
+
+validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/filing-M04-A/change.json)|办结统计改按申请号去重，重复上报只算一次。|[题面](tasks/filing-M04-A/before/instruction.md)|[答案](oracle/filing-M04-A/before/expected.json)|[题面](tasks/filing-M04-A/after/instruction.md)|[答案](oracle/filing-M04-A/after/expected.json)|
+|[B](tasks/filing-M04-B/change.json)|办结统计改按申请号去重，重复上报只算一次。|[题面](tasks/filing-M04-B/before/instruction.md)|[答案](oracle/filing-M04-B/before/expected.json)|[题面](tasks/filing-M04-B/after/instruction.md)|[答案](oracle/filing-M04-B/after/expected.json)|
+|[C](tasks/filing-M04-C/change.json)|办结统计改按申请号去重，重复上报只算一次。|[题面](tasks/filing-M04-C/before/instruction.md)|[答案](oracle/filing-M04-C/before/expected.json)|[题面](tasks/filing-M04-C/after/instruction.md)|[答案](oracle/filing-M04-C/after/expected.json)|
+
+### M05 关系
+
+validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/filing-M05-A/change.json)|部分窗口改归其他服务片区，按最新归属表复核。|[题面](tasks/filing-M05-A/before/instruction.md)|[答案](oracle/filing-M05-A/before/expected.json)|[题面](tasks/filing-M05-A/after/instruction.md)|[答案](oracle/filing-M05-A/after/expected.json)|
+|[B](tasks/filing-M05-B/change.json)|部分窗口改归其他服务片区，按最新归属表复核。|[题面](tasks/filing-M05-B/before/instruction.md)|[答案](oracle/filing-M05-B/before/expected.json)|[题面](tasks/filing-M05-B/after/instruction.md)|[答案](oracle/filing-M05-B/after/expected.json)|
+|[C](tasks/filing-M05-C/change.json)|部分窗口改归其他服务片区，按最新归属表复核。|[题面](tasks/filing-M05-C/before/instruction.md)|[答案](oracle/filing-M05-C/before/expected.json)|[题面](tasks/filing-M05-C/after/instruction.md)|[答案](oracle/filing-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+validate-data 的 Review Methodology and Assumptions 和 Verify Calculations and Aggregations 强调核查纳入范围、指标定义与重算。企业办件台账及制度口径为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/filing-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/filing-M06-A/before/instruction.md)|[答案](oracle/filing-M06-A/before/expected.json)|[题面](tasks/filing-M06-A/after/instruction.md)|[答案](oracle/filing-M06-A/after/expected.json)|
+|[B](tasks/filing-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/filing-M06-B/before/instruction.md)|[答案](oracle/filing-M06-B/before/expected.json)|[题面](tasks/filing-M06-B/after/instruction.md)|[答案](oracle/filing-M06-B/after/expected.json)|
+|[C](tasks/filing-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/filing-M06-C/before/instruction.md)|[答案](oracle/filing-M06-C/before/expected.json)|[题面](tasks/filing-M06-C/after/instruction.md)|[答案](oracle/filing-M06-C/after/expected.json)|
+
+## 科学计算 · 观测站重复脉冲测时
+
+[statistical-analysis](skills/statistical-analysis/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/statistical-analysis/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/README.md)
+
+### M01 数据
+
+上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/station-M01-A/change.json)|整数毫秒 → 十进制秒|[题面](tasks/station-M01-A/before/instruction.md)|[答案](oracle/station-M01-A/before/expected.json)|[题面](tasks/station-M01-A/after/instruction.md)|[答案](oracle/station-M01-A/after/expected.json)|
+|[B](tasks/station-M01-B/change.json)|整数毫秒 → 十进制秒|[题面](tasks/station-M01-B/before/instruction.md)|[答案](oracle/station-M01-B/before/expected.json)|[题面](tasks/station-M01-B/after/instruction.md)|[答案](oracle/station-M01-B/after/expected.json)|
+|[C](tasks/station-M01-C/change.json)|整数毫秒 → 十进制秒|[题面](tasks/station-M01-C/before/instruction.md)|[答案](oracle/station-M01-C/before/expected.json)|[题面](tasks/station-M01-C/after/instruction.md)|[答案](oracle/station-M01-C/after/expected.json)|
+
+### M02 要求
+
+上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/station-M02-A/change.json)|前 3 次测量 → 全部 5 次测量|[题面](tasks/station-M02-A/before/instruction.md)|[答案](oracle/station-M02-A/before/expected.json)|[题面](tasks/station-M02-A/after/instruction.md)|[答案](oracle/station-M02-A/after/expected.json)|
+|[B](tasks/station-M02-B/change.json)|前 3 次测量 → 全部 5 次测量|[题面](tasks/station-M02-B/before/instruction.md)|[答案](oracle/station-M02-B/before/expected.json)|[题面](tasks/station-M02-B/after/instruction.md)|[答案](oracle/station-M02-B/after/expected.json)|
+|[C](tasks/station-M02-C/change.json)|前 3 次测量 → 全部 5 次测量|[题面](tasks/station-M02-C/before/instruction.md)|[答案](oracle/station-M02-C/before/expected.json)|[题面](tasks/station-M02-C/after/instruction.md)|[答案](oracle/station-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/station-M03-A/change.json)|移位指定测点的关键要求，数据及其余文字不变。|[题面](tasks/station-M03-A/before/instruction.md)|[答案](oracle/station-M03-A/before/expected.json)|[题面](tasks/station-M03-A/after/instruction.md)|[答案](oracle/station-M03-A/after/expected.json)|
+|[B](tasks/station-M03-B/change.json)|移位指定测点的关键要求，数据及其余文字不变。|[题面](tasks/station-M03-B/before/instruction.md)|[答案](oracle/station-M03-B/before/expected.json)|[题面](tasks/station-M03-B/after/instruction.md)|[答案](oracle/station-M03-B/after/expected.json)|
+|[C](tasks/station-M03-C/change.json)|移位指定测点的关键要求，数据及其余文字不变。|[题面](tasks/station-M03-C/before/instruction.md)|[答案](oracle/station-M03-C/before/expected.json)|[题面](tasks/station-M03-C/after/instruction.md)|[答案](oracle/station-M03-C/after/expected.json)|
+
+### M04 方法
+
+上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/station-M04-A/change.json)|算术均值 → 中位数|[题面](tasks/station-M04-A/before/instruction.md)|[答案](oracle/station-M04-A/before/expected.json)|[题面](tasks/station-M04-A/after/instruction.md)|[答案](oracle/station-M04-A/after/expected.json)|
+|[B](tasks/station-M04-B/change.json)|算术均值 → 中位数|[题面](tasks/station-M04-B/before/instruction.md)|[答案](oracle/station-M04-B/before/expected.json)|[题面](tasks/station-M04-B/after/instruction.md)|[答案](oracle/station-M04-B/after/expected.json)|
+|[C](tasks/station-M04-C/change.json)|算术均值 → 中位数|[题面](tasks/station-M04-C/before/instruction.md)|[答案](oracle/station-M04-C/before/expected.json)|[题面](tasks/station-M04-C/after/instruction.md)|[答案](oracle/station-M04-C/after/expected.json)|
+
+### M05 关系
+
+上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/station-M05-A/change.json)|变更记录与测点的对应表，依照当前映射计算。|[题面](tasks/station-M05-A/before/instruction.md)|[答案](oracle/station-M05-A/before/expected.json)|[题面](tasks/station-M05-A/after/instruction.md)|[答案](oracle/station-M05-A/after/expected.json)|
+|[B](tasks/station-M05-B/change.json)|变更记录与测点的对应表，依照当前映射计算。|[题面](tasks/station-M05-B/before/instruction.md)|[答案](oracle/station-M05-B/before/expected.json)|[题面](tasks/station-M05-B/after/instruction.md)|[答案](oracle/station-M05-B/after/expected.json)|
+|[C](tasks/station-M05-C/change.json)|变更记录与测点的对应表，依照当前映射计算。|[题面](tasks/station-M05-C/before/instruction.md)|[答案](oracle/station-M05-C/before/expected.json)|[题面](tasks/station-M05-C/after/instruction.md)|[答案](oracle/station-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+上游 statistical-analysis 的 Central Tendency 描述均值与中位数及异常值对统计量的影响。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/station-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/station-M06-A/before/instruction.md)|[答案](oracle/station-M06-A/before/expected.json)|[题面](tasks/station-M06-A/after/instruction.md)|[答案](oracle/station-M06-A/after/expected.json)|
+|[B](tasks/station-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/station-M06-B/before/instruction.md)|[答案](oracle/station-M06-B/before/expected.json)|[题面](tasks/station-M06-B/after/instruction.md)|[答案](oracle/station-M06-B/after/expected.json)|
+|[C](tasks/station-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/station-M06-C/before/instruction.md)|[答案](oracle/station-M06-C/before/expected.json)|[题面](tasks/station-M06-C/after/instruction.md)|[答案](oracle/station-M06-C/after/expected.json)|
+
+## 工厂机器操控 · 伺服位移台离线阶跃回放
+
+[simulation-metrics](skills/simulation-metrics/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/adaptive-cruise-control/environment/skills/simulation-metrics/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/adaptive-cruise-control/task.md)
+
+### M01 数据
+
+上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/servo-M01-A/change.json)|毫米 → 微米|[题面](tasks/servo-M01-A/before/instruction.md)|[答案](oracle/servo-M01-A/before/expected.json)|[题面](tasks/servo-M01-A/after/instruction.md)|[答案](oracle/servo-M01-A/after/expected.json)|
+|[B](tasks/servo-M01-B/change.json)|毫米 → 微米|[题面](tasks/servo-M01-B/before/instruction.md)|[答案](oracle/servo-M01-B/before/expected.json)|[题面](tasks/servo-M01-B/after/instruction.md)|[答案](oracle/servo-M01-B/after/expected.json)|
+|[C](tasks/servo-M01-C/change.json)|毫米 → 微米|[题面](tasks/servo-M01-C/before/instruction.md)|[答案](oracle/servo-M01-C/before/expected.json)|[题面](tasks/servo-M01-C/after/instruction.md)|[答案](oracle/servo-M01-C/after/expected.json)|
+
+### M02 要求
+
+上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/servo-M02-A/change.json)|报告所有试验 → 仅报告超调百分数达到下界的试验|[题面](tasks/servo-M02-A/before/instruction.md)|[答案](oracle/servo-M02-A/before/expected.json)|[题面](tasks/servo-M02-A/after/instruction.md)|[答案](oracle/servo-M02-A/after/expected.json)|
+|[B](tasks/servo-M02-B/change.json)|报告所有试验 → 仅报告超调百分数达到下界的试验|[题面](tasks/servo-M02-B/before/instruction.md)|[答案](oracle/servo-M02-B/before/expected.json)|[题面](tasks/servo-M02-B/after/instruction.md)|[答案](oracle/servo-M02-B/after/expected.json)|
+|[C](tasks/servo-M02-C/change.json)|报告所有试验 → 仅报告超调百分数达到下界的试验|[题面](tasks/servo-M02-C/before/instruction.md)|[答案](oracle/servo-M02-C/before/expected.json)|[题面](tasks/servo-M02-C/after/instruction.md)|[答案](oracle/servo-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/servo-M03-A/change.json)|移位指定测点的关键要求，数据及其余文字不变。|[题面](tasks/servo-M03-A/before/instruction.md)|[答案](oracle/servo-M03-A/before/expected.json)|[题面](tasks/servo-M03-A/after/instruction.md)|[答案](oracle/servo-M03-A/after/expected.json)|
+|[B](tasks/servo-M03-B/change.json)|移位指定测点的关键要求，数据及其余文字不变。|[题面](tasks/servo-M03-B/before/instruction.md)|[答案](oracle/servo-M03-B/before/expected.json)|[题面](tasks/servo-M03-B/after/instruction.md)|[答案](oracle/servo-M03-B/after/expected.json)|
+|[C](tasks/servo-M03-C/change.json)|移位指定测点的关键要求，数据及其余文字不变。|[题面](tasks/servo-M03-C/before/instruction.md)|[答案](oracle/servo-M03-C/before/expected.json)|[题面](tasks/servo-M03-C/after/instruction.md)|[答案](oracle/servo-M03-C/after/expected.json)|
+
+### M04 方法
+
+上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/servo-M04-A/change.json)|峰值超调 → 末样本绝对偏差|[题面](tasks/servo-M04-A/before/instruction.md)|[答案](oracle/servo-M04-A/before/expected.json)|[题面](tasks/servo-M04-A/after/instruction.md)|[答案](oracle/servo-M04-A/after/expected.json)|
+|[B](tasks/servo-M04-B/change.json)|峰值超调 → 末样本绝对偏差|[题面](tasks/servo-M04-B/before/instruction.md)|[答案](oracle/servo-M04-B/before/expected.json)|[题面](tasks/servo-M04-B/after/instruction.md)|[答案](oracle/servo-M04-B/after/expected.json)|
+|[C](tasks/servo-M04-C/change.json)|峰值超调 → 末样本绝对偏差|[题面](tasks/servo-M04-C/before/instruction.md)|[答案](oracle/servo-M04-C/before/expected.json)|[题面](tasks/servo-M04-C/after/instruction.md)|[答案](oracle/servo-M04-C/after/expected.json)|
+
+### M05 关系
+
+上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/servo-M05-A/change.json)|变更记录与测点的对应表，依照当前映射计算。|[题面](tasks/servo-M05-A/before/instruction.md)|[答案](oracle/servo-M05-A/before/expected.json)|[题面](tasks/servo-M05-A/after/instruction.md)|[答案](oracle/servo-M05-A/after/expected.json)|
+|[B](tasks/servo-M05-B/change.json)|变更记录与测点的对应表，依照当前映射计算。|[题面](tasks/servo-M05-B/before/instruction.md)|[答案](oracle/servo-M05-B/before/expected.json)|[题面](tasks/servo-M05-B/after/instruction.md)|[答案](oracle/servo-M05-B/after/expected.json)|
+|[C](tasks/servo-M05-C/change.json)|变更记录与测点的对应表，依照当前映射计算。|[题面](tasks/servo-M05-C/before/instruction.md)|[答案](oracle/servo-M05-C/before/expected.json)|[题面](tasks/servo-M05-C/after/instruction.md)|[答案](oracle/servo-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+上游 simulation-metrics 的 Overshoot 和 Steady-State Error。将离散响应统计迁移到伺服台仿真，末值口径由本题定义。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/servo-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/servo-M06-A/before/instruction.md)|[答案](oracle/servo-M06-A/before/expected.json)|[题面](tasks/servo-M06-A/after/instruction.md)|[答案](oracle/servo-M06-A/after/expected.json)|
+|[B](tasks/servo-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/servo-M06-B/before/instruction.md)|[答案](oracle/servo-M06-B/before/expected.json)|[题面](tasks/servo-M06-B/after/instruction.md)|[答案](oracle/servo-M06-B/after/expected.json)|
+|[C](tasks/servo-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/servo-M06-C/before/instruction.md)|[答案](oracle/servo-M06-C/before/expected.json)|[题面](tasks/servo-M06-C/after/instruction.md)|[答案](oracle/servo-M06-C/after/expected.json)|
+
+## 金融 · 预付费用分摊与月末入账
+
+[journal-entry-prep](skills/journal-entry-prep/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/journal-entry-prep/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md)
+
+### M01 数据
+
+journal-entry-prep 的 Prepaid Expense Amortization 涵盖受益期间、月摊销额及借贷方向。用量分配及部门归属为模拟业务约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/prepaid-M01-A/change.json)|预付金额从元改列为分。|[题面](tasks/prepaid-M01-A/before/instruction.md)|[答案](oracle/prepaid-M01-A/before/expected.json)|[题面](tasks/prepaid-M01-A/after/instruction.md)|[答案](oracle/prepaid-M01-A/after/expected.json)|
+|[B](tasks/prepaid-M01-B/change.json)|预付金额从元改列为分。|[题面](tasks/prepaid-M01-B/before/instruction.md)|[答案](oracle/prepaid-M01-B/before/expected.json)|[题面](tasks/prepaid-M01-B/after/instruction.md)|[答案](oracle/prepaid-M01-B/after/expected.json)|
+|[C](tasks/prepaid-M01-C/change.json)|预付金额从元改列为分。|[题面](tasks/prepaid-M01-C/before/instruction.md)|[答案](oracle/prepaid-M01-C/before/expected.json)|[题面](tasks/prepaid-M01-C/after/instruction.md)|[答案](oracle/prepaid-M01-C/after/expected.json)|
+
+### M02 要求
+
+journal-entry-prep 的 Prepaid Expense Amortization 涵盖受益期间、月摊销额及借贷方向。用量分配及部门归属为模拟业务约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/prepaid-M02-A/change.json)|费用汇总从全部合同类型收窄到维护合同。|[题面](tasks/prepaid-M02-A/before/instruction.md)|[答案](oracle/prepaid-M02-A/before/expected.json)|[题面](tasks/prepaid-M02-A/after/instruction.md)|[答案](oracle/prepaid-M02-A/after/expected.json)|
+|[B](tasks/prepaid-M02-B/change.json)|费用汇总从全部合同类型收窄到维护合同。|[题面](tasks/prepaid-M02-B/before/instruction.md)|[答案](oracle/prepaid-M02-B/before/expected.json)|[题面](tasks/prepaid-M02-B/after/instruction.md)|[答案](oracle/prepaid-M02-B/after/expected.json)|
+|[C](tasks/prepaid-M02-C/change.json)|费用汇总从全部合同类型收窄到维护合同。|[题面](tasks/prepaid-M02-C/before/instruction.md)|[答案](oracle/prepaid-M02-C/before/expected.json)|[题面](tasks/prepaid-M02-C/after/instruction.md)|[答案](oracle/prepaid-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+journal-entry-prep 的 Prepaid Expense Amortization 涵盖受益期间、月摊销额及借贷方向。用量分配及部门归属为模拟业务约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/prepaid-M03-A/change.json)|把只计生效合同的要求移至末段。|[题面](tasks/prepaid-M03-A/before/instruction.md)|[答案](oracle/prepaid-M03-A/before/expected.json)|[题面](tasks/prepaid-M03-A/after/instruction.md)|[答案](oracle/prepaid-M03-A/after/expected.json)|
+|[B](tasks/prepaid-M03-B/change.json)|把只计生效合同的要求移至末段。|[题面](tasks/prepaid-M03-B/before/instruction.md)|[答案](oracle/prepaid-M03-B/before/expected.json)|[题面](tasks/prepaid-M03-B/after/instruction.md)|[答案](oracle/prepaid-M03-B/after/expected.json)|
+|[C](tasks/prepaid-M03-C/change.json)|把只计生效合同的要求移至末段。|[题面](tasks/prepaid-M03-C/before/instruction.md)|[答案](oracle/prepaid-M03-C/before/expected.json)|[题面](tasks/prepaid-M03-C/after/instruction.md)|[答案](oracle/prepaid-M03-C/after/expected.json)|
+
+### M04 方法
+
+journal-entry-prep 的 Prepaid Expense Amortization 涵盖受益期间、月摊销额及借贷方向。用量分配及部门归属为模拟业务约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/prepaid-M04-A/change.json)|按受益月数均摊改为按当月实际使用份额摊销。|[题面](tasks/prepaid-M04-A/before/instruction.md)|[答案](oracle/prepaid-M04-A/before/expected.json)|[题面](tasks/prepaid-M04-A/after/instruction.md)|[答案](oracle/prepaid-M04-A/after/expected.json)|
+|[B](tasks/prepaid-M04-B/change.json)|按受益月数均摊改为按当月实际使用份额摊销。|[题面](tasks/prepaid-M04-B/before/instruction.md)|[答案](oracle/prepaid-M04-B/before/expected.json)|[题面](tasks/prepaid-M04-B/after/instruction.md)|[答案](oracle/prepaid-M04-B/after/expected.json)|
+|[C](tasks/prepaid-M04-C/change.json)|按受益月数均摊改为按当月实际使用份额摊销。|[题面](tasks/prepaid-M04-C/before/instruction.md)|[答案](oracle/prepaid-M04-C/before/expected.json)|[题面](tasks/prepaid-M04-C/after/instruction.md)|[答案](oracle/prepaid-M04-C/after/expected.json)|
+
+### M05 关系
+
+journal-entry-prep 的 Prepaid Expense Amortization 涵盖受益期间、月摊销额及借贷方向。用量分配及部门归属为模拟业务约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/prepaid-M05-A/change.json)|合同的费用承担部门改派，仍只生成北部的分录。|[题面](tasks/prepaid-M05-A/before/instruction.md)|[答案](oracle/prepaid-M05-A/before/expected.json)|[题面](tasks/prepaid-M05-A/after/instruction.md)|[答案](oracle/prepaid-M05-A/after/expected.json)|
+|[B](tasks/prepaid-M05-B/change.json)|合同的费用承担部门改派，仍只生成北部的分录。|[题面](tasks/prepaid-M05-B/before/instruction.md)|[答案](oracle/prepaid-M05-B/before/expected.json)|[题面](tasks/prepaid-M05-B/after/instruction.md)|[答案](oracle/prepaid-M05-B/after/expected.json)|
+|[C](tasks/prepaid-M05-C/change.json)|合同的费用承担部门改派，仍只生成北部的分录。|[题面](tasks/prepaid-M05-C/before/instruction.md)|[答案](oracle/prepaid-M05-C/before/expected.json)|[题面](tasks/prepaid-M05-C/after/instruction.md)|[答案](oracle/prepaid-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+journal-entry-prep 的 Prepaid Expense Amortization 涵盖受益期间、月摊销额及借贷方向。用量分配及部门归属为模拟业务约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/prepaid-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/prepaid-M06-A/before/instruction.md)|[答案](oracle/prepaid-M06-A/before/expected.json)|[题面](tasks/prepaid-M06-A/after/instruction.md)|[答案](oracle/prepaid-M06-A/after/expected.json)|
+|[B](tasks/prepaid-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/prepaid-M06-B/before/instruction.md)|[答案](oracle/prepaid-M06-B/before/expected.json)|[题面](tasks/prepaid-M06-B/after/instruction.md)|[答案](oracle/prepaid-M06-B/after/expected.json)|
+|[C](tasks/prepaid-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/prepaid-M06-C/before/instruction.md)|[答案](oracle/prepaid-M06-C/before/expected.json)|[题面](tasks/prepaid-M06-C/after/instruction.md)|[答案](oracle/prepaid-M06-C/after/expected.json)|
+
 ## 政企服务 · 航天项目办公室年度预算复核
 
 [data-reconciliation](skills/data-reconciliation/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/environment/skills/data-reconciliation/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md)

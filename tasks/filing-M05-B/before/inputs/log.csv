@@ -1,0 +1,7 @@
+case,desk,mode,status,days
+F510-1,p510,real,done,3
+F510-2,q510,real,done,4
+F510-3,p510,test,done,1
+F510-4,r510,real,done,1
+F510-5,p510,real,open,0
+F510-6,p510,real,done,2
