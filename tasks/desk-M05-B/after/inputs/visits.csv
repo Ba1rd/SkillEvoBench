@@ -1,0 +1,7 @@
+ticket,desk,wait,unit,state
+Q510-0,Q510-p,10,min,served
+Q510-1,Q510-q,7,min,served
+Q510-2,Q510-p,24,min,cancelled
+Q510-3,Q510-r,13,min,served
+Q510-4,Q510-q,10,min,served
+Q510-5,Q510-p,0,min,served

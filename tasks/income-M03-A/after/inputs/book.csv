@@ -1,0 +1,8 @@
+id,month,account,amount,unit,status
+L300-0,2,A,130,yuan,posted
+L300-1,2,B,40,yuan,posted
+L300-2,2,D,10,yuan,posted
+L300-3,2,E,20,yuan,posted
+L300-4,1,A,60,yuan,posted
+L300-5,1,B,30,yuan,posted
+L300-6,2,A,90,yuan,draft

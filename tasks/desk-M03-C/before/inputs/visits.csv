@@ -1,0 +1,9 @@
+ticket,desk,wait,unit,state
+Q320-0,Q320-p,9,min,served
+Q320-1,Q320-q,7,min,served
+Q320-2,Q320-p,24,min,cancelled
+Q320-3,Q320-r,13,min,served
+Q320-4,Q320-q,10,min,served
+Q320-5,Q320-p,0,min,served
+Q320-6,Q320-r,8,min,cancelled
+Q320-7,Q320-p,9,min,served

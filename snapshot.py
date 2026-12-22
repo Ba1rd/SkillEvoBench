@@ -7,6 +7,10 @@ SB = 'benchflow-ai/skillsbench'
 AN = 'anthropics/knowledge-work-plugins'
 LOCK = {SB:'c4fd665ad7221c9071263668fd77adf6ad3703d7',AN:'cda82fc853026cda5cfac488ea6d931cf5c89859'}
 SOURCES = {
+ 'desk':('政企服务','企业窗口排队记录统计','sql-queries','data'),
+ 'lake':('科学计算','湖泊温度的长期趋势','trend-analysis','lake-warming-attribution'),
+ 'defects':('工厂机器操控','设备工位故障原因编码','manufacturing-failure-reason-codebook-normalization','manufacturing-codebook-normalization'),
+ 'income':('金融','月度损益表与营业成本核对','financial-statements','finance'),
  'filing':('政企服务','企业办件数据复核','validate-data','data'),
  'station':('科学计算','观测站重复脉冲测时','statistical-analysis','data'),
  'servo':('工厂机器操控','伺服位移台离线阶跃回放','simulation-metrics','adaptive-cruise-control'),
@@ -34,7 +38,7 @@ def snapshot():
             blob=subprocess.check_output(['git','-C',str(tree),'rev-parse',LOCK[repo]+':'+path],text=True).strip()
             raw=(tree/path).read_bytes()
             row=dict(local=local,repo=repo,commit=LOCK[repo],path=path,blob=blob,
-                     spdx='MIT' if 'flood-detection/' in path else 'Apache-2.0',sha256=hashlib.sha256(raw).hexdigest())
+                     spdx='MIT' if b'license: MIT' in raw[:700] else 'Apache-2.0',sha256=hashlib.sha256(raw).hexdigest())
         if hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()!=row['blob']:
             raise ValueError(local+' does not match locked Git tree')
         dest=ROOT/local
@@ -52,6 +56,8 @@ def snapshot():
             take(repo,task+'/CONNECTORS.md','CONNECTORS.md')
         if fam=='filing':
             take(repo,task+'/CONNECTORS.md','support/data/CONNECTORS.md')
+        if fam=='income':
+            take(repo,task+'/CONNECTORS.md','support/finance/CONNECTORS.md')
     take(SB,'LICENSE','licenses/SkillsBench-LICENSE')
     (ROOT/'sources.lock.json').write_text(json.dumps(list(records.values()),ensure_ascii=False,indent=2)+'\n','utf8')
 if __name__=='__main__':

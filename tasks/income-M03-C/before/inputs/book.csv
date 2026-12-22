@@ -1,0 +1,11 @@
+id,month,account,amount,unit,status
+L320-0,2,A,150,yuan,posted
+L320-1,2,B,220,yuan,posted
+L320-2,2,D,10,yuan,posted
+L320-3,2,E,20,yuan,posted
+L320-4,1,A,60,yuan,posted
+L320-5,1,B,30,yuan,posted
+L320-6,1,D,5,yuan,posted
+L320-7,2,A,0,yuan,posted
+L320-8,2,B,5,yuan,posted
+L320-9,2,A,90,yuan,draft

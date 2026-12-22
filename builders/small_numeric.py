@@ -11,7 +11,7 @@ def make(fam,kind,variant,changed):
     n=(1,3,6)[b] if kind!='M06' else 400+200*b
     cmd=kind if changed else ''
     metric=fam=='servo'
-    if metric and kind=='M02':
+    if (metric and kind=='M02') or kind=='M03':
         n=max(n,2)
     assert metric or fam=='station'
     labels={
@@ -55,7 +55,7 @@ def make(fam,kind,variant,changed):
             row=dict(id=trial,selected=pick,unit=unit,
                      series={a:encode(left),('Y' if a=='X' else 'X'):encode(right)})
         field='curves' if metric else 'series'
-        row[field]=dict(sorted(row[field].items(),reverse=(i+int(kind[-1]))%2==0))
+        row[field]=dict(sorted(row[field].items(),reverse=kind!='M03' and (i+int(kind[-1]))%2==0))
         test.append(row)
     if b:
         rng.shuffle(test)

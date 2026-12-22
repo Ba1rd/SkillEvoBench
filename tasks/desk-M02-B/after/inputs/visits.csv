@@ -1,0 +1,7 @@
+ticket,desk,wait,unit,state
+Q210-0,Q210-p,5,min,served
+Q210-1,Q210-q,3,min,served
+Q210-2,Q210-p,24,min,cancelled
+Q210-3,Q210-r,13,min,served
+Q210-4,Q210-q,7,min,served
+Q210-5,Q210-p,0,min,served

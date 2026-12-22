@@ -1,0 +1,5 @@
+ticket,desk,wait,unit,state
+Q100-0,Q100-p,180,sec,served
+Q100-1,Q100-q,120,sec,served
+Q100-2,Q100-p,1440,sec,cancelled
+Q100-3,Q100-r,780,sec,served

@@ -2,6 +2,262 @@
 
 每行一组变化在一批输入上的对照。A 可用于开发，B/C 分开留出。答案留在评测端。
 
+## 政企服务 · 企业窗口排队记录统计
+
+[sql-queries](skills/sql-queries/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/sql-queries/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/README.md)
+
+### M01 数据
+
+sql-queries 包含按键连接、分组聚合及计数示例。窗口和排队规则为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/desk-M01-A/change.json)|等候时长由分钟改用秒或两种单位混合记录。|[题面](tasks/desk-M01-A/before/instruction.md)|[答案](oracle/desk-M01-A/before/expected.json)|[题面](tasks/desk-M01-A/after/instruction.md)|[答案](oracle/desk-M01-A/after/expected.json)|
+|[B](tasks/desk-M01-B/change.json)|等候时长由分钟改用秒或两种单位混合记录。|[题面](tasks/desk-M01-B/before/instruction.md)|[答案](oracle/desk-M01-B/before/expected.json)|[题面](tasks/desk-M01-B/after/instruction.md)|[答案](oracle/desk-M01-B/after/expected.json)|
+|[C](tasks/desk-M01-C/change.json)|等候时长由分钟改用秒或两种单位混合记录。|[题面](tasks/desk-M01-C/before/instruction.md)|[答案](oracle/desk-M01-C/before/expected.json)|[题面](tasks/desk-M01-C/after/instruction.md)|[答案](oracle/desk-M01-C/after/expected.json)|
+
+### M02 要求
+
+sql-queries 包含按键连接、分组聚合及计数示例。窗口和排队规则为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/desk-M02-A/change.json)|只计等候至少 3 分钟的记录，含边界。|[题面](tasks/desk-M02-A/before/instruction.md)|[答案](oracle/desk-M02-A/before/expected.json)|[题面](tasks/desk-M02-A/after/instruction.md)|[答案](oracle/desk-M02-A/after/expected.json)|
+|[B](tasks/desk-M02-B/change.json)|只计等候至少 5 分钟的记录，含边界。|[题面](tasks/desk-M02-B/before/instruction.md)|[答案](oracle/desk-M02-B/before/expected.json)|[题面](tasks/desk-M02-B/after/instruction.md)|[答案](oracle/desk-M02-B/after/expected.json)|
+|[C](tasks/desk-M02-C/change.json)|只计等候至少 7 分钟的记录，含边界。|[题面](tasks/desk-M02-C/before/instruction.md)|[答案](oracle/desk-M02-C/before/expected.json)|[题面](tasks/desk-M02-C/after/instruction.md)|[答案](oracle/desk-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+sql-queries 包含按键连接、分组聚合及计数示例。窗口和排队规则为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/desk-M03-A/change.json)|把仅计已接待记录的条件移到末段。|[题面](tasks/desk-M03-A/before/instruction.md)|[答案](oracle/desk-M03-A/before/expected.json)|[题面](tasks/desk-M03-A/after/instruction.md)|[答案](oracle/desk-M03-A/after/expected.json)|
+|[B](tasks/desk-M03-B/change.json)|把仅计已接待记录的条件移到末段。|[题面](tasks/desk-M03-B/before/instruction.md)|[答案](oracle/desk-M03-B/before/expected.json)|[题面](tasks/desk-M03-B/after/instruction.md)|[答案](oracle/desk-M03-B/after/expected.json)|
+|[C](tasks/desk-M03-C/change.json)|把仅计已接待记录的条件移到末段。|[题面](tasks/desk-M03-C/before/instruction.md)|[答案](oracle/desk-M03-C/before/expected.json)|[题面](tasks/desk-M03-C/after/instruction.md)|[答案](oracle/desk-M03-C/after/expected.json)|
+
+### M04 方法
+
+sql-queries 包含按键连接、分组聚合及计数示例。窗口和排队规则为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/desk-M04-A/change.json)|等候时间从求总和改为取最大值。|[题面](tasks/desk-M04-A/before/instruction.md)|[答案](oracle/desk-M04-A/before/expected.json)|[题面](tasks/desk-M04-A/after/instruction.md)|[答案](oracle/desk-M04-A/after/expected.json)|
+|[B](tasks/desk-M04-B/change.json)|等候时间从求总和改为取最大值。|[题面](tasks/desk-M04-B/before/instruction.md)|[答案](oracle/desk-M04-B/before/expected.json)|[题面](tasks/desk-M04-B/after/instruction.md)|[答案](oracle/desk-M04-B/after/expected.json)|
+|[C](tasks/desk-M04-C/change.json)|等候时间从求总和改为取最大值。|[题面](tasks/desk-M04-C/before/instruction.md)|[答案](oracle/desk-M04-C/before/expected.json)|[题面](tasks/desk-M04-C/after/instruction.md)|[答案](oracle/desk-M04-C/after/expected.json)|
+
+### M05 关系
+
+sql-queries 包含按键连接、分组聚合及计数示例。窗口和排队规则为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/desk-M05-A/change.json)|将 q 窗口从东区划归西区。|[题面](tasks/desk-M05-A/before/instruction.md)|[答案](oracle/desk-M05-A/before/expected.json)|[题面](tasks/desk-M05-A/after/instruction.md)|[答案](oracle/desk-M05-A/after/expected.json)|
+|[B](tasks/desk-M05-B/change.json)|将 q 窗口从东区划归西区。|[题面](tasks/desk-M05-B/before/instruction.md)|[答案](oracle/desk-M05-B/before/expected.json)|[题面](tasks/desk-M05-B/after/instruction.md)|[答案](oracle/desk-M05-B/after/expected.json)|
+|[C](tasks/desk-M05-C/change.json)|将 q 窗口从东区划归西区。|[题面](tasks/desk-M05-C/before/instruction.md)|[答案](oracle/desk-M05-C/before/expected.json)|[题面](tasks/desk-M05-C/after/instruction.md)|[答案](oracle/desk-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+sql-queries 包含按键连接、分组聚合及计数示例。窗口和排队规则为合成场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/desk-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/desk-M06-A/before/instruction.md)|[答案](oracle/desk-M06-A/before/expected.json)|[题面](tasks/desk-M06-A/after/instruction.md)|[答案](oracle/desk-M06-A/after/expected.json)|
+|[B](tasks/desk-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/desk-M06-B/before/instruction.md)|[答案](oracle/desk-M06-B/before/expected.json)|[题面](tasks/desk-M06-B/after/instruction.md)|[答案](oracle/desk-M06-B/after/expected.json)|
+|[C](tasks/desk-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/desk-M06-C/before/instruction.md)|[答案](oracle/desk-M06-C/before/expected.json)|[题面](tasks/desk-M06-C/after/instruction.md)|[答案](oracle/desk-M06-C/after/expected.json)|
+
+## 科学计算 · 湖泊温度的长期趋势
+
+[trend-analysis](skills/trend-analysis/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/lake-warming-attribution/environment/skills/trend-analysis/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/lake-warming-attribution/task.md)
+
+### M01 数据
+
+上游湖温任务第一问的斜率部分。trend-analysis 列出线性回归与 Sen 斜率。测站、终审状态及模拟年温为派生场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/lake-M01-A/change.json)|年均温从毫摄氏度整数改为摄氏度小数。|[题面](tasks/lake-M01-A/before/instruction.md)|[答案](oracle/lake-M01-A/before/expected.json)|[题面](tasks/lake-M01-A/after/instruction.md)|[答案](oracle/lake-M01-A/after/expected.json)|
+|[B](tasks/lake-M01-B/change.json)|年均温从毫摄氏度整数改为摄氏度小数。|[题面](tasks/lake-M01-B/before/instruction.md)|[答案](oracle/lake-M01-B/before/expected.json)|[题面](tasks/lake-M01-B/after/instruction.md)|[答案](oracle/lake-M01-B/after/expected.json)|
+|[C](tasks/lake-M01-C/change.json)|年均温从毫摄氏度整数改为摄氏度小数。|[题面](tasks/lake-M01-C/before/instruction.md)|[答案](oracle/lake-M01-C/before/expected.json)|[题面](tasks/lake-M01-C/after/instruction.md)|[答案](oracle/lake-M01-C/after/expected.json)|
+
+### M02 要求
+
+上游湖温任务第一问的斜率部分。trend-analysis 列出线性回归与 Sen 斜率。测站、终审状态及模拟年温为派生场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/lake-M02-A/change.json)|统计截止年从 2021 调整到 2020。|[题面](tasks/lake-M02-A/before/instruction.md)|[答案](oracle/lake-M02-A/before/expected.json)|[题面](tasks/lake-M02-A/after/instruction.md)|[答案](oracle/lake-M02-A/after/expected.json)|
+|[B](tasks/lake-M02-B/change.json)|统计截止年从 2021 调整到 2019。|[题面](tasks/lake-M02-B/before/instruction.md)|[答案](oracle/lake-M02-B/before/expected.json)|[题面](tasks/lake-M02-B/after/instruction.md)|[答案](oracle/lake-M02-B/after/expected.json)|
+|[C](tasks/lake-M02-C/change.json)|统计截止年从 2021 调整到 2018。|[题面](tasks/lake-M02-C/before/instruction.md)|[答案](oracle/lake-M02-C/before/expected.json)|[题面](tasks/lake-M02-C/after/instruction.md)|[答案](oracle/lake-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+上游湖温任务第一问的斜率部分。trend-analysis 列出线性回归与 Sen 斜率。测站、终审状态及模拟年温为派生场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/lake-M03-A/change.json)|仅移动终审记录的筛选句。|[题面](tasks/lake-M03-A/before/instruction.md)|[答案](oracle/lake-M03-A/before/expected.json)|[题面](tasks/lake-M03-A/after/instruction.md)|[答案](oracle/lake-M03-A/after/expected.json)|
+|[B](tasks/lake-M03-B/change.json)|仅移动终审记录的筛选句。|[题面](tasks/lake-M03-B/before/instruction.md)|[答案](oracle/lake-M03-B/before/expected.json)|[题面](tasks/lake-M03-B/after/instruction.md)|[答案](oracle/lake-M03-B/after/expected.json)|
+|[C](tasks/lake-M03-C/change.json)|仅移动终审记录的筛选句。|[题面](tasks/lake-M03-C/before/instruction.md)|[答案](oracle/lake-M03-C/before/expected.json)|[题面](tasks/lake-M03-C/after/instruction.md)|[答案](oracle/lake-M03-C/after/expected.json)|
+
+### M04 方法
+
+上游湖温任务第一问的斜率部分。trend-analysis 列出线性回归与 Sen 斜率。测站、终审状态及模拟年温为派生场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/lake-M04-A/change.json)|最小二乘回归改为 Sen 斜率。|[题面](tasks/lake-M04-A/before/instruction.md)|[答案](oracle/lake-M04-A/before/expected.json)|[题面](tasks/lake-M04-A/after/instruction.md)|[答案](oracle/lake-M04-A/after/expected.json)|
+|[B](tasks/lake-M04-B/change.json)|最小二乘回归改为 Sen 斜率。|[题面](tasks/lake-M04-B/before/instruction.md)|[答案](oracle/lake-M04-B/before/expected.json)|[题面](tasks/lake-M04-B/after/instruction.md)|[答案](oracle/lake-M04-B/after/expected.json)|
+|[C](tasks/lake-M04-C/change.json)|最小二乘回归改为 Sen 斜率。|[题面](tasks/lake-M04-C/before/instruction.md)|[答案](oracle/lake-M04-C/before/expected.json)|[题面](tasks/lake-M04-C/after/instruction.md)|[答案](oracle/lake-M04-C/after/expected.json)|
+
+### M05 关系
+
+上游湖温任务第一问的斜率部分。trend-analysis 列出线性回归与 Sen 斜率。测站、终审状态及模拟年温为派生场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/lake-M05-A/change.json)|更新部分湖泊的代表测站映射。|[题面](tasks/lake-M05-A/before/instruction.md)|[答案](oracle/lake-M05-A/before/expected.json)|[题面](tasks/lake-M05-A/after/instruction.md)|[答案](oracle/lake-M05-A/after/expected.json)|
+|[B](tasks/lake-M05-B/change.json)|更新部分湖泊的代表测站映射。|[题面](tasks/lake-M05-B/before/instruction.md)|[答案](oracle/lake-M05-B/before/expected.json)|[题面](tasks/lake-M05-B/after/instruction.md)|[答案](oracle/lake-M05-B/after/expected.json)|
+|[C](tasks/lake-M05-C/change.json)|更新部分湖泊的代表测站映射。|[题面](tasks/lake-M05-C/before/instruction.md)|[答案](oracle/lake-M05-C/before/expected.json)|[题面](tasks/lake-M05-C/after/instruction.md)|[答案](oracle/lake-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+上游湖温任务第一问的斜率部分。trend-analysis 列出线性回归与 Sen 斜率。测站、终审状态及模拟年温为派生场景。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/lake-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/lake-M06-A/before/instruction.md)|[答案](oracle/lake-M06-A/before/expected.json)|[题面](tasks/lake-M06-A/after/instruction.md)|[答案](oracle/lake-M06-A/after/expected.json)|
+|[B](tasks/lake-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/lake-M06-B/before/instruction.md)|[答案](oracle/lake-M06-B/before/expected.json)|[题面](tasks/lake-M06-B/after/instruction.md)|[答案](oracle/lake-M06-B/after/expected.json)|
+|[C](tasks/lake-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/lake-M06-C/before/instruction.md)|[答案](oracle/lake-M06-C/before/expected.json)|[题面](tasks/lake-M06-C/after/instruction.md)|[答案](oracle/lake-M06-C/after/expected.json)|
+
+## 工厂机器操控 · 设备工位故障原因编码
+
+[manufacturing-failure-reason-codebook-normalization](skills/manufacturing-failure-reason-codebook-normalization/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-codebook-normalization/environment/skills/manufacturing-failure-reason-codebook-normalization/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-codebook-normalization/task.md)
+
+### M01 数据
+
+原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/defects-M01-A/change.json)|导出日志改用全角分号。|[题面](tasks/defects-M01-A/before/instruction.md)|[答案](oracle/defects-M01-A/before/expected.json)|[题面](tasks/defects-M01-A/after/instruction.md)|[答案](oracle/defects-M01-A/after/expected.json)|
+|[B](tasks/defects-M01-B/change.json)|导出日志改用全角分号。|[题面](tasks/defects-M01-B/before/instruction.md)|[答案](oracle/defects-M01-B/before/expected.json)|[题面](tasks/defects-M01-B/after/instruction.md)|[答案](oracle/defects-M01-B/after/expected.json)|
+|[C](tasks/defects-M01-C/change.json)|导出日志改用全角分号。|[题面](tasks/defects-M01-C/before/instruction.md)|[答案](oracle/defects-M01-C/before/expected.json)|[题面](tasks/defects-M01-C/after/instruction.md)|[答案](oracle/defects-M01-C/after/expected.json)|
+
+### M02 要求
+
+原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/defects-M02-A/change.json)|仅汇总产线来源，剔除返修单。|[题面](tasks/defects-M02-A/before/instruction.md)|[答案](oracle/defects-M02-A/before/expected.json)|[题面](tasks/defects-M02-A/after/instruction.md)|[答案](oracle/defects-M02-A/after/expected.json)|
+|[B](tasks/defects-M02-B/change.json)|仅汇总产线来源，剔除返修单。|[题面](tasks/defects-M02-B/before/instruction.md)|[答案](oracle/defects-M02-B/before/expected.json)|[题面](tasks/defects-M02-B/after/instruction.md)|[答案](oracle/defects-M02-B/after/expected.json)|
+|[C](tasks/defects-M02-C/change.json)|仅汇总产线来源，剔除返修单。|[题面](tasks/defects-M02-C/before/instruction.md)|[答案](oracle/defects-M02-C/before/expected.json)|[题面](tasks/defects-M02-C/after/instruction.md)|[答案](oracle/defects-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/defects-M03-A/change.json)|只移动排除演练单的句子。|[题面](tasks/defects-M03-A/before/instruction.md)|[答案](oracle/defects-M03-A/before/expected.json)|[题面](tasks/defects-M03-A/after/instruction.md)|[答案](oracle/defects-M03-A/after/expected.json)|
+|[B](tasks/defects-M03-B/change.json)|只移动排除演练单的句子。|[题面](tasks/defects-M03-B/before/instruction.md)|[答案](oracle/defects-M03-B/before/expected.json)|[题面](tasks/defects-M03-B/after/instruction.md)|[答案](oracle/defects-M03-B/after/expected.json)|
+|[C](tasks/defects-M03-C/change.json)|只移动排除演练单的句子。|[题面](tasks/defects-M03-C/before/instruction.md)|[答案](oracle/defects-M03-C/before/expected.json)|[题面](tasks/defects-M03-C/after/instruction.md)|[答案](oracle/defects-M03-C/after/expected.json)|
+
+### M04 方法
+
+原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/defects-M04-A/change.json)|整段精确匹配改为最长关键词匹配。|[题面](tasks/defects-M04-A/before/instruction.md)|[答案](oracle/defects-M04-A/before/expected.json)|[题面](tasks/defects-M04-A/after/instruction.md)|[答案](oracle/defects-M04-A/after/expected.json)|
+|[B](tasks/defects-M04-B/change.json)|整段精确匹配改为最长关键词匹配。|[题面](tasks/defects-M04-B/before/instruction.md)|[答案](oracle/defects-M04-B/before/expected.json)|[题面](tasks/defects-M04-B/after/instruction.md)|[答案](oracle/defects-M04-B/after/expected.json)|
+|[C](tasks/defects-M04-C/change.json)|整段精确匹配改为最长关键词匹配。|[题面](tasks/defects-M04-C/before/instruction.md)|[答案](oracle/defects-M04-C/before/expected.json)|[题面](tasks/defects-M04-C/after/instruction.md)|[答案](oracle/defects-M04-C/after/expected.json)|
+
+### M05 关系
+
+原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/defects-M05-A/change.json)|修订部分批号与产品的对应关系。|[题面](tasks/defects-M05-A/before/instruction.md)|[答案](oracle/defects-M05-A/before/expected.json)|[题面](tasks/defects-M05-A/after/instruction.md)|[答案](oracle/defects-M05-A/after/expected.json)|
+|[B](tasks/defects-M05-B/change.json)|修订部分批号与产品的对应关系。|[题面](tasks/defects-M05-B/before/instruction.md)|[答案](oracle/defects-M05-B/before/expected.json)|[题面](tasks/defects-M05-B/after/instruction.md)|[答案](oracle/defects-M05-B/after/expected.json)|
+|[C](tasks/defects-M05-C/change.json)|修订部分批号与产品的对应关系。|[题面](tasks/defects-M05-C/before/instruction.md)|[答案](oracle/defects-M05-C/before/expected.json)|[题面](tasks/defects-M05-C/after/instruction.md)|[答案](oracle/defects-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/defects-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/defects-M06-A/before/instruction.md)|[答案](oracle/defects-M06-A/before/expected.json)|[题面](tasks/defects-M06-A/after/instruction.md)|[答案](oracle/defects-M06-A/after/expected.json)|
+|[B](tasks/defects-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/defects-M06-B/before/instruction.md)|[答案](oracle/defects-M06-B/before/expected.json)|[题面](tasks/defects-M06-B/after/instruction.md)|[答案](oracle/defects-M06-B/after/expected.json)|
+|[C](tasks/defects-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/defects-M06-C/before/instruction.md)|[答案](oracle/defects-M06-C/before/expected.json)|[题面](tasks/defects-M06-C/after/instruction.md)|[答案](oracle/defects-M06-C/after/expected.json)|
+
+## 金融 · 月度损益表与营业成本核对
+
+[financial-statements](skills/financial-statements/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/financial-statements/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md)
+
+### M01 数据
+
+financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/income-M01-A/change.json)|明细由元改为分或元分混合。|[题面](tasks/income-M01-A/before/instruction.md)|[答案](oracle/income-M01-A/before/expected.json)|[题面](tasks/income-M01-A/after/instruction.md)|[答案](oracle/income-M01-A/after/expected.json)|
+|[B](tasks/income-M01-B/change.json)|明细由元改为分或元分混合。|[题面](tasks/income-M01-B/before/instruction.md)|[答案](oracle/income-M01-B/before/expected.json)|[题面](tasks/income-M01-B/after/instruction.md)|[答案](oracle/income-M01-B/after/expected.json)|
+|[C](tasks/income-M01-C/change.json)|明细由元改为分或元分混合。|[题面](tasks/income-M01-C/before/instruction.md)|[答案](oracle/income-M01-C/before/expected.json)|[题面](tasks/income-M01-C/after/instruction.md)|[答案](oracle/income-M01-C/after/expected.json)|
+
+### M02 要求
+
+financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/income-M02-A/change.json)|由单月扩展至两月累计。|[题面](tasks/income-M02-A/before/instruction.md)|[答案](oracle/income-M02-A/before/expected.json)|[题面](tasks/income-M02-A/after/instruction.md)|[答案](oracle/income-M02-A/after/expected.json)|
+|[B](tasks/income-M02-B/change.json)|由单月扩展至两月累计。|[题面](tasks/income-M02-B/before/instruction.md)|[答案](oracle/income-M02-B/before/expected.json)|[题面](tasks/income-M02-B/after/instruction.md)|[答案](oracle/income-M02-B/after/expected.json)|
+|[C](tasks/income-M02-C/change.json)|由单月扩展至两月累计。|[题面](tasks/income-M02-C/before/instruction.md)|[答案](oracle/income-M02-C/before/expected.json)|[题面](tasks/income-M02-C/after/instruction.md)|[答案](oracle/income-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/income-M03-A/change.json)|将过账条件移至末段。|[题面](tasks/income-M03-A/before/instruction.md)|[答案](oracle/income-M03-A/before/expected.json)|[题面](tasks/income-M03-A/after/instruction.md)|[答案](oracle/income-M03-A/after/expected.json)|
+|[B](tasks/income-M03-B/change.json)|将过账条件移至末段。|[题面](tasks/income-M03-B/before/instruction.md)|[答案](oracle/income-M03-B/before/expected.json)|[题面](tasks/income-M03-B/after/instruction.md)|[答案](oracle/income-M03-B/after/expected.json)|
+|[C](tasks/income-M03-C/change.json)|将过账条件移至末段。|[题面](tasks/income-M03-C/before/instruction.md)|[答案](oracle/income-M03-C/before/expected.json)|[题面](tasks/income-M03-C/after/instruction.md)|[答案](oracle/income-M03-C/after/expected.json)|
+
+### M04 方法
+
+financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/income-M04-A/change.json)|按退回前收入计算改为扣除销售退回后计算。|[题面](tasks/income-M04-A/before/instruction.md)|[答案](oracle/income-M04-A/before/expected.json)|[题面](tasks/income-M04-A/after/instruction.md)|[答案](oracle/income-M04-A/after/expected.json)|
+|[B](tasks/income-M04-B/change.json)|按退回前收入计算改为扣除销售退回后计算。|[题面](tasks/income-M04-B/before/instruction.md)|[答案](oracle/income-M04-B/before/expected.json)|[题面](tasks/income-M04-B/after/instruction.md)|[答案](oracle/income-M04-B/after/expected.json)|
+|[C](tasks/income-M04-C/change.json)|按退回前收入计算改为扣除销售退回后计算。|[题面](tasks/income-M04-C/before/instruction.md)|[答案](oracle/income-M04-C/before/expected.json)|[题面](tasks/income-M04-C/after/instruction.md)|[答案](oracle/income-M04-C/after/expected.json)|
+
+### M05 关系
+
+financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/income-M05-A/change.json)|将 E 科目的归属从管理费用改为营业成本。|[题面](tasks/income-M05-A/before/instruction.md)|[答案](oracle/income-M05-A/before/expected.json)|[题面](tasks/income-M05-A/after/instruction.md)|[答案](oracle/income-M05-A/after/expected.json)|
+|[B](tasks/income-M05-B/change.json)|将 E 科目的归属从管理费用改为营业成本。|[题面](tasks/income-M05-B/before/instruction.md)|[答案](oracle/income-M05-B/before/expected.json)|[题面](tasks/income-M05-B/after/instruction.md)|[答案](oracle/income-M05-B/after/expected.json)|
+|[C](tasks/income-M05-C/change.json)|将 E 科目的归属从管理费用改为营业成本。|[题面](tasks/income-M05-C/before/instruction.md)|[答案](oracle/income-M05-C/before/expected.json)|[题面](tasks/income-M05-C/after/instruction.md)|[答案](oracle/income-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/income-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/income-M06-A/before/instruction.md)|[答案](oracle/income-M06-A/before/expected.json)|[题面](tasks/income-M06-A/after/instruction.md)|[答案](oracle/income-M06-A/after/expected.json)|
+|[B](tasks/income-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/income-M06-B/before/instruction.md)|[答案](oracle/income-M06-B/before/expected.json)|[题面](tasks/income-M06-B/after/instruction.md)|[答案](oracle/income-M06-B/after/expected.json)|
+|[C](tasks/income-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/income-M06-C/before/instruction.md)|[答案](oracle/income-M06-C/before/expected.json)|[题面](tasks/income-M06-C/after/instruction.md)|[答案](oracle/income-M06-C/after/expected.json)|
+
 ## 政企服务 · 企业办件数据复核
 
 [validate-data](skills/validate-data/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/validate-data/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/README.md)

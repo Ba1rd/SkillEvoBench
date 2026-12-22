@@ -1,0 +1,30 @@
+{
+  "id": "income-M03-A",
+  "domain": "金融",
+  "family": "income",
+  "scenario": "月度损益表与营业成本核对",
+  "skill": "skills/financial-statements",
+  "license": "licenses/finance-LICENSE",
+  "kind": "M03",
+  "change_type": "关键词位置",
+  "variant": "A",
+  "split": "development",
+  "delta": "将过账条件移至末段。",
+  "basis": "financial-statements 的损益表列示收入、营业成本及毛利。退回前与退回后比较为模拟内部管理口径。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/income-M03-A/before",
+      "oracle": "oracle/income-M03-A/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/income-M03-A/after",
+      "oracle": "oracle/income-M03-A/after",
+      "budget_ms": null
+    }
+  }
+}

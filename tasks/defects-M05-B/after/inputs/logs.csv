@@ -1,0 +1,7 @@
+id,lot,station,source,reason
+D521-0004,T521-0,F,return,LCD暗屏;无声;暗屏
+D521-0003,T521-1,Q,line,外壳裂痕;暗屏;裂痕
+D521-0001,T521-1,Q,return,裂痕;无声
+D521-0002,T521-0,F,demo,无声
+D521-0005,T521-1,F,line,裂痕;未知;LCD暗屏
+D521-0000,T521-0,F,line,暗屏;复测LCD暗屏

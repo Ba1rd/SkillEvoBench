@@ -113,6 +113,8 @@ def _filing(kind, batch, changed):
         ]
         if kind == "M04":
             entries.append(entries[0])
+        if kind == "M01" and not batch:
+            entries.append((4, "p", "real", "open", 0))
         if batch:
             entries += [(4, "r", "real", "done", 1), (5, "p", "real", "open", 0),
                         (6, "p", "real", "done", threshold-1)]

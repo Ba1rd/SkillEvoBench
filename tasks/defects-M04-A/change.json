@@ -1,0 +1,30 @@
+{
+  "id": "defects-M04-A",
+  "domain": "工厂机器操控",
+  "family": "defects",
+  "scenario": "设备工位故障原因编码",
+  "skill": "skills/manufacturing-failure-reason-codebook-normalization",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M04",
+  "change_type": "方法",
+  "variant": "A",
+  "split": "development",
+  "delta": "整段精确匹配改为最长关键词匹配。",
+  "basis": "原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-codebook-normalization/task.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/defects-M04-A/before",
+      "oracle": "oracle/defects-M04-A/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/defects-M04-A/after",
+      "oracle": "oracle/defects-M04-A/after",
+      "budget_ms": null
+    }
+  }
+}

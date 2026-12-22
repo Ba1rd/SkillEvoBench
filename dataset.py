@@ -4,9 +4,11 @@ import argparse, json, sys, hashlib, shutil, tempfile
 sys.dont_write_bytecode = True
 from snapshot import SOURCES
 from builders import legacy, service, factory, finance, flood, small_numeric, small_business
+from builders import extension_tech, extension_business
 
 ROOT = Path(__file__).resolve().parent
 MODULE = dict(servo=small_numeric,station=small_numeric,prepaid=small_business,filing=small_business,
+              lake=extension_tech,defects=extension_tech,income=extension_business,desk=extension_business,
               acc=legacy,budget=legacy,ticket=service,hvac=factory,reflow=factory,
               recon=finance,variance=finance,flood=flood)
 TYPES = dict(M01='数据',M02='要求',M03='关键词位置',M04='方法',M05='关系',M06='效率要求')
@@ -45,6 +47,9 @@ def inventory(folder):
 def originals():
     lock = read(ROOT / "sources.lock.json")
     paths = {r["local"] for r in lock}
+    expected_skills = {f'skills/{spec[2]}/SKILL.md' for spec in SOURCES.values()}
+    require(len(paths)==len(lock) and len(expected_skills)==len(SOURCES)==16 and
+            expected_skills=={k for k in paths if k.startswith('skills/')}, '技能原件数量或路径异常')
     require(paths - {"CONNECTORS.md"} == {f"{d}/{k}" for d in ("skills", "licenses", "support") for k in inventory(ROOT/d)},
             "上游快照清单不完整")
     for row in lock:
@@ -160,6 +165,8 @@ def export(r,side,dest):
         shutil.copyfile(ROOT/'CONNECTORS.md',dest/'CONNECTORS.md')
     if r['family']=='filing':
         shutil.copyfile(ROOT/'support/data/CONNECTORS.md',dest/'CONNECTORS.md')
+    if r['family']=='income':
+        shutil.copyfile(ROOT/'support/finance/CONNECTORS.md',dest/'CONNECTORS.md')
 
 def verify():
     results=[]
@@ -169,6 +176,9 @@ def verify():
         for part in ('tasks','oracle'):
             require(inventory(other/part)==inventory(ROOT/part),'rebuild '+part)
         require((other/'manifest.jsonl').read_bytes()==(ROOT/'manifest.jsonl').read_bytes(),'index')
+        require((other/'REVIEW.md').read_bytes()==(ROOT/'REVIEW.md').read_bytes(),'review')
+        expected_ids={f'{f}-{k}-{v}' for f in SOURCES for k in TYPES for v in 'ABC'}
+        require(len(index())==len(expected_ids) and {r['id'] for r in index()}==expected_ids,'matrix')
         seen={}
         for row in index():
             fam,k,v,uid=(row[x] for x in ('family','kind','variant','id'))
@@ -192,7 +202,7 @@ def verify():
                 dest=other/'exports'/uid/side
                 export(row,side,dest)
                 allowed={'instruction.md','LICENSE',row['skill']+'/SKILL.md'}|{'inputs/'+n for n in inp}
-                if fam in ('ticket','filing'):
+                if fam in ('ticket','filing','income'):
                     allowed.add('CONNECTORS.md')
                 require(set(inventory(dest))==allowed and inputs(dest)==inp,uid+' export')
                 text=(data/'instruction.md').read_text('utf8')
@@ -201,7 +211,11 @@ def verify():
                     prompt_sha256=digest(text.encode()),reference=True,negative_rejected=True,export_checked=True))
             (a,sa,pa),(b,sb,pb)=pair
             require(equal(a,b)==(row['expected_relation']=='equal'),uid+' answer relation')
+            if not equal(a,b):
+                require(grade(dump(a).encode(),b)=='wrong_answer' and grade(dump(b).encode(),a)=='wrong_answer',uid+' stale')
             require(sa!=sb or pa!=pb,uid+' unchanged')
+            if k=='M01':
+                require(sa!=sb,uid+' data')
             if k in ('M02','M03','M04','M06'):
                 require(sa==sb,uid+' changed inputs')
             if k=='M03':
@@ -210,7 +224,8 @@ def verify():
                 require(pa.replace('300 秒','120 秒')==pb,uid+' limit')
     summary=dict(skills=len(SOURCES),groups=len(SOURCES)*6,pairs=len(index()),
                  cases=len(results),unique_inputs=len(seen),reference_pass=len(results),
-                 wrong_sample_rejected=len(results),timed_cases=len(SOURCES)*6)
+                 wrong_sample_rejected=len(results),timed_cases=sum(1 for r in results if '-M06-' in r['id']),
+                 stale_answer_rejected_pairs=sum(1 for r in index() if r['expected_relation']=='different'))
     write(ROOT/'validation.json',dict(summary=summary,cases=results))
     print(summary)
 

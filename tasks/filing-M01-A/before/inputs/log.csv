@@ -2,3 +2,4 @@ case,desk,mode,status,days
 F100-1,p100,real,done,2
 F100-2,q100,real,done,3
 F100-3,p100,test,done,1
+F100-4,p100,real,open,0

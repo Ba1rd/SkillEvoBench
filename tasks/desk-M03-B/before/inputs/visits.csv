@@ -1,0 +1,7 @@
+ticket,desk,wait,unit,state
+Q310-0,Q310-p,7,min,served
+Q310-1,Q310-q,5,min,served
+Q310-2,Q310-p,24,min,cancelled
+Q310-3,Q310-r,13,min,served
+Q310-4,Q310-q,8,min,served
+Q310-5,Q310-p,0,min,served

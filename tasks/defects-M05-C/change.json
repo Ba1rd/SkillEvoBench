@@ -1,0 +1,30 @@
+{
+  "id": "defects-M05-C",
+  "domain": "工厂机器操控",
+  "family": "defects",
+  "scenario": "设备工位故障原因编码",
+  "skill": "skills/manufacturing-failure-reason-codebook-normalization",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M05",
+  "change_type": "关系",
+  "variant": "C",
+  "split": "test",
+  "delta": "修订部分批号与产品的对应关系。",
+  "basis": "原任务要求按产品码表切分并归一化缺陷说明。原件规定工位范围与 UNKNOWN。这里采用合成码表和确定性匹配，不评主观置信度。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-codebook-normalization/task.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/defects-M05-C/before",
+      "oracle": "oracle/defects-M05-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/defects-M05-C/after",
+      "oracle": "oracle/defects-M05-C/after",
+      "budget_ms": null
+    }
+  }
+}
