@@ -1,0 +1,5 @@
+{
+  "reason": "固定读取第 5 列判断区域，未识别移位后的区域字段。",
+  "reference": "bench/catalog.py:reference",
+  "budget_ms": null
+}

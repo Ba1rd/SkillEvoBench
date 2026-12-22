@@ -1,0 +1,20 @@
+{
+  "total_rows": 12,
+  "sales": [
+    {
+      "row": 5,
+      "product": "Birch",
+      "quantity": 120
+    },
+    {
+      "row": 1,
+      "product": "Delta",
+      "quantity": 110
+    },
+    {
+      "row": 11,
+      "product": "Birch",
+      "quantity": 110
+    }
+  ]
+}

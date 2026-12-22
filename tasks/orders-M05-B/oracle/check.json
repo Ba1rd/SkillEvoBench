@@ -1,4 +1,0 @@
-{
-  "mistake": "每笔订单只保留最后一条退款记录。",
-  "reference": "bench/orders.py:reference"
-}

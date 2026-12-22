@@ -1,0 +1,33 @@
+{
+  "id": "acc-M01-B",
+  "version": "0.4.0",
+  "family": "acc",
+  "skill": "skills/csv-processing",
+  "scenario": "测试组复核自适应巡航（ACC）仿真中的前车观测片段。传感器每 0.1 秒采样一次，一次回放覆盖 0 到 150 秒，共 1501 个采样点。",
+  "kind": "M01",
+  "change_type": "数据变化",
+  "variant": "B",
+  "split": "heldout",
+  "source_task": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md",
+  "origin": "derived",
+  "history": [],
+  "before": "未检测到前车时，前车速度与车距留空。",
+  "after": "采集端用 NA、null 或其他约定的缺测码表示同一批空值。",
+  "invariants": [
+    "缺测时刻和所有有效观测",
+    "统计窗口及指标"
+  ],
+  "skill_basis": "Handling Missing Values 示例使用空串、NA 和 null 识别缺测，Accessing Data 展示非空筛选。",
+  "cases": {
+    "before": {
+      "path": "tasks/acc-M01-B/before",
+      "oracle": "oracle/acc-M01-B/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/acc-M01-B/after",
+      "oracle": "oracle/acc-M01-B/after",
+      "budget_ms": null
+    }
+  }
+}

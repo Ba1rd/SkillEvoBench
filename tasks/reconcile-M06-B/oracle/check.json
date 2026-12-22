@@ -1,4 +1,0 @@
-{
-  "mistake": "合并批量核对结果时遗漏一个门店。",
-  "reference": "bench/reconcile.py:reference"
-}

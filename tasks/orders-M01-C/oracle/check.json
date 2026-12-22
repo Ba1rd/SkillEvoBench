@@ -1,4 +1,0 @@
-{
-  "mistake": "只扣除 refund_cents，漏掉以元记录的退款。",
-  "reference": "bench/orders.py:reference"
-}

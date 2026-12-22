@@ -1,0 +1,13 @@
+date,product,quantity,price,region
+2025-02-07,Birch,22,9.95,West
+2025-02-07,Cedar,900,30.00,South
+2025-02-07,Delta,270,14.90,North
+2025-02-08,Elm,249,18.70,North
+2025-02-08,Flint,200,24.50,West
+2025-02-08,Atlas,9,12.80,North
+2025-02-09,Birch,251,9.95,East
+2025-02-09,Cedar,250,30.00,North
+2025-02-09,Delta,260,14.90,North
+2025-02-10,Elm,4,18.70,East
+2025-02-10,Flint,260,24.50,North
+2025-02-10,Atlas,250,12.80,North

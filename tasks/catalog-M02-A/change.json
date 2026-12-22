@@ -1,0 +1,34 @@
+{
+  "id": "catalog-M02-A",
+  "version": "0.4.0",
+  "family": "catalog",
+  "skill": "skills/csv",
+  "scenario": "销售运营收到 sales.csv，需要统计全表记录数，筛出北区销售，按销售件数从高到低交付可追溯的明细。",
+  "kind": "M02",
+  "change_type": "要求变化",
+  "variant": "A",
+  "split": "visible",
+  "source_task": "https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/index.ts",
+  "origin": "derived",
+  "history": [],
+  "before": "列出全部北区销售记录。",
+  "after": "北区记录另须满足本批最低销量，包含恰好达标的行。",
+  "invariants": [
+    "输入字节",
+    "全表记录数统计口径",
+    "排序及输出字段"
+  ],
+  "skill_basis": "filter.sh 示例对单列做精确匹配，新增销量条件涉及另一列的数值边界。",
+  "cases": {
+    "before": {
+      "path": "tasks/catalog-M02-A/before",
+      "oracle": "oracle/catalog-M02-A/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/catalog-M02-A/after",
+      "oracle": "oracle/catalog-M02-A/after",
+      "budget_ms": null
+    }
+  }
+}

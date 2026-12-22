@@ -1,0 +1,116 @@
+{
+  "runs": [
+    {
+      "file": "sensor_data_A01.csv",
+      "samples": 250,
+      "nearest_cm": 4226,
+      "gap_cms": 74,
+      "peak_cms": 150,
+      "first_peak_ds": 318
+    },
+    {
+      "file": "sensor_data_A02.csv",
+      "samples": 249,
+      "nearest_cm": 4229,
+      "gap_cms": 77,
+      "peak_cms": 150,
+      "first_peak_ds": 311
+    },
+    {
+      "file": "sensor_data_A03.csv",
+      "samples": 248,
+      "nearest_cm": 4251,
+      "gap_cms": 80,
+      "peak_cms": 150,
+      "first_peak_ds": 304
+    },
+    {
+      "file": "sensor_data_A04.csv",
+      "samples": 247,
+      "nearest_cm": 4260,
+      "gap_cms": 81,
+      "peak_cms": 150,
+      "first_peak_ds": 385
+    },
+    {
+      "file": "sensor_data_A05.csv",
+      "samples": 246,
+      "nearest_cm": 4286,
+      "gap_cms": 79,
+      "peak_cms": 150,
+      "first_peak_ds": 378
+    },
+    {
+      "file": "sensor_data_A06.csv",
+      "samples": 245,
+      "nearest_cm": 4346,
+      "gap_cms": 72,
+      "peak_cms": 150,
+      "first_peak_ds": 463
+    },
+    {
+      "file": "sensor_data_A07.csv",
+      "samples": 244,
+      "nearest_cm": 4431,
+      "gap_cms": 66,
+      "peak_cms": 150,
+      "first_peak_ds": 456
+    },
+    {
+      "file": "sensor_data_A08.csv",
+      "samples": 243,
+      "nearest_cm": 4532,
+      "gap_cms": 63,
+      "peak_cms": 150,
+      "first_peak_ds": 449
+    },
+    {
+      "file": "sensor_data_A09.csv",
+      "samples": 242,
+      "nearest_cm": 4631,
+      "gap_cms": 63,
+      "peak_cms": 150,
+      "first_peak_ds": 442
+    },
+    {
+      "file": "sensor_data_A10.csv",
+      "samples": 241,
+      "nearest_cm": 4714,
+      "gap_cms": 67,
+      "peak_cms": 150,
+      "first_peak_ds": 435
+    },
+    {
+      "file": "sensor_data_A11.csv",
+      "samples": 240,
+      "nearest_cm": 4780,
+      "gap_cms": 73,
+      "peak_cms": 150,
+      "first_peak_ds": 428
+    },
+    {
+      "file": "sensor_data_A12.csv",
+      "samples": 239,
+      "nearest_cm": 4830,
+      "gap_cms": 79,
+      "peak_cms": 150,
+      "first_peak_ds": 421
+    },
+    {
+      "file": "sensor_data_A13.csv",
+      "samples": 279,
+      "nearest_cm": 4864,
+      "gap_cms": 77,
+      "peak_cms": 150,
+      "first_peak_ds": 322
+    },
+    {
+      "file": "sensor_data_A14.csv",
+      "samples": 278,
+      "nearest_cm": 4881,
+      "gap_cms": 80,
+      "peak_cms": 150,
+      "first_peak_ds": 315
+    }
+  ]
+}

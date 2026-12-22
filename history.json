@@ -1,0 +1,175 @@
+{
+  "catalog": {
+    "task_url": "https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/index.ts",
+    "task_blob": "8bc958c2ed0d66af4fe0a569d4d5fcd913b3e55c",
+    "history_scope": "examples/skills-tool",
+    "events": {
+      "C1": {
+        "url": "https://github.com/vercel-labs/bash-tool/commit/25c0cbce7b2585c7deb70f26ef76aa82e2ef872f",
+        "note": "销售数据示例包含 North 筛选和数量降序，作为本任务族的来源。",
+        "role": "source"
+      },
+      "C2": {
+        "url": "https://github.com/vercel-labs/bash-tool/commit/3f841f0544708e09ec679aeacf0acf3cac0b6705",
+        "note": "调整脚本目录和加载说明，未改变销售要求。",
+        "role": "excluded"
+      },
+      "C3": {
+        "url": "https://github.com/vercel-labs/bash-tool/commit/b3037f72f32f78919a68e79039bdd1e1b3e21e96",
+        "note": "说明纯指令类 Skill 的使用方法，未改变销售要求。",
+        "role": "excluded"
+      }
+    },
+    "commits_checked": [
+      {
+        "sha": "b3037f72f32f78919a68e79039bdd1e1b3e21e96",
+        "date": "2026-01-21T17:03:45Z"
+      },
+      {
+        "sha": "3f841f0544708e09ec679aeacf0acf3cac0b6705",
+        "date": "2026-01-21T15:18:31Z"
+      },
+      {
+        "sha": "25c0cbce7b2585c7deb70f26ef76aa82e2ef872f",
+        "date": "2026-01-21T03:50:59Z"
+      }
+    ]
+  },
+  "acc": {
+    "task_url": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md",
+    "task_blob": "0d7ac6cf5a5fb22bf93928f48c5d978dd4337702",
+    "history_scope": "tasks/adaptive-cruise-control",
+    "events": {
+      "A0": {
+        "url": "https://github.com/benchflow-ai/skillsbench/commit/3e774f9fb44463115f3134edbc157d4b0a9d4a70",
+        "note": "原题提供传感器数据和仿真日志字段。",
+        "role": "source"
+      },
+      "A1": {
+        "url": "https://github.com/benchflow-ai/skillsbench/pull/253#discussion_r2705960826",
+        "note": "评审提出明确仿真输出 CSV 的列序。本试点把列序变动应用于日志读取。",
+        "role": "review"
+      },
+      "A2": {
+        "url": "https://github.com/benchflow-ai/skillsbench/commit/30d31e972211c2287e63257a5f5c05eba5d74bba",
+        "note": "改动测试模块加载方式，未改变日志统计口径。",
+        "role": "excluded"
+      }
+    },
+    "commits_checked": [
+      {
+        "sha": "9a1f4dd5f7659f75707435da3ce854b6e48321d1",
+        "date": "2026-07-23T19:04:59Z"
+      },
+      {
+        "sha": "d75b2187fd0102a49949730e4b040c5bc1f1f079",
+        "date": "2026-06-14T20:22:27Z"
+      },
+      {
+        "sha": "aafac12f5dc6aa18dd9675b714f52d0926188867",
+        "date": "2026-06-12T01:54:31Z"
+      },
+      {
+        "sha": "e271497c518c76c7168057277063bc46d156fbf5",
+        "date": "2026-05-21T20:27:29Z"
+      },
+      {
+        "sha": "30d31e972211c2287e63257a5f5c05eba5d74bba",
+        "date": "2026-05-16T17:32:54Z"
+      },
+      {
+        "sha": "dd40bcc99f96d6b959b732da13b48dc2909801d0",
+        "date": "2026-04-23T19:32:09Z"
+      },
+      {
+        "sha": "adbaf4d7b5a9f1243c6e592e461da4414fffc997",
+        "date": "2026-02-12T12:36:02Z"
+      },
+      {
+        "sha": "2c494d8c48ec7c7c59244dc6a58b5bb00fce0105",
+        "date": "2026-01-27T06:04:50Z"
+      },
+      {
+        "sha": "3e774f9fb44463115f3134edbc157d4b0a9d4a70",
+        "date": "2026-01-23T21:26:35Z"
+      }
+    ]
+  },
+  "budget": {
+    "task_url": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md",
+    "task_blob": "0edd6430d9894561fc06c9e5934687f9ec744ece",
+    "history_scope": "tasks/xlsx-recover-data",
+    "events": {
+      "B0": {
+        "url": "https://github.com/benchflow-ai/skillsbench/commit/cee8c722609a1e6b811d53ae884bcc1589f4d3ff",
+        "note": "原题要求从预算工作簿的跨表约束恢复缺项。",
+        "role": "source"
+      },
+      "B1": {
+        "url": "https://github.com/benchflow-ai/skillsbench/commit/1a5d6d814f4e0ee7fb9c5f097f921df04dc1294b",
+        "note": "修正均值计算遗漏末财年的问题。本试点把两种年限分别写为明确要求。",
+        "role": "correction"
+      },
+      "B2": {
+        "url": "https://github.com/benchflow-ai/skillsbench/commit/7363083ffc93dcb47364ad459c9c6d894c657b2d",
+        "note": "后续回归稳定基线，历史修正不代表所有上游版本当前行为。",
+        "role": "context"
+      },
+      "B3": {
+        "url": "https://github.com/benchflow-ai/skillsbench/issues/1050",
+        "note": "再次指出 Growth Analysis!B8 的答案和判分口径不一致。",
+        "role": "correction"
+      }
+    },
+    "commits_checked": [
+      {
+        "sha": "9a1f4dd5f7659f75707435da3ce854b6e48321d1",
+        "date": "2026-07-23T19:04:59Z"
+      },
+      {
+        "sha": "7363083ffc93dcb47364ad459c9c6d894c657b2d",
+        "date": "2026-07-16T03:53:12Z"
+      },
+      {
+        "sha": "1a5d6d814f4e0ee7fb9c5f097f921df04dc1294b",
+        "date": "2026-07-13T07:15:34Z"
+      },
+      {
+        "sha": "d75b2187fd0102a49949730e4b040c5bc1f1f079",
+        "date": "2026-06-14T20:22:27Z"
+      },
+      {
+        "sha": "aafac12f5dc6aa18dd9675b714f52d0926188867",
+        "date": "2026-06-12T01:54:31Z"
+      },
+      {
+        "sha": "a8eefb4fdd9122c1821bad1db9fd361a3e074ec8",
+        "date": "2026-06-05T23:46:11Z"
+      },
+      {
+        "sha": "e271497c518c76c7168057277063bc46d156fbf5",
+        "date": "2026-05-21T20:27:29Z"
+      },
+      {
+        "sha": "dd40bcc99f96d6b959b732da13b48dc2909801d0",
+        "date": "2026-04-23T19:32:09Z"
+      },
+      {
+        "sha": "df02cc006e2d917e578f20a29bc5bbcf503c64fa",
+        "date": "2026-04-22T03:16:22Z"
+      },
+      {
+        "sha": "24c4a2ba99f823205e43fe9e20029764502f86b7",
+        "date": "2026-01-24T02:03:17Z"
+      },
+      {
+        "sha": "93eb91c6e27706df7a16155f9aff20eb7baab06f",
+        "date": "2026-01-19T15:06:01Z"
+      },
+      {
+        "sha": "cee8c722609a1e6b811d53ae884bcc1589f4d3ff",
+        "date": "2026-01-18T21:58:21Z"
+      }
+    ]
+  }
+}

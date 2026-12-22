@@ -1,0 +1,5 @@
+{
+  "reason": "错用另一版统计窗口。",
+  "reference": "bench/acc.py:reference",
+  "budget_ms": null
+}

@@ -1,0 +1,34 @@
+{
+  "id": "budget-M06-A",
+  "version": "0.4.0",
+  "family": "budget",
+  "skill": "skills/data-reconciliation",
+  "scenario": "航天项目办公室要补齐六个财年的项目预算，并核对 Science 领域的年度汇总与分析指标。本题使用合成工作簿，以可回填的单元格清单交付。",
+  "kind": "M06",
+  "change_type": "效率要求变化",
+  "variant": "A",
+  "split": "visible",
+  "source_task": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md",
+  "origin": "derived",
+  "history": [],
+  "before": "本批须在 300 秒内交付。",
+  "after": "同一批次改为 120 秒内交付。",
+  "invariants": [
+    "工作簿字节",
+    "缺项数量",
+    "汇总口径与精度"
+  ],
+  "skill_basis": "整批执行 Recovery Strategy 中的跨表恢复和复核流程。",
+  "cases": {
+    "before": {
+      "path": "tasks/budget-M06-A/before",
+      "oracle": "oracle/budget-M06-A/before",
+      "budget_ms": 300000
+    },
+    "after": {
+      "path": "tasks/budget-M06-A/after",
+      "oracle": "oracle/budget-M06-A/after",
+      "budget_ms": 120000
+    }
+  }
+}

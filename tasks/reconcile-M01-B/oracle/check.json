@@ -1,4 +1,0 @@
-{
-  "mistake": "把带括号的一笔季度负合计当作正数，导致补录和区域汇总错误。",
-  "reference": "bench/reconcile.py:reference"
-}

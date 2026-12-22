@@ -1,0 +1,5 @@
+{
+  "reason": "混用年均同比与复合增长率",
+  "reference": "bench/budget.py:reference",
+  "budget_ms": null
+}

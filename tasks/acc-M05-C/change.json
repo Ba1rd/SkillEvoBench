@@ -1,0 +1,34 @@
+{
+  "id": "acc-M05-C",
+  "version": "0.4.0",
+  "family": "acc",
+  "skill": "skills/csv-processing",
+  "scenario": "测试组复核自适应巡航（ACC）仿真中的前车观测片段。传感器每 0.1 秒采样一次，一次回放覆盖 0 到 150 秒，共 1501 个采样点。",
+  "kind": "M05",
+  "change_type": "关系变化",
+  "variant": "C",
+  "split": "heldout",
+  "source_task": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md",
+  "origin": "derived",
+  "history": [],
+  "before": "传感器与仿真日志按相同时间戳配对。",
+  "after": "按已知的记录延迟配对传感器和仿真日志。",
+  "invariants": [
+    "两个日志文件",
+    "按传感器时钟选样",
+    "比较指标与单位"
+  ],
+  "skill_basis": "Reading CSV 和 Writing CSV 涉及读写时序数据。上游任务同时使用传感器表与仿真结果表，跨表时钟配对是新增要求。",
+  "cases": {
+    "before": {
+      "path": "tasks/acc-M05-C/before",
+      "oracle": "oracle/acc-M05-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/acc-M05-C/after",
+      "oracle": "oracle/acc-M05-C/after",
+      "budget_ms": null
+    }
+  }
+}

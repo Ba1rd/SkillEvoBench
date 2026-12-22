@@ -1,0 +1,13 @@
+date,product,region,quantity,price
+2024-09-05,Cedar,North,80,30.00
+2024-09-05,Delta,West,22,14.90
+2024-09-05,Elm,South,900,18.70
+2024-09-06,Flint,North,100,24.50
+2024-09-06,Atlas,North,79,12.80
+2024-09-06,Birch,West,200,9.95
+2024-09-07,Cedar,North,9,30.00
+2024-09-07,Delta,East,81,14.90
+2024-09-07,Elm,North,80,18.70
+2024-09-08,Flint,North,90,24.50
+2024-09-08,Atlas,East,4,12.80
+2024-09-08,Birch,North,90,9.95

@@ -1,0 +1,34 @@
+{
+  "id": "catalog-M06-B",
+  "version": "0.4.0",
+  "family": "catalog",
+  "skill": "skills/csv",
+  "scenario": "销售运营收到 sales.csv，需要统计全表记录数，筛出北区销售，按销售件数从高到低交付可追溯的明细。",
+  "kind": "M06",
+  "change_type": "效率要求变化",
+  "variant": "B",
+  "split": "heldout",
+  "source_task": "https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/index.ts",
+  "origin": "derived",
+  "history": [],
+  "before": "本批须在 300 秒内交付。",
+  "after": "同一批次改为 120 秒内交付。",
+  "invariants": [
+    "输入字节",
+    "入选与排序口径",
+    "完整明细及标准结果"
+  ],
+  "skill_basis": "analyze.sh、filter.sh、select.sh 和 sort.sh 分别承担统计、筛选、投影及排序。",
+  "cases": {
+    "before": {
+      "path": "tasks/catalog-M06-B/before",
+      "oracle": "oracle/catalog-M06-B/before",
+      "budget_ms": 300000
+    },
+    "after": {
+      "path": "tasks/catalog-M06-B/after",
+      "oracle": "oracle/catalog-M06-B/after",
+      "budget_ms": 120000
+    }
+  }
+}

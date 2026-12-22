@@ -1,0 +1,13 @@
+date,product,quantity,price,region
+2024-12-07,Flint,90,24.50,North
+2024-12-07,Atlas,80,12.80,North
+2024-12-07,Birch,200,9.95,West
+2024-12-08,Cedar,9,30.00,North
+2024-12-08,Delta,81,14.90,East
+2024-12-08,Elm,80,18.70,North
+2024-12-09,Flint,90,24.50,North
+2024-12-09,Atlas,4,12.80,East
+2024-12-09,Birch,90,9.95,North
+2024-12-10,Cedar,80,30.00,North
+2024-12-10,Delta,22,14.90,West
+2024-12-10,Elm,900,18.70,South

@@ -1,0 +1,5 @@
+{
+  "reason": "按销量的十进制字符串降序排列，未按件数大小排序。",
+  "reference": "bench/catalog.py:reference",
+  "budget_ms": null
+}

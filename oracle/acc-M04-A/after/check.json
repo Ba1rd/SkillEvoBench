@@ -1,0 +1,5 @@
+{
+  "reason": "混淆平均绝对差和均方根。",
+  "reference": "bench/acc.py:reference",
+  "budget_ms": null
+}

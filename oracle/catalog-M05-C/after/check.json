@@ -1,0 +1,5 @@
+{
+  "reason": "按区域名称直接匹配，遗漏另一个也属于北区报表组的销售区域。",
+  "reference": "bench/catalog.py:reference",
+  "budget_ms": null
+}

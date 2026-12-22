@@ -1,0 +1,5 @@
+{
+  "reason": "只回填了首批 100 项",
+  "reference": "bench/budget.py:reference",
+  "budget_ms": 120000
+}

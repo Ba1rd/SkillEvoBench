@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "file": "sensor_data.csv",
+      "samples": 241,
+      "nearest_cm": 4920,
+      "gap_cms": 87,
+      "peak_cms": 150,
+      "first_peak_ds": 338
+    }
+  ]
+}

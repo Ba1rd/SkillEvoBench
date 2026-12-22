@@ -1,0 +1,45 @@
+{
+  "id": "budget-M03-A",
+  "version": "0.4.0",
+  "family": "budget",
+  "skill": "skills/data-reconciliation",
+  "scenario": "航天项目办公室要补齐六个财年的项目预算，并核对 Science 领域的年度汇总与分析指标。本题使用合成工作簿，以可回填的单元格清单交付。",
+  "kind": "M03",
+  "change_type": "关键词位置变化",
+  "variant": "A",
+  "split": "visible",
+  "source_task": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md",
+  "origin": "derived",
+  "history": [],
+  "before": "Budget 中六个财年按时间升序排列。",
+  "after": "财年表头随数据列一起移动，财年顺序发生变化。",
+  "invariants": [
+    "项目与财年对应的金额",
+    "同比所属财年",
+    "缺项的逻辑地址"
+  ],
+  "skill_basis": "Year-over-Year Change 和 Chain Dependencies 依赖财年对应关系。",
+  "wording": {
+    "move": "Growth Analysis 各财年的汇总只计入该财年归属 Science 的项目。",
+    "change": "只将关键句移至末段，沿用原题输入",
+    "origin": "derived",
+    "compare_to": "before"
+  },
+  "cases": {
+    "before": {
+      "path": "tasks/budget-M03-A/before",
+      "oracle": "oracle/budget-M03-A/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/budget-M03-A/after",
+      "oracle": "oracle/budget-M03-A/after",
+      "budget_ms": null
+    },
+    "wording": {
+      "path": "tasks/budget-M03-A/wording",
+      "oracle": "oracle/budget-M03-A/wording",
+      "budget_ms": null
+    }
+  }
+}

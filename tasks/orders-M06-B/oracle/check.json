@@ -1,4 +1,0 @@
-{
-  "mistake": "仅汇总前 1000 笔订单。",
-  "reference": "bench/orders.py:reference"
-}

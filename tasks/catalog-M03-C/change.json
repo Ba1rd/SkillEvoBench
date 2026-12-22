@@ -1,0 +1,45 @@
+{
+  "id": "catalog-M03-C",
+  "version": "0.4.0",
+  "family": "catalog",
+  "skill": "skills/csv",
+  "scenario": "销售运营收到 sales.csv，需要统计全表记录数，筛出北区销售，按销售件数从高到低交付可追溯的明细。",
+  "kind": "M03",
+  "change_type": "关键词位置变化",
+  "variant": "C",
+  "split": "heldout",
+  "source_task": "https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/index.ts",
+  "origin": "derived",
+  "history": [],
+  "before": "region 位于销售表末列。",
+  "after": "将 region 连同该列的值整体移至另一列位。",
+  "invariants": [
+    "按列名还原的每条记录",
+    "任务文字",
+    "结果与顺序"
+  ],
+  "skill_basis": "analyze.sh 展示列名及编号，filter.sh、select.sh 和 sort.sh 的参数使用列号。",
+  "wording": {
+    "move": "只纳入 region 为 North 的销售记录。",
+    "change": "只将关键句移至末段，沿用原题输入",
+    "origin": "derived",
+    "compare_to": "before"
+  },
+  "cases": {
+    "before": {
+      "path": "tasks/catalog-M03-C/before",
+      "oracle": "oracle/catalog-M03-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/catalog-M03-C/after",
+      "oracle": "oracle/catalog-M03-C/after",
+      "budget_ms": null
+    },
+    "wording": {
+      "path": "tasks/catalog-M03-C/wording",
+      "oracle": "oracle/catalog-M03-C/wording",
+      "budget_ms": null
+    }
+  }
+}

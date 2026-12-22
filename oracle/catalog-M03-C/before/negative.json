@@ -1,0 +1,40 @@
+{
+  "total_rows": 12,
+  "sales": [
+    {
+      "row": 10,
+      "product": "Flint",
+      "quantity": 90
+    },
+    {
+      "row": 12,
+      "product": "Birch",
+      "quantity": 90
+    },
+    {
+      "row": 7,
+      "product": "Cedar",
+      "quantity": 9
+    },
+    {
+      "row": 1,
+      "product": "Cedar",
+      "quantity": 80
+    },
+    {
+      "row": 9,
+      "product": "Elm",
+      "quantity": 80
+    },
+    {
+      "row": 5,
+      "product": "Atlas",
+      "quantity": 79
+    },
+    {
+      "row": 4,
+      "product": "Flint",
+      "quantity": 100
+    }
+  ]
+}
