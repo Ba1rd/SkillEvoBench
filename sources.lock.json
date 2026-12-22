@@ -1,5 +1,68 @@
 [
   {
+    "local": "skills/sql-queries/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "data/skills/sql-queries/SKILL.md",
+    "blob": "f92e232c67054b078fcc1ee558101163ebdbb87d",
+    "spdx": "Apache-2.0",
+    "sha256": "dbd5a5e2d563d83ca6d4d033206f285f503296eabff4a35545cdb4cb5302bd9a"
+  },
+  {
+    "local": "licenses/data-LICENSE",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "data/LICENSE",
+    "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "spdx": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "skills/trend-analysis/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/lake-warming-attribution/environment/skills/trend-analysis/SKILL.md",
+    "blob": "5920984caeab93c36bfa9dad723ea231af3849e7",
+    "spdx": "MIT",
+    "sha256": "eec026677dd73c7407170d01fc2358ba10dacfd4b8b3b9bf669b8f922491514f"
+  },
+  {
+    "local": "skills/manufacturing-failure-reason-codebook-normalization/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/manufacturing-codebook-normalization/environment/skills/manufacturing-failure-reason-codebook-normalization/SKILL.md",
+    "blob": "d040bd6e46739b6fc208c0f774d3c6201b20d891",
+    "spdx": "Apache-2.0",
+    "sha256": "3aba5be4d0f33208d296198fef4bad8816d191bbdd3ec8594cda1de7aab055f0"
+  },
+  {
+    "local": "skills/financial-statements/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/skills/financial-statements/SKILL.md",
+    "blob": "5a9a8fc83fa68280759541dbdf6703d1b0cac5de",
+    "spdx": "Apache-2.0",
+    "sha256": "1a9ba1cc85495eef32fa250b8a4c05e4854430af574a290b855f919dbb557dfc"
+  },
+  {
+    "local": "licenses/finance-LICENSE",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/LICENSE",
+    "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "spdx": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "support/finance/CONNECTORS.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/CONNECTORS.md",
+    "blob": "936fd1350d8f1c969c07bd571c050e6051e43815",
+    "spdx": "Apache-2.0",
+    "sha256": "af6f4e93e4af385fef0946f685216ba57104f785f35b8b596ea624808213624b"
+  },
+  {
     "local": "skills/validate-data/SKILL.md",
     "repo": "anthropics/knowledge-work-plugins",
     "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
@@ -7,6 +70,15 @@
     "blob": "30a1bac41bf9679dc7d96b7ec59a116f03ec0575",
     "spdx": "Apache-2.0",
     "sha256": "1e424822043480375b80aef9416227b1c8083af749ca536568716265f79ca54b"
+  },
+  {
+    "local": "support/data/CONNECTORS.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "data/CONNECTORS.md",
+    "blob": "3bfabbda00ac94a4131caa1add7252697cbf5e16",
+    "spdx": "Apache-2.0",
+    "sha256": "c83dd0c35943f60a356aeb597403d06d5538d08791bb05d2a4b89a249e00d9c6"
   },
   {
     "local": "skills/statistical-analysis/SKILL.md",
@@ -18,6 +90,78 @@
     "sha256": "91a15cfc144efffcd622b09827362a73993a3ff30e3a78114801832477c9f8a0"
   },
   {
+    "local": "skills/simulation-metrics/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/adaptive-cruise-control/environment/skills/simulation-metrics/SKILL.md",
+    "blob": "b7034fed562e45846659377e3fbbbb4ae8889836",
+    "spdx": "Apache-2.0",
+    "sha256": "9e145fd19a2c4e7c20cda3343a7156caecb7b7660592c8f655de83d8e814b351"
+  },
+  {
+    "local": "skills/journal-entry-prep/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/skills/journal-entry-prep/SKILL.md",
+    "blob": "27f443c771df2ac7bf9c8879b9c297d2ca666cb5",
+    "spdx": "Apache-2.0",
+    "sha256": "122715fb18246c2f04d31a5f7c07584ecbfc5c0b46ee09b4c0f4557767d7351e"
+  },
+  {
+    "local": "skills/data-reconciliation/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
+    "path": "tasks/xlsx-recover-data/environment/skills/data-reconciliation/SKILL.md",
+    "blob": "5c58d2f04bef12089462bc85f2b6103ded12d666",
+    "spdx": "Apache-2.0",
+    "sha256": "341dd818dfc713e5413bb74923c905f9990996c0876037a3918bce826b6a0c8d"
+  },
+  {
+    "local": "skills/ticket-triage/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "customer-support/skills/ticket-triage/SKILL.md",
+    "blob": "d5ebee4105be8ad8a32c6767fb741fb47e44c12a",
+    "spdx": "Apache-2.0",
+    "sha256": "d0e5e95443e358ad2a74811b196071d10807ca95aa20351ab5760feeecee1294"
+  },
+  {
+    "local": "licenses/customer-support-LICENSE",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "customer-support/LICENSE",
+    "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "spdx": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "CONNECTORS.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "customer-support/CONNECTORS.md",
+    "blob": "38c67d61bfc9b2d60ad4875602f135f6c27133bf",
+    "spdx": "Apache-2.0",
+    "sha256": "7a3eefc8558e46460eb83638d522ceb284382bf56bb70cd85f75f3024e64b706"
+  },
+  {
+    "local": "skills/csv-processing/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
+    "path": "tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md",
+    "blob": "8751d8b523b244492cc81743f4788ac504bcd7a2",
+    "spdx": "Apache-2.0",
+    "sha256": "bba82e4a401fefe9cd040ff6ba9ccaaed6062876264e358c306089fdb7a13cee"
+  },
+  {
+    "local": "skills/flood-detection/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/flood-risk-analysis/environment/skills/flood-detection/SKILL.md",
+    "blob": "661eb8c33aeff01647364ba78007a3271a69677a",
+    "spdx": "MIT",
+    "sha256": "14e55948af7ac9e90e039985d116fbc2c605f12bb3996c8b49d52167ddf4696d"
+  },
+  {
     "local": "skills/reflow-profile-compliance-toolkit/SKILL.md",
     "repo": "benchflow-ai/skillsbench",
     "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
@@ -27,6 +171,15 @@
     "sha256": "b21118d8a8c8acb65e26355e97eeba06e26feb183bf02ac75d3b63097e9f5192"
   },
   {
+    "local": "skills/first-order-model-fitting/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/hvac-control/environment/skills/first-order-model-fitting/SKILL.md",
+    "blob": "5e9d7926c3b2a10538731ea9dd71b280961eb696",
+    "spdx": "Apache-2.0",
+    "sha256": "96c792fe902e2a22ba2afb5bd0b02823fe200a4fb40197825f4e06cd49d0c865"
+  },
+  {
     "local": "skills/reconciliation/SKILL.md",
     "repo": "anthropics/knowledge-work-plugins",
     "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
@@ -34,5 +187,23 @@
     "blob": "5f212646c3827aa0d2b88137ade6829cb520ec03",
     "spdx": "Apache-2.0",
     "sha256": "aa17e90539f4d4d84130c910c7f527236bfaa71977c4c03493c8e8e515ddeea6"
+  },
+  {
+    "local": "skills/variance-analysis/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/skills/variance-analysis/SKILL.md",
+    "blob": "4a430511eac2af771e55caf965bf713fff88d649",
+    "spdx": "Apache-2.0",
+    "sha256": "467db7de3fb118550d013409254e2d4a9f87385a661e154655bf3431919b0ba1"
+  },
+  {
+    "local": "licenses/SkillsBench-LICENSE",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "LICENSE",
+    "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "spdx": "Apache-2.0",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   }
 ]

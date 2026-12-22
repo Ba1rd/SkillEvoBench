@@ -1,0 +1,4 @@
+{
+  "trap": "将明确命中的工位缺陷也标记为 UNKNOWN。",
+  "reference": "builders.extension_tech.reference"
+}

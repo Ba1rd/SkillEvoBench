@@ -1,0 +1,13 @@
+product,station,keyword,code
+A,F,暗屏,A01
+A,Q,暗屏,A10
+B,Q,外壳裂痕,B12
+B,F,LCD暗屏,B02
+A,Q,裂痕,A11
+B,Q,裂痕,B11
+A,F,LCD暗屏,A02
+B,F,暗屏,B01
+B,Q,暗屏,B10
+B,F,无声,B03
+A,F,无声,A03
+A,Q,外壳裂痕,A12

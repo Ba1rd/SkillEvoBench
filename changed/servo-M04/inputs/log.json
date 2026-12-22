@@ -1,0 +1,1 @@
+[{"id": "P0412", "selected": "X", "target_mm": 200, "unit": "mm", "curves": {"X": [0, 80, 230, 194], "Y": [0, 60, 240, 194]}}, {"id": "P0413", "selected": "Y", "target_mm": 300, "unit": "mm", "curves": {"Y": [0, 80, 315, 294], "X": [0, 60, 360, 291]}}, {"id": "P0411", "selected": "Y", "target_mm": 100, "unit": "mm", "curves": {"Y": [0, 80, 110, 98], "X": [0, 60, 120, 97]}}]

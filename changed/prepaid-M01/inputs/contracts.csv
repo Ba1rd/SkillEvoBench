@@ -1,0 +1,6 @@
+id,type,amount,unit,months,share_pct,status
+K110-0,care,24000,fen,12,25,active
+K110-1,cloud,80,yuan,4,50,active
+K110-2,cloud,60000,fen,6,10,draft
+K110-3,care,300,yuan,3,40,active
+K110-4,care,16000,fen,4,25,active

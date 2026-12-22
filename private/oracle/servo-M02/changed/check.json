@@ -1,0 +1,4 @@
+{
+  "trap": "将首条结果错报一个单位或纳入不应报告的对象。",
+  "reference": "builders.small_numeric.reference"
+}

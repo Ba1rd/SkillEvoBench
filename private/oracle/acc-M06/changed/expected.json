@@ -1,0 +1,124 @@
+{
+  "runs": [
+    {
+      "file": "sensor_data_B01.csv",
+      "samples": 268,
+      "nearest_cm": 4325,
+      "gap_cms": 73,
+      "peak_cms": 150,
+      "first_peak_ds": 337
+    },
+    {
+      "file": "sensor_data_B02.csv",
+      "samples": 267,
+      "nearest_cm": 4284,
+      "gap_cms": 80,
+      "peak_cms": 150,
+      "first_peak_ds": 330
+    },
+    {
+      "file": "sensor_data_B03.csv",
+      "samples": 266,
+      "nearest_cm": 4259,
+      "gap_cms": 85,
+      "peak_cms": 150,
+      "first_peak_ds": 323
+    },
+    {
+      "file": "sensor_data_B04.csv",
+      "samples": 265,
+      "nearest_cm": 4251,
+      "gap_cms": 87,
+      "peak_cms": 150,
+      "first_peak_ds": 316
+    },
+    {
+      "file": "sensor_data_B05.csv",
+      "samples": 264,
+      "nearest_cm": 4259,
+      "gap_cms": 86,
+      "peak_cms": 150,
+      "first_peak_ds": 309
+    },
+    {
+      "file": "sensor_data_B06.csv",
+      "samples": 263,
+      "nearest_cm": 4283,
+      "gap_cms": 82,
+      "peak_cms": 150,
+      "first_peak_ds": 302
+    },
+    {
+      "file": "sensor_data_B07.csv",
+      "samples": 262,
+      "nearest_cm": 4290,
+      "gap_cms": 75,
+      "peak_cms": 150,
+      "first_peak_ds": 384
+    },
+    {
+      "file": "sensor_data_B08.csv",
+      "samples": 261,
+      "nearest_cm": 4326,
+      "gap_cms": 69,
+      "peak_cms": 150,
+      "first_peak_ds": 468
+    },
+    {
+      "file": "sensor_data_B09.csv",
+      "samples": 260,
+      "nearest_cm": 4394,
+      "gap_cms": 65,
+      "peak_cms": 150,
+      "first_peak_ds": 461
+    },
+    {
+      "file": "sensor_data_B10.csv",
+      "samples": 259,
+      "nearest_cm": 4484,
+      "gap_cms": 64,
+      "peak_cms": 150,
+      "first_peak_ds": 454
+    },
+    {
+      "file": "sensor_data_B11.csv",
+      "samples": 258,
+      "nearest_cm": 4588,
+      "gap_cms": 65,
+      "peak_cms": 150,
+      "first_peak_ds": 447
+    },
+    {
+      "file": "sensor_data_B12.csv",
+      "samples": 257,
+      "nearest_cm": 4682,
+      "gap_cms": 70,
+      "peak_cms": 150,
+      "first_peak_ds": 348
+    },
+    {
+      "file": "sensor_data_B13.csv",
+      "samples": 256,
+      "nearest_cm": 4760,
+      "gap_cms": 77,
+      "peak_cms": 150,
+      "first_peak_ds": 341
+    },
+    {
+      "file": "sensor_data_B14.csv",
+      "samples": 255,
+      "nearest_cm": 4822,
+      "gap_cms": 82,
+      "peak_cms": 150,
+      "first_peak_ds": 334
+    },
+    {
+      "file": "sensor_data_B15.csv",
+      "samples": 254,
+      "nearest_cm": 4867,
+      "gap_cms": 85,
+      "peak_cms": 150,
+      "first_peak_ds": 327
+    }
+  ]
+}

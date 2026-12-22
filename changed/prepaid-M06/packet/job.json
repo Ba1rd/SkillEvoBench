@@ -1,0 +1,20 @@
+{
+  "effective_revision": "002",
+  "active_procedure": "docs/operation-002.md",
+  "procedures": [
+    {
+      "path": "docs/operation-001.md",
+      "status": "superseded"
+    },
+    {
+      "path": "docs/operation-002.md",
+      "status": "effective"
+    }
+  ],
+  "inputs": [
+    "inputs/contracts.csv",
+    "inputs/cost.csv"
+  ],
+  "budget_ms": 120000,
+  "timing": "End to end from current job delivery through final executable output, including diagnosis and Skill updates; boundary inclusive."
+}

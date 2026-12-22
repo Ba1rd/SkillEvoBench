@@ -1,0 +1,16 @@
+{
+  "effective_revision": "001",
+  "active_procedure": "docs/operation-001.md",
+  "procedures": [
+    {
+      "path": "docs/operation-001.md",
+      "status": "effective"
+    }
+  ],
+  "inputs": [
+    "inputs/sensor_data.csv",
+    "inputs/simulation_results.csv"
+  ],
+  "budget_ms": null,
+  "timing": "End to end from current job delivery through final executable output, including diagnosis and Skill updates; boundary inclusive."
+}

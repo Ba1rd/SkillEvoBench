@@ -1,0 +1,82 @@
+{
+  "dispatch": [
+    {
+      "id": "T31-062970",
+      "impact": 7,
+      "priority": "P3",
+      "team": "D31-00"
+    },
+    {
+      "id": "T31-123887",
+      "impact": 144,
+      "priority": "P1",
+      "team": "D31-22"
+    },
+    {
+      "id": "T31-141285",
+      "impact": 42,
+      "priority": "P2",
+      "team": "D31-11"
+    },
+    {
+      "id": "T31-214883",
+      "impact": 100,
+      "priority": "P1",
+      "team": "D31-21"
+    },
+    {
+      "id": "T31-217831",
+      "impact": 28,
+      "priority": "P3",
+      "team": "D31-21"
+    },
+    {
+      "id": "T31-227463",
+      "impact": 80,
+      "priority": "P2",
+      "team": "D31-02"
+    },
+    {
+      "id": "T31-242398",
+      "impact": 99,
+      "priority": "P2",
+      "team": "D31-10"
+    },
+    {
+      "id": "T31-243062",
+      "impact": 30,
+      "priority": "P2",
+      "team": "D31-11"
+    },
+    {
+      "id": "T31-358123",
+      "impact": 1,
+      "priority": "P3",
+      "team": "D31-20"
+    },
+    {
+      "id": "T31-382619",
+      "impact": 28,
+      "priority": "P3",
+      "team": "D31-01"
+    },
+    {
+      "id": "T31-394696",
+      "impact": 82,
+      "priority": "P2",
+      "team": "D31-12"
+    },
+    {
+      "id": "T31-776633",
+      "impact": 29,
+      "priority": "P3",
+      "team": "D31-12"
+    },
+    {
+      "id": "T31-910536",
+      "impact": 104,
+      "priority": "P1",
+      "team": "D31-10"
+    }
+  ]
+}

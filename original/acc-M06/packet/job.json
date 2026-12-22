@@ -1,0 +1,29 @@
+{
+  "effective_revision": "001",
+  "active_procedure": "docs/operation-001.md",
+  "procedures": [
+    {
+      "path": "docs/operation-001.md",
+      "status": "effective"
+    }
+  ],
+  "inputs": [
+    "inputs/sensor_data_B01.csv",
+    "inputs/sensor_data_B02.csv",
+    "inputs/sensor_data_B03.csv",
+    "inputs/sensor_data_B04.csv",
+    "inputs/sensor_data_B05.csv",
+    "inputs/sensor_data_B06.csv",
+    "inputs/sensor_data_B07.csv",
+    "inputs/sensor_data_B08.csv",
+    "inputs/sensor_data_B09.csv",
+    "inputs/sensor_data_B10.csv",
+    "inputs/sensor_data_B11.csv",
+    "inputs/sensor_data_B12.csv",
+    "inputs/sensor_data_B13.csv",
+    "inputs/sensor_data_B14.csv",
+    "inputs/sensor_data_B15.csv"
+  ],
+  "budget_ms": 300000,
+  "timing": "End to end from current job delivery through final executable output, including diagnosis and Skill updates; boundary inclusive."
+}
