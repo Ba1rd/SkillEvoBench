@@ -1,0 +1,30 @@
+{
+  "id": "flood-M02-C",
+  "domain": "科学计算",
+  "family": "flood",
+  "scenario": "水文站历史观测聚合",
+  "skill": "skills/flood-detection",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M02",
+  "change_type": "要求",
+  "variant": "C",
+  "split": "test",
+  "delta": "至少有一个达标日的站点 → 达标天数达到指定下限的站点。",
+  "basis": "上游 task.md 和 Processing Multiple Stations 均保留至少一天的站点。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/flood-risk-analysis/task.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/flood-M02-C/before",
+      "oracle": "oracle/flood-M02-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/flood-M02-C/after",
+      "oracle": "oracle/flood-M02-C/after",
+      "budget_ms": null
+    }
+  }
+}

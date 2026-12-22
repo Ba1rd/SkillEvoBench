@@ -1,5 +1,4 @@
 {
-  "reason": "漏掉领域调动",
-  "reference": "bench/budget.py:reference",
-  "budget_ms": null
+  "trap": "漏掉领域调动",
+  "reference": "builders.legacy.reference"
 }

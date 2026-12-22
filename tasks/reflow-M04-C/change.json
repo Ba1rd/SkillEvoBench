@@ -1,0 +1,30 @@
+{
+  "id": "reflow-M04-C",
+  "domain": "工厂机器操控",
+  "family": "reflow",
+  "scenario": "回流焊工艺曲线离线复核",
+  "skill": "skills/reflow-profile-compliance-toolkit",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M04",
+  "change_type": "方法",
+  "variant": "C",
+  "split": "test",
+  "delta": "TAL 从左端点保持法切换到相邻样本线性插值。",
+  "basis": "原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-equipment-maintenance/task.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/reflow-M04-C/before",
+      "oracle": "oracle/reflow-M04-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/reflow-M04-C/after",
+      "oracle": "oracle/reflow-M04-C/after",
+      "budget_ms": null
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "dispatch": [
+    {
+      "id": "T40-055759",
+      "impact": 102,
+      "priority": "P1",
+      "team": "D40-10"
+    },
+    {
+      "id": "T40-102305",
+      "impact": 33,
+      "priority": "P2",
+      "team": "D40-20"
+    },
+    {
+      "id": "T40-119122",
+      "impact": 0,
+      "priority": "P4",
+      "team": "D40-11"
+    },
+    {
+      "id": "T40-211794",
+      "impact": 108,
+      "priority": "P1",
+      "team": "D40-02"
+    },
+    {
+      "id": "T40-238103",
+      "impact": 12,
+      "priority": "P3",
+      "team": "D40-22"
+    },
+    {
+      "id": "T40-537973",
+      "impact": 1,
+      "priority": "P3",
+      "team": "D40-12"
+    },
+    {
+      "id": "T40-779341",
+      "impact": 42,
+      "priority": "P2",
+      "team": "D40-00"
+    },
+    {
+      "id": "T40-863001",
+      "impact": 101,
+      "priority": "P1",
+      "team": "D40-21"
+    },
+    {
+      "id": "T40-939714",
+      "impact": 30,
+      "priority": "P2",
+      "team": "D40-01"
+    }
+  ]
+}

@@ -1,5 +1,0 @@
-{
-  "reason": "混淆跳号排名与连续排名。",
-  "reference": "bench/catalog.py:reference",
-  "budget_ms": null
-}

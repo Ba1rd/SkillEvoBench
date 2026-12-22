@@ -1,0 +1,471 @@
+{
+  "cutoff": "2025-01-13T09:00:00+08:00",
+  "tickets": [
+    {
+      "id": "T40-819269",
+      "office": "西厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0005",
+      "blocked": 144,
+      "opened": "2025-01-13T04:59:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-672416",
+      "office": "东厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0002",
+      "blocked": 144,
+      "opened": "2025-01-13T08:14:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-483043",
+      "office": "东厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "G40-0002",
+      "blocked": 127,
+      "opened": "2025-01-13T09:01:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-161293",
+      "office": "北厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "G40-0008",
+      "blocked": 7,
+      "opened": "2025-01-13T07:45:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-858652",
+      "office": "东厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "G40-0000",
+      "blocked": 12,
+      "opened": "2025-01-13T07:10:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-713857",
+      "office": "西厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0005",
+      "blocked": 0,
+      "opened": "2025-01-13T05:05:00+08:00",
+      "state": "waiting"
+    },
+    {
+      "id": "T40-883583",
+      "office": "北厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0007",
+      "blocked": 144,
+      "opened": "2025-01-13T08:29:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-830931",
+      "office": "西厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "G40-0003",
+      "blocked": 2,
+      "opened": "2025-01-13T09:00:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-211794",
+      "office": "东厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0002",
+      "blocked": 99,
+      "opened": "2025-01-13T08:15:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-331102",
+      "office": "北厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0007",
+      "blocked": 79,
+      "opened": "2025-01-13T08:35:00+08:00",
+      "state": "waiting"
+    },
+    {
+      "id": "T40-891183",
+      "office": "西厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0003",
+      "blocked": 144,
+      "opened": "2025-01-13T08:59:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-537973",
+      "office": "西厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0005",
+      "blocked": 1,
+      "opened": "2025-01-13T05:00:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-772420",
+      "office": "东厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0001",
+      "blocked": 28,
+      "opened": "2025-01-13T07:04:00+08:00",
+      "state": "waiting"
+    },
+    {
+      "id": "T40-238103",
+      "office": "北厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0008",
+      "blocked": 5,
+      "opened": "2025-01-13T07:35:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-102305",
+      "office": "北厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0006",
+      "blocked": 28,
+      "opened": "2025-01-13T07:29:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-328427",
+      "office": "西厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0004",
+      "blocked": 144,
+      "opened": "2025-01-13T07:59:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-634120",
+      "office": "西厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "G40-0003",
+      "blocked": 127,
+      "opened": "2025-01-13T09:01:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-873061",
+      "office": "西厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "G40-0005",
+      "blocked": 0,
+      "opened": "2025-01-13T05:10:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-553119",
+      "office": "东厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0001",
+      "blocked": 144,
+      "opened": "2025-01-13T06:58:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-325274",
+      "office": "北厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "G40-0008",
+      "blocked": 127,
+      "opened": "2025-01-13T09:01:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-030022",
+      "office": "东厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "G40-0000",
+      "blocked": 127,
+      "opened": "2025-01-13T09:01:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-649676",
+      "office": "东厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0002",
+      "blocked": 98,
+      "opened": "2025-01-13T08:20:00+08:00",
+      "state": "waiting"
+    },
+    {
+      "id": "T40-919901",
+      "office": "北厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "G40-0006",
+      "blocked": 5,
+      "opened": "2025-01-13T07:39:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-185128",
+      "office": "西厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0003",
+      "blocked": 99,
+      "opened": "2025-01-13T09:00:00+08:00",
+      "state": "waiting"
+    },
+    {
+      "id": "T40-922484",
+      "office": "东厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0000",
+      "blocked": 144,
+      "opened": "2025-01-13T06:59:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-779341",
+      "office": "东厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0000",
+      "blocked": 30,
+      "opened": "2025-01-13T07:00:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-051465",
+      "office": "北厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "G40-0006",
+      "blocked": 127,
+      "opened": "2025-01-13T09:01:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-548813",
+      "office": "西厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "G40-0005",
+      "blocked": 127,
+      "opened": "2025-01-13T09:01:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-170502",
+      "office": "东厅",
+      "service": "年报提交",
+      "event": "E40-8100",
+      "firm": "X40",
+      "blocked": 125,
+      "state": "open",
+      "opened": "2025-01-13T09:01:00+08:00"
+    },
+    {
+      "id": "T40-136182",
+      "office": "东厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "G40-0001",
+      "blocked": 1,
+      "opened": "2025-01-13T07:09:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-545665",
+      "office": "东厅",
+      "service": "开办登记",
+      "event": "E40-8000",
+      "firm": "X40",
+      "blocked": 125,
+      "state": "closed",
+      "opened": "2025-01-13T08:30:00+08:00"
+    },
+    {
+      "id": "T40-352250",
+      "office": "北厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "F40-0008",
+      "blocked": 144,
+      "opened": "2025-01-13T07:34:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-939714",
+      "office": "东厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0001",
+      "blocked": 29,
+      "opened": "2025-01-13T06:59:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-766447",
+      "office": "北厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "G40-0007",
+      "blocked": 21,
+      "opened": "2025-01-13T08:40:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-427175",
+      "office": "北厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0006",
+      "blocked": 27,
+      "opened": "2025-01-13T07:34:00+08:00",
+      "state": "waiting"
+    },
+    {
+      "id": "T40-863001",
+      "office": "北厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0007",
+      "blocked": 80,
+      "opened": "2025-01-13T08:30:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-055759",
+      "office": "西厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0003",
+      "blocked": 100,
+      "opened": "2025-01-13T09:00:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-741469",
+      "office": "东厅",
+      "service": "电子证照",
+      "event": "E40-0000",
+      "firm": "G40-0002",
+      "blocked": 9,
+      "opened": "2025-01-13T08:25:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-926154",
+      "office": "北厅",
+      "service": "开办登记",
+      "event": "E40-0000",
+      "firm": "F40-0006",
+      "blocked": 144,
+      "opened": "2025-01-13T07:28:00+08:00",
+      "state": "closed"
+    },
+    {
+      "id": "T40-119122",
+      "office": "西厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "F40-0004",
+      "blocked": 0,
+      "opened": "2025-01-13T08:00:00+08:00",
+      "state": "open"
+    },
+    {
+      "id": "T40-340847",
+      "office": "西厅",
+      "service": "年报提交",
+      "event": "E40-0000",
+      "firm": "G40-0004",
+      "blocked": 0,
+      "opened": "2025-01-13T08:10:00+08:00",
+      "state": "open"
+    }
+  ],
+  "routes": [
+    {
+      "office": "北厅",
+      "service": "电子证照",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-22"
+    },
+    {
+      "office": "西厅",
+      "service": "电子证照",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-12"
+    },
+    {
+      "office": "西厅",
+      "service": "开办登记",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-10"
+    },
+    {
+      "office": "西厅",
+      "service": "年报提交",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-11"
+    },
+    {
+      "office": "北厅",
+      "service": "开办登记",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-20"
+    },
+    {
+      "office": "东厅",
+      "service": "电子证照",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-02"
+    },
+    {
+      "office": "东厅",
+      "service": "年报提交",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-01"
+    },
+    {
+      "office": "东厅",
+      "service": "开办登记",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-00"
+    },
+    {
+      "office": "北厅",
+      "service": "年报提交",
+      "start": "2025-01-06T09:00:00+08:00",
+      "team": "D40-21"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "dispatch": [
+    {
+      "id": "T52-035855",
+      "impact": 99,
+      "priority": "P2",
+      "team": "D52-21"
+    },
+    {
+      "id": "T52-072738",
+      "impact": 100,
+      "priority": "P1",
+      "team": "D52-02"
+    },
+    {
+      "id": "T52-095492",
+      "impact": 80,
+      "priority": "P2",
+      "team": "D52-10"
+    },
+    {
+      "id": "T52-134791",
+      "impact": 91,
+      "priority": "P2",
+      "team": "D52-10"
+    },
+    {
+      "id": "T52-147084",
+      "impact": 30,
+      "priority": "P2",
+      "team": "D52-22"
+    },
+    {
+      "id": "T52-188377",
+      "impact": 72,
+      "priority": "P2",
+      "team": "D52-20"
+    },
+    {
+      "id": "T52-192045",
+      "impact": 29,
+      "priority": "P3",
+      "team": "D52-20"
+    },
+    {
+      "id": "T52-211669",
+      "impact": 70,
+      "priority": "P2",
+      "team": "D52-00"
+    },
+    {
+      "id": "T52-241829",
+      "impact": 0,
+      "priority": "P4",
+      "team": "D52-00"
+    },
+    {
+      "id": "T52-416293",
+      "impact": 71,
+      "priority": "P2",
+      "team": "D52-22"
+    },
+    {
+      "id": "T52-447387",
+      "impact": 9,
+      "priority": "P3",
+      "team": "D52-02"
+    },
+    {
+      "id": "T52-523339",
+      "impact": 1,
+      "priority": "P3",
+      "team": "D52-01"
+    },
+    {
+      "id": "T52-555346",
+      "impact": 21,
+      "priority": "P3",
+      "team": "D52-01"
+    },
+    {
+      "id": "T52-758411",
+      "impact": 95,
+      "priority": "P2",
+      "team": "D52-12"
+    },
+    {
+      "id": "T52-825667",
+      "impact": 54,
+      "priority": "P2",
+      "team": "D52-21"
+    },
+    {
+      "id": "T52-924324",
+      "impact": 7,
+      "priority": "P3",
+      "team": "D52-11"
+    },
+    {
+      "id": "T52-942143",
+      "impact": 28,
+      "priority": "P3",
+      "team": "D52-12"
+    }
+  ]
+}

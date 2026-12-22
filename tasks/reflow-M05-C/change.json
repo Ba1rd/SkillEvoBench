@@ -1,0 +1,30 @@
+{
+  "id": "reflow-M05-C",
+  "domain": "工厂机器操控",
+  "family": "reflow",
+  "scenario": "回流焊工艺曲线离线复核",
+  "skill": "skills/reflow-profile-compliance-toolkit",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M05",
+  "change_type": "关系",
+  "variant": "C",
+  "split": "test",
+  "delta": "根据更新后的炉次与测点配对表重新确定审核范围。",
+  "basis": "原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-equipment-maintenance/task.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/reflow-M05-C/before",
+      "oracle": "oracle/reflow-M05-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/reflow-M05-C/after",
+      "oracle": "oracle/reflow-M05-C/after",
+      "budget_ms": null
+    }
+  }
+}

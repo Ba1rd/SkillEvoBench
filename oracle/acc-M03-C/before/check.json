@@ -1,5 +1,4 @@
 {
-  "reason": "把 60.0 秒的有效采样也计入样本数。",
-  "reference": "bench/acc.py:reference",
-  "budget_ms": null
+  "trap": "忽略指定窗口的截止时刻，错误地统计到 90 秒前。",
+  "reference": "builders.legacy.reference"
 }

@@ -1,28 +1,20 @@
 {
   "id": "budget-M02-A",
-  "version": "0.4.0",
+  "domain": "政企服务",
   "family": "budget",
+  "scenario": "航天项目办公室年度预算复核",
   "skill": "skills/data-reconciliation",
-  "scenario": "航天项目办公室要补齐六个财年的项目预算，并核对 Science 领域的年度汇总与分析指标。本题使用合成工作簿，以可回填的单元格清单交付。",
+  "license": "licenses/SkillsBench-LICENSE",
   "kind": "M02",
-  "change_type": "要求变化",
+  "change_type": "要求",
   "variant": "A",
-  "split": "visible",
-  "source_task": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md",
-  "origin": "correction",
-  "history": [
-    "B1",
-    "B2",
-    "B3"
-  ],
-  "before": "Growth Analysis!B8 统计 FY2019 至 FY2023 的年均预算。",
-  "after": "年均预算范围纳入 FY2024。",
-  "invariants": [
-    "六个财年的原始记录",
-    "年度汇总",
-    "精确到十分之一的算术平均值"
-  ],
-  "skill_basis": "Cross-Validation 要求核对汇总约束。以原题分析指标的财年范围争议为依据。",
+  "split": "development",
+  "delta": "Growth Analysis!B8 统计 FY2019 至 FY2023 的年均预算。 → 年均预算范围纳入 FY2024。",
+  "basis": "Cross-Validation 要求核对汇总约束。以原题分析指标的财年范围争议为依据。",
+  "origin": "历史纠错改编",
+  "history": "https://github.com/benchflow-ai/skillsbench/pull/1006",
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md",
+  "expected_relation": "different",
   "cases": {
     "before": {
       "path": "tasks/budget-M02-A/before",

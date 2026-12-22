@@ -1,0 +1,30 @@
+{
+  "id": "flood-M01-B",
+  "domain": "科学计算",
+  "family": "flood",
+  "scenario": "水文站历史观测聚合",
+  "skill": "skills/flood-detection",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M01",
+  "change_type": "数据",
+  "variant": "B",
+  "split": "validation",
+  "delta": "水位统一按米记录 → 改用厘米或混合单位，表示同一读数。",
+  "basis": "Best Practices 要求比较水位和阈值之前统一单位。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/flood-risk-analysis/task.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/flood-M01-B/before",
+      "oracle": "oracle/flood-M01-B/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/flood-M01-B/after",
+      "oracle": "oracle/flood-M01-B/after",
+      "budget_ms": null
+    }
+  }
+}

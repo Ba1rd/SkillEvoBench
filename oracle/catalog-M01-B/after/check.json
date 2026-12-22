@@ -1,5 +1,0 @@
-{
-  "reason": "把数字内部的千位分隔符当作列边界，漏掉含分组符的北区销售。",
-  "reference": "bench/catalog.py:reference",
-  "budget_ms": null
-}

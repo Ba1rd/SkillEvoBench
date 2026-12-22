@@ -1,0 +1,30 @@
+{
+  "id": "hvac-M02-A",
+  "domain": "工厂机器操控",
+  "family": "hvac",
+  "scenario": "暖通设备阶跃响应仿真辨识",
+  "skill": "skills/first-order-model-fitting",
+  "license": "licenses/SkillsBench-LICENSE",
+  "kind": "M02",
+  "change_type": "要求",
+  "variant": "A",
+  "split": "development",
+  "delta": "辨识结果增报时间常数达到 15 秒的慢响应标记。",
+  "basis": "原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/hvac-control/task.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/hvac-M02-A/before",
+      "oracle": "oracle/hvac-M02-A/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/hvac-M02-A/after",
+      "oracle": "oracle/hvac-M02-A/after",
+      "budget_ms": null
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "stations": [
+    {
+      "station_id": "S925351",
+      "days": 4
+    },
+    {
+      "station_id": "S422632",
+      "days": 3
+    },
+    {
+      "station_id": "S952390",
+      "days": 2
+    },
+    {
+      "station_id": "S689196",
+      "days": 1
+    }
+  ]
+}

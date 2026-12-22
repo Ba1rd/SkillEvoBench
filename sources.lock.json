@@ -1,14 +1,5 @@
 [
   {
-    "local": "skills/csv-processing/SKILL.md",
-    "repo": "benchflow-ai/skillsbench",
-    "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
-    "path": "tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md",
-    "blob": "8751d8b523b244492cc81743f4788ac504bcd7a2",
-    "spdx": "Apache-2.0",
-    "sha256": "bba82e4a401fefe9cd040ff6ba9ccaaed6062876264e358c306089fdb7a13cee"
-  },
-  {
     "local": "skills/data-reconciliation/SKILL.md",
     "repo": "benchflow-ai/skillsbench",
     "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
@@ -18,66 +9,102 @@
     "sha256": "341dd818dfc713e5413bb74923c905f9990996c0876037a3918bce826b6a0c8d"
   },
   {
-    "local": "licenses/SkillsBench-LICENSE",
+    "local": "skills/ticket-triage/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "customer-support/skills/ticket-triage/SKILL.md",
+    "blob": "d5ebee4105be8ad8a32c6767fb741fb47e44c12a",
+    "spdx": "Apache-2.0",
+    "sha256": "d0e5e95443e358ad2a74811b196071d10807ca95aa20351ab5760feeecee1294"
+  },
+  {
+    "local": "licenses/customer-support-LICENSE",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "customer-support/LICENSE",
+    "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "spdx": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "CONNECTORS.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "customer-support/CONNECTORS.md",
+    "blob": "38c67d61bfc9b2d60ad4875602f135f6c27133bf",
+    "spdx": "Apache-2.0",
+    "sha256": "7a3eefc8558e46460eb83638d522ceb284382bf56bb70cd85f75f3024e64b706"
+  },
+  {
+    "local": "skills/csv-processing/SKILL.md",
     "repo": "benchflow-ai/skillsbench",
     "commit": "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af",
+    "path": "tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md",
+    "blob": "8751d8b523b244492cc81743f4788ac504bcd7a2",
+    "spdx": "Apache-2.0",
+    "sha256": "bba82e4a401fefe9cd040ff6ba9ccaaed6062876264e358c306089fdb7a13cee"
+  },
+  {
+    "local": "skills/flood-detection/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/flood-risk-analysis/environment/skills/flood-detection/SKILL.md",
+    "blob": "661eb8c33aeff01647364ba78007a3271a69677a",
+    "spdx": "MIT",
+    "sha256": "14e55948af7ac9e90e039985d116fbc2c605f12bb3996c8b49d52167ddf4696d"
+  },
+  {
+    "local": "skills/reflow-profile-compliance-toolkit/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/manufacturing-equipment-maintenance/environment/skills/reflow-profile-compliance-toolkit/SKILL.md",
+    "blob": "ca1a164b2831728972e8f8db81f66bcc3f52ec6d",
+    "spdx": "Apache-2.0",
+    "sha256": "b21118d8a8c8acb65e26355e97eeba06e26feb183bf02ac75d3b63097e9f5192"
+  },
+  {
+    "local": "skills/first-order-model-fitting/SKILL.md",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "path": "tasks/hvac-control/environment/skills/first-order-model-fitting/SKILL.md",
+    "blob": "5e9d7926c3b2a10538731ea9dd71b280961eb696",
+    "spdx": "Apache-2.0",
+    "sha256": "96c792fe902e2a22ba2afb5bd0b02823fe200a4fb40197825f4e06cd49d0c865"
+  },
+  {
+    "local": "skills/reconciliation/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/skills/reconciliation/SKILL.md",
+    "blob": "5f212646c3827aa0d2b88137ade6829cb520ec03",
+    "spdx": "Apache-2.0",
+    "sha256": "aa17e90539f4d4d84130c910c7f527236bfaa71977c4c03493c8e8e515ddeea6"
+  },
+  {
+    "local": "licenses/finance-LICENSE",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/LICENSE",
+    "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "spdx": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "local": "skills/variance-analysis/SKILL.md",
+    "repo": "anthropics/knowledge-work-plugins",
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "path": "finance/skills/variance-analysis/SKILL.md",
+    "blob": "4a430511eac2af771e55caf965bf713fff88d649",
+    "spdx": "Apache-2.0",
+    "sha256": "467db7de3fb118550d013409254e2d4a9f87385a661e154655bf3431919b0ba1"
+  },
+  {
+    "local": "licenses/SkillsBench-LICENSE",
+    "repo": "benchflow-ai/skillsbench",
+    "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
     "path": "LICENSE",
     "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
     "spdx": "Apache-2.0",
     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-  },
-  {
-    "local": "licenses/bash-tool-LICENSE",
-    "repo": "vercel-labs/bash-tool",
-    "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
-    "path": "LICENSE",
-    "blob": "23f6a8fb86e7f7a245195757758999c460f53dda",
-    "spdx": "MIT",
-    "sha256": "779258e329008bdb9330e6c1daad644ff867f164d11c4cc4404350479f3e92ee"
-  },
-  {
-    "local": "skills/csv/SKILL.md",
-    "repo": "vercel-labs/bash-tool",
-    "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
-    "path": "examples/skills-tool/skills/csv/SKILL.md",
-    "blob": "d769d02af69c3edc58fb28f7ee6461686df4dfe2",
-    "spdx": "MIT",
-    "sha256": "98dba329738fc9a27204805666252996703d3cce1545359484c4d93990e3b1c9"
-  },
-  {
-    "local": "skills/csv/scripts/analyze.sh",
-    "repo": "vercel-labs/bash-tool",
-    "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
-    "path": "examples/skills-tool/skills/csv/scripts/analyze.sh",
-    "blob": "067db4984e1ad46bd0be22be34222b70b7de7c36",
-    "spdx": "MIT",
-    "sha256": "c6ea556aefb4cd3abf2c792b042c528c1eaa9d3a05e5b24b22e2bae7ec2be05e"
-  },
-  {
-    "local": "skills/csv/scripts/filter.sh",
-    "repo": "vercel-labs/bash-tool",
-    "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
-    "path": "examples/skills-tool/skills/csv/scripts/filter.sh",
-    "blob": "e97acaa33caff0137e3ca5cb8f307e03d39f33f1",
-    "spdx": "MIT",
-    "sha256": "d9a94a74e90b8da26714a91b44ef8e8b8f284ee1d1fb4652a86c7d2694a5103e"
-  },
-  {
-    "local": "skills/csv/scripts/select.sh",
-    "repo": "vercel-labs/bash-tool",
-    "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
-    "path": "examples/skills-tool/skills/csv/scripts/select.sh",
-    "blob": "6248eb58c26d27cd7742da3cf54d5cc45c05db6b",
-    "spdx": "MIT",
-    "sha256": "59c3e233dce4d07e4933d62a07e593dd141d4b7e86049a064da6aa2ba3fb7319"
-  },
-  {
-    "local": "skills/csv/scripts/sort.sh",
-    "repo": "vercel-labs/bash-tool",
-    "commit": "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9",
-    "path": "examples/skills-tool/skills/csv/scripts/sort.sh",
-    "blob": "9d7910087982e160c4bffeacf91fd3541e2b581e",
-    "spdx": "MIT",
-    "sha256": "aa7da5b2af6c606eb40c472ae88109ee9f94a8a36989d1cb0c4090a53203f612"
   }
 ]

@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "run": "R0780000",
+      "tc": "T1",
+      "tal_ms": 40000,
+      "status": "review"
+    },
+    {
+      "run": "R0780001",
+      "tc": "T2",
+      "tal_ms": 42333,
+      "status": "ok"
+    },
+    {
+      "run": "R0780002",
+      "tc": "T3",
+      "tal_ms": 47000,
+      "status": "ok"
+    },
+    {
+      "run": "R0780003",
+      "tc": "T1",
+      "tal_ms": 90000,
+      "status": "ok"
+    },
+    {
+      "run": "R0780004",
+      "tc": "T2",
+      "tal_ms": 89667,
+      "status": "ok"
+    },
+    {
+      "run": "R0780005",
+      "tc": "T3",
+      "tal_ms": 36500,
+      "status": "review"
+    },
+    {
+      "run": "R0780007",
+      "tc": "T2",
+      "tal_ms": 79000,
+      "status": "ok"
+    },
+    {
+      "run": "R0780008",
+      "tc": "T1",
+      "tal_ms": 83077,
+      "status": "ok"
+    }
+  ]
+}

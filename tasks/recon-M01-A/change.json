@@ -1,0 +1,30 @@
+{
+  "id": "recon-M01-A",
+  "domain": "金融",
+  "family": "recon",
+  "scenario": "总账与银行流水对账",
+  "skill": "skills/reconciliation",
+  "license": "licenses/finance-LICENSE",
+  "kind": "M01",
+  "change_type": "数据",
+  "variant": "A",
+  "split": "development",
+  "delta": "流水的带符号整数分改为元，负数用括号表示。",
+  "basis": "reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/recon-M01-A/before",
+      "oracle": "oracle/recon-M01-A/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/recon-M01-A/after",
+      "oracle": "oracle/recon-M01-A/after",
+      "budget_ms": null
+    }
+  }
+}

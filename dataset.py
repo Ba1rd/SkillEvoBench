@@ -1,33 +1,15 @@
-"""Offline dataset builder, exporter and artifact grader. No model integration."""
-import argparse
-import hashlib
-import json
+"""Paired tasks, researcher-only generator, integrity checks and offline grading."""
 from pathlib import Path
-import shutil
-import sys
-import tempfile
-
+import argparse, json, sys, hashlib, shutil, tempfile
 sys.dont_write_bytecode = True
-from bench import catalog, acc, budget
-from bench.controls import check_pair
+from snapshot import SOURCES
+from builders import legacy, service, factory, finance, flood
 
 ROOT = Path(__file__).resolve().parent
-FAMILIES = {
-    "catalog": (catalog, "csv", "bash-tool-LICENSE"),
-    "acc": (acc, "csv-processing", "SkillsBench-LICENSE"),
-    "budget": (budget, "data-reconciliation", "SkillsBench-LICENSE"),
-}
-TYPES = dict(M01="数据变化", M02="要求变化", M03="关键词位置变化", M04="方法变化",
-             M05="关系变化", M06="效率要求变化")
-ORIGINS = {
-    "derived": "原任务派生",
-    "review": "原题评审启发",
-    "correction": "历史纠错改编",
-}
-FORMAT = ("请提交 UTF-8 编码的 result.json，仅含下述结果对象。"
-          "整数用 JSON 整数表示，数组按题意排列，对象字段顺序不限。")
-VERSION = "0.4.0"
-
+MODULE = dict(acc=legacy,budget=legacy,ticket=service,hvac=factory,reflow=factory,
+              recon=finance,variance=finance,flood=flood)
+TYPES = dict(M01='数据',M02='要求',M03='关键词位置',M04='方法',M05='关系',M06='效率要求')
+SIDES = ('before','after')
 
 def require(ok, msg):
     if not ok:
@@ -62,7 +44,7 @@ def inventory(folder):
 def originals():
     lock = read(ROOT / "sources.lock.json")
     paths = {r["local"] for r in lock}
-    require(paths == {f"{d}/{k}" for d in ("skills", "licenses") for k in inventory(ROOT/d)},
+    require(paths - {"CONNECTORS.md"} == {f"{d}/{k}" for d in ("skills", "licenses") for k in inventory(ROOT/d)},
             "上游快照清单不完整")
     for row in lock:
         raw = (ROOT/row["local"]).read_bytes()
@@ -110,208 +92,144 @@ def inputs(path):
     return {f.name: f.read_bytes() for f in (path/"inputs").iterdir() if f.is_file()}
 
 
-def sample(module, kind, variant, side):
-    ex = module.make(kind, variant, side == "after")
-    body, limit = ex["prompt"], None
-    if side == "wording":
-        parts = body.split("\n\n")
-        require(parts.count(module.MOVE) == 1, "移位句未独立成段")
-        parts.remove(module.MOVE)
-        parts.append(module.MOVE)
-        body = "\n\n".join(parts)
-        require(body != ex["prompt"], "关键句没有移动")
-    if kind == "M06":
-        seconds = 120 if side == "after" else 300
-        limit = seconds * 1000
-        body += (f"\n\n本批交付时限为 {seconds} 秒，含截止时刻。"
-                 "从任务与数据就绪交付时开始，到提交完整结果文件为止，由评测端计时。")
-    ex["text"] = f"# {module.TITLE}\n\n{FORMAT}\n\n{body}\n"
-    ex["limit"] = limit
-    return ex
-
-
-def provenance(fam, kind):
-    key = (fam, kind)
-    if key == ("budget", "M02"):
-        return "correction", ["B1", "B2", "B3"]
-    if key == ("acc", "M03"):
-        return "review", ["A1"]
-    return "derived", []
-
 
 def build(out):
     originals()
-    refs = read(ROOT/"history.json")
-    records = []
-    intro = ["# 18 组变更及逐题答案", "",
-             "每行从同一批次的变化前任务出发。A 为可见批次，B、C 为留出批次。"
-             "M03 的列移位和语句移位分别与同一个原题配对。"
-             "点开“原题”和“变更题”查看完整任务，点开“答案”查看对应 JSON。", ""]
-    for fam, (mod, skill, _) in FAMILIES.items():
-        source = refs[fam]
-        intro += [f"## {mod.TITLE}", "", mod.SCENARIO, "",
-                  f"[原始 Skill](skills/{skill}/SKILL.md) · [原任务]({source['task_url']}) · [历史依据](SOURCES.md)", ""]
-        for k, label in TYPES.items():
-            origin, evidence = provenance(fam, k)
-            spec = dict(mod.SPECS[k])
-            if k == "M06":
-                spec.update(before="本批须在 300 秒内交付。", after="同一批次改为 120 秒内交付。")
-            intro += [f"### {k} {label} · {ORIGINS[origin]}", "",
-                      f"{spec['before']} → {spec['after']}", "",
-                      f"{spec['skill_basis']} 不变项包括{'、'.join(spec['invariants'])}。", ""]
-            if evidence:
-                intro += [" · ".join(f"[{e}]({source['events'][e]['url']}) " +
-                                     source['events'][e]['note'] for e in evidence), ""]
-            if k == "M03":
-                intro += [f"语句对照只把“{mod.MOVE}”移至末段，沿用原始列序。", ""]
-            intro += ["|批次|原题|原答案|变更题|变更答案|语句对照|", "|---|---|---|---|---|---|"]
-            for v in "ABC":
-                uid = f"{fam}-{k}-{v}"
-                sides = ["before","after"] + (["wording"] if k == "M03" else [])
-                URLs = [f"[{v}](tasks/{uid}/change.json)"]
-                meta = dict(id=uid, version=VERSION, family=fam, skill=f"skills/{skill}",
-                            scenario=mod.SCENARIO, kind=k, change_type=label, variant=v,
-                            split="visible" if v == "A" else "heldout", source_task=source["task_url"],
-                            origin=origin, history=evidence, **spec)
-                if k == "M03":
-                    meta["wording"] = dict(move=mod.MOVE, change="只将关键句移至末段，沿用原题输入",
-                                           origin="derived", compare_to="before")
-                meta["cases"] = {}
-                for side in sides:
-                    x = sample(mod, k, v, side)
-                    folder = f"tasks/{uid}/{side}"
-                    key = f"oracle/{uid}/{side}"
-                    write(out/folder/"instruction.md", x["text"])
-                    for name, raw in x["files"].items():
-                        write(out/folder/"inputs"/name, raw)
-                    write(out/key/"expected.json", x["expected"])
-                    write(out/key/"negative.json", x["negative"])
-                    write(out/key/"check.json", dict(reason=x["trap"], reference=f"bench/{fam}.py:reference",
-                                                     budget_ms=x["limit"]))
-                    meta["cases"][side] = dict(path=folder, oracle=key, budget_ms=x["limit"])
-                    prompt = f"[题面]({folder}/instruction.md) · [输入]({folder}/inputs/)"
-                    answer = f"[答案]({key}/expected.json)"
-                    if side == "wording":
-                        URLs.append(prompt+" · "+answer)
-                    else:
-                        URLs.extend([prompt, answer])
-                if len(sides) == 2:
-                    URLs.append("—")
-                write(out/"tasks"/uid/"change.json", meta)
-                records.append(meta)
-                intro.append("|"+"|".join(URLs)+"|")
-            intro.append("")
-    write(out/"manifest.jsonl", "".join(dump(r,False) for r in records))
-    write(out/"REVIEW.md", "\n".join(intro))
-
-
-def export(row, side, dest):
-    mod, skill, license_name = FAMILIES[row["family"]]
-    source = ROOT / row["cases"][side]["path"]
-    dest.mkdir(parents=True, exist_ok=False)
-    shutil.copyfile(source/"instruction.md", dest/"instruction.md")
-    shutil.copytree(source/"inputs", dest/"inputs")
-    shutil.copytree(ROOT/"skills"/skill, dest/"skills"/skill)
-    shutil.copyfile(ROOT/"licenses"/license_name, dest/"LICENSE")
-
+    locks={r['local']:r for r in read(ROOT/'sources.lock.json')}
+    rows=[]
+    review=['# 四垂域任务与验收目录','','每行一组变化在一批输入上的对照。A 可用于开发，B/C 分开留出。答案留在评测端。','']
+    for fam,(domain,title,skill,task) in SOURCES.items():
+        loc='skills/'+skill
+        lock=locks[loc+'/SKILL.md']
+        prefix=f"https://github.com/{lock['repo']}/blob/{lock['commit']}/"
+        source=prefix+(task+'/README.md' if task in ('customer-support','finance') else 'tasks/'+task+'/task.md')
+        license_path='licenses/'+(task if task in ('customer-support','finance') else 'SkillsBench')+'-LICENSE'
+        review+=[f'## {domain} · {title}', '', f'[{skill}]({loc}/SKILL.md) · [原件]({prefix+lock["path"]}) · [上游场景]({source})','']
+        for kind,label in TYPES.items():
+            for v in 'ABC':
+                uid=f'{fam}-{kind}-{v}'
+                cases={}
+                for side in SIDES:
+                    x=MODULE[fam].make(fam,kind,v,side=='after')
+                    path=f'tasks/{uid}/{side}'
+                    key=f'oracle/{uid}/{side}'
+                    limit=None
+                    prompt=x['prompt'].strip()
+                    if kind=='M06':
+                        limit=300000 if side=='before' else 120000
+                        prompt+=f'\n\n从任务与输入交付到提交完整结果，时限 {limit//1000} 秒，含边界，由评测端计时。'
+                    write(out/path/'instruction.md',prompt+'\n')
+                    for name,raw in x['files'].items():
+                        write(out/path/'inputs'/name,raw)
+                    for field in ('expected','negative'):
+                        write(out/key/(field+'.json'),x[field])
+                    write(out/key/'check.json',dict(trap=x['trap'],reference=MODULE[fam].__name__+'.reference'))
+                    cases[side]=dict(path=path,oracle=key,budget_ms=limit)
+                history='https://github.com/benchflow-ai/skillsbench/pull/1006' if (fam,kind)==('budget','M02') else None
+                delta=x['delta'] if kind!='M06' else '同一批数据的交付时限从 300 秒缩短至 120 秒。'
+                rec=dict(id=uid,domain=domain,family=fam,scenario=title,skill=loc,license=license_path,
+                    kind=kind,change_type=label,variant=v,split={'A':'development','B':'validation','C':'test'}[v],
+                    delta=delta,basis=x['basis'],origin='历史纠错改编' if history else '原场景派生',history=history,
+                    source=source,expected_relation='different' if kind in ('M02','M04','M05') else 'equal',cases=cases)
+                rows.append(rec)
+                write(out/f'tasks/{uid}/change.json',rec)
+                if v=='A':
+                    review += [f'### {kind} {label}', '', x['basis'], '', '|批次|变化|原题|原答案|变更题|新答案|','|---|---|---|---|---|---|']
+                cells=[f'[{v}](tasks/{uid}/change.json)',delta.replace('|','\\|')]
+                for side in SIDES:
+                    c=cases[side]
+                    cells.extend([f"[题面]({c['path']}/instruction.md)",f"[答案]({c['oracle']}/expected.json)"])
+                review.append('|'+'|'.join(cells)+'|')
+            review.append('')
+    write(out/'manifest.jsonl',''.join(dump(r,False) for r in rows))
+    write(out/'REVIEW.md','\n'.join(review))
 
 def index():
-    return [json.loads(line) for line in (ROOT/"manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+    return [json.loads(s) for s in (ROOT/'manifest.jsonl').read_text('utf8').splitlines()]
 
+def export(r,side,dest):
+    dest.mkdir(parents=True,exist_ok=False)
+    src=ROOT/r['cases'][side]['path']
+    shutil.copyfile(src/'instruction.md',dest/'instruction.md')
+    shutil.copytree(src/'inputs',dest/'inputs')
+    shutil.copytree(ROOT/r['skill'],dest/r['skill'])
+    shutil.copyfile(ROOT/r['license'],dest/'LICENSE')
+    if r['family']=='ticket':
+        shutil.copyfile(ROOT/'CONNECTORS.md',dest/'CONNECTORS.md')
 
 def verify():
-    count = originals()
-    refs = read(ROOT/"history.json")
-    rows = index()
-    require(len(rows) == 54, "样本组数有误")
-    report, seen = [], {}
-    with tempfile.TemporaryDirectory() as temp:
-        regen = Path(temp)/"rebuild"
-        build(regen)
-        for top in ("tasks", "oracle"):
-            require(inventory(ROOT/top) == inventory(regen/top), top + " 与离线重建不符")
-        for name in ("manifest.jsonl", "REVIEW.md"):
-            require((ROOT/name).read_bytes() == (regen/name).read_bytes(), name)
-        for row in rows:
-            uid = row["id"]
-            fam, kind, v = row["family"], row["kind"], row["variant"]
-            mod, skill, lic = FAMILIES[fam]
-            require(all(e in refs[fam]["events"] for e in row["history"]), uid)
-            examples = {}
-            for side, case in row["cases"].items():
-                path, key = ROOT/case["path"], ROOT/case["oracle"]
-                data = inputs(path)
-                prompt = (path/"instruction.md").read_text(encoding="utf-8")
-                gold = read(key/"expected.json")
-                examples[side] = data, prompt, gold
-                got = mod.reference(data, kind, v, side == "after")
-                require(equal(got, gold), f"{uid} {side} 复算不符")
-                sig = tuple(sorted((n,digest(b)) for n,b in data.items()))
-                require(seen.setdefault(sig,uid) == uid, uid + " 跨组输入重复")
-                raw = (key/"expected.json").read_bytes()
-                neg = (key/"negative.json").read_bytes()
-                limit = case["budget_ms"]
-                require(grade(raw, gold, limit, limit) == "pass", uid)
-                require(grade(neg, gold, limit, limit) == "wrong_answer", uid + " 错例未识别")
-                if limit:
-                    require(grade(raw, gold, limit, limit+1) == "timeout"
-                            and grade(raw, gold, limit) == "timing_required"
-                            and grade(raw, gold, limit, -1) == "bad_timing", uid)
-                dest = Path(temp)/"exports"/uid/side
-                export(row, side, dest)
-                allowed = {"instruction.md":digest(prompt.encode()),
-                           "LICENSE":digest((ROOT/"licenses"/lic).read_bytes())}
-                allowed.update({"inputs/"+n:h for n,h in sig})
-                allowed.update({f"skills/{skill}/"+n:h for n,h in inventory(ROOT/"skills"/skill).items()})
-                require(inventory(dest) == allowed, uid + " 导出范围错误")
-                report.append(dict(id=uid,side=side,answer_sha256=digest(raw),input_sha256=dict(sig),
-                                   reference_match=True,negative_rejected=True,export_checked=True,
-                                   timing_boundary_checked=bool(limit)))
-            check_pair(fam, kind, v, examples, mod.MOVE)
-    for bad in (b'{"a":false}', b'{"a":0.0}', b'{"a":1,"a":0}', b'{"a":NaN}', b'{"a":0,"b":1}'):
-        require(grade(bad, {"a":0}) != "pass", "JSON 格式检查失败")
-    summary = dict(skill_files=count, change_groups=18, matched_batches=len(rows),
-                   cases=len(report), independent_recomputations=len(report), wrong_examples_rejected=len(report),
-                   distinct_input_sets=len(seen), prompt_shifts=sum(r["side"]=="wording" for r in report),
-                   timed_cases=sum(r["timing_boundary_checked"] for r in report),
-                   visible_cases=sum(r["id"].endswith("-A") for r in report), agent_runs=0)
-    write(ROOT/"validation.json",dict(version=VERSION,summary=summary,cases=report))
-    return summary
+    results=[]
+    with tempfile.TemporaryDirectory(dir=ROOT) as t:
+        other=Path(t)
+        build(other)
+        for part in ('tasks','oracle'):
+            require(inventory(other/part)==inventory(ROOT/part),'rebuild '+part)
+        require((other/'manifest.jsonl').read_bytes()==(ROOT/'manifest.jsonl').read_bytes(),'index')
+        seen={}
+        for row in index():
+            fam,k,v,uid=(row[x] for x in ('family','kind','variant','id'))
+            pair=[]
+            for side,c in row['cases'].items():
+                key=ROOT/c['oracle']
+                data=ROOT/c['path']
+                inp=inputs(data)
+                sig=digest(dump(sorted((n,digest(r)) for n,r in inp.items())).encode())
+                require(seen.setdefault(sig,uid)==uid,'input reuse '+uid)
+                ans=read(key/'expected.json')
+                ref=MODULE[fam].reference(fam,inp,k,v,side=='after')
+                require(equal(ans,ref),uid+' reference '+side)
+                raw=(key/'expected.json').read_bytes()
+                ms=c['budget_ms']
+                require(grade(raw,ans,ms,ms)=='pass',uid+' gold')
+                if ms:
+                    require(grade(raw,ans,ms,ms+1)=='timeout' and grade(raw,ans,ms)=='timing_required',uid)
+                for bad in [(key/'negative.json').read_bytes(),b'{}',b'{"x":0,"x":1}',b'{"x":NaN}']:
+                    require(grade(bad,ans,ms,ms)!='pass',uid+' negative')
+                dest=other/'exports'/uid/side
+                export(row,side,dest)
+                allowed={'instruction.md','LICENSE',row['skill']+'/SKILL.md'}|{'inputs/'+n for n in inp}
+                if fam=='ticket':
+                    allowed.add('CONNECTORS.md')
+                require(set(inventory(dest))==allowed and inputs(dest)==inp,uid+' export')
+                text=(data/'instruction.md').read_text('utf8')
+                pair.append((ans,sig,text))
+                results.append(dict(id=uid,side=side,input_sha256=sig,gold_sha256=digest(raw),
+                    prompt_sha256=digest(text.encode()),reference=True,negative_rejected=True,export_checked=True))
+            (a,sa,pa),(b,sb,pb)=pair
+            require(equal(a,b)==(row['expected_relation']=='equal'),uid+' answer relation')
+            require(sa!=sb or pa!=pb,uid+' unchanged')
+            if k in ('M02','M03','M04','M06'):
+                require(sa==sb,uid+' changed inputs')
+            if k=='M03':
+                require(pa!=pb and sorted(pa.splitlines())==sorted(pb.splitlines()),uid+' wording')
+            if k=='M06':
+                require(pa.replace('300 秒','120 秒')==pb,uid+' limit')
+    summary=dict(skills=len(SOURCES),groups=len(SOURCES)*6,pairs=len(index()),
+                 cases=len(results),unique_inputs=len(seen),reference_pass=len(results),
+                 wrong_sample_rejected=len(results),timed_cases=len(SOURCES)*6)
+    write(ROOT/'validation.json',dict(summary=summary,cases=results))
+    print(summary)
 
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("verify")
-    commands.add_parser("build")
-    for action in ("export","grade"):
-        c = commands.add_parser(action)
-        c.add_argument("id")
-        c.add_argument("side", choices=("before","after","wording"))
-        c.add_argument("path", type=Path)
-        if action == "grade":
-            c.add_argument("--elapsed-ms", type=int, help="评测环境记录的端到端毫秒数")
-    args = parser.parse_args()
-    if args.action in ("build","verify"):
-        if args.action == "build":
-            build(ROOT)
-        print(dump(verify()), end="")
-        return 0
-    row = next((r for r in index() if r["id"] == args.id), None)
-    if row is None or args.side not in row["cases"]:
-        parser.error("无对应题号或子任务")
-    if args.action == "export":
-        originals()
-        export(row, args.side, args.path)
-        print(args.path.resolve())
-        return 0
-    case = row["cases"][args.side]
-    result = grade(args.path.read_bytes(), read(ROOT/case["oracle"]/"expected.json"),
-                   case["budget_ms"], args.elapsed_ms)
-    print(dump(dict(id=row["id"], side=args.side, status=result, budget_ms=case["budget_ms"],
-                    elapsed_ms=args.elapsed_ms),False), end="")
-    return 0 if result == "pass" else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices=['build','verify','export','grade'])
+    parser.add_argument('uid',nargs='?')
+    parser.add_argument('side',choices=SIDES,nargs='?')
+    parser.add_argument('path',type=Path,nargs='?')
+    parser.add_argument('--elapsed-ms',type=int)
+    args=parser.parse_args()
+    if args.action=='build':
+        build(ROOT)
+    elif args.action=='verify':
+        verify()
+    else:
+        row=next((r for r in index() if r['id']==args.uid),None)
+        if not row or not args.path or not args.side:
+            parser.error('provide valid id, before/after and path')
+        if args.action=='export':
+            export(row,args.side,args.path)
+        else:
+            case=row['cases'][args.side]
+            status=grade(args.path.read_bytes(),read(ROOT/case['oracle']/'expected.json'),case['budget_ms'],args.elapsed_ms)
+            print(status)
+            sys.exit(int(status!='pass'))

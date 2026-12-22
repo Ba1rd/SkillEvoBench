@@ -1,6 +1,4 @@
-# 航天预算工作簿的缺项恢复与增长分析
-
-请提交 UTF-8 编码的 result.json，仅含下述结果对象。整数用 JSON 整数表示，数组按题意排列，对象字段顺序不限。
+请从 inputs/ 取数，将答案写入 result.json。
 
 请为航天项目办公室整理 space_budget_incomplete.xlsx 的回填清单，补齐 FY2019 至 FY2024 的预算和分析表。金额以千美元计。
 

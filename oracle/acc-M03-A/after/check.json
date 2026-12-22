@@ -1,5 +1,4 @@
 {
-  "reason": "错误地把移位后的第三列当作前车速度。",
-  "reference": "bench/acc.py:reference",
-  "budget_ms": null
+  "trap": "忽略指定窗口的截止时刻，错误地统计到 90 秒前。",
+  "reference": "builders.legacy.reference"
 }

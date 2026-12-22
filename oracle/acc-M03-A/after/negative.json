@@ -2,11 +2,11 @@
   "runs": [
     {
       "file": "sensor_data.csv",
-      "samples": 244,
-      "nearest_cm": 4317,
-      "gap_cms": 0,
-      "peak_cms": 0,
-      "first_peak_ds": 300
+      "samples": 499,
+      "nearest_cm": 4197,
+      "gap_cms": 73,
+      "peak_cms": 150,
+      "first_peak_ds": 339
     }
   ]
 }

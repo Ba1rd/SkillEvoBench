@@ -1,0 +1,30 @@
+{
+  "id": "variance-M06-B",
+  "domain": "金融",
+  "family": "variance",
+  "scenario": "收入差异的价格与销量分解",
+  "skill": "skills/variance-analysis",
+  "license": "licenses/finance-LICENSE",
+  "kind": "M06",
+  "change_type": "效率要求",
+  "variant": "B",
+  "split": "validation",
+  "delta": "同一批数据的交付时限从 300 秒缩短至 120 秒。",
+  "basis": "variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md",
+  "expected_relation": "equal",
+  "cases": {
+    "before": {
+      "path": "tasks/variance-M06-B/before",
+      "oracle": "oracle/variance-M06-B/before",
+      "budget_ms": 300000
+    },
+    "after": {
+      "path": "tasks/variance-M06-B/after",
+      "oracle": "oracle/variance-M06-B/after",
+      "budget_ms": 120000
+    }
+  }
+}

@@ -1,5 +1,4 @@
 {
-  "reason": "只回填了首批 100 项",
-  "reference": "bench/budget.py:reference",
-  "budget_ms": 300000
+  "trap": "只回填了首批 100 项",
+  "reference": "builders.legacy.reference"
 }

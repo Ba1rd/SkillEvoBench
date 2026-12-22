@@ -1,5 +1,4 @@
 {
-  "reason": "漏掉了标记为 ??? 的一笔预算缺项",
-  "reference": "bench/budget.py:reference",
-  "budget_ms": null
+  "trap": "漏掉了标记为 ??? 的一笔预算缺项",
+  "reference": "builders.legacy.reference"
 }

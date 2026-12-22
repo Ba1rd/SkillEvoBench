@@ -1,5 +1,4 @@
 {
-  "reason": "按另一版本的时间戳关系配对。",
-  "reference": "bench/acc.py:reference",
-  "budget_ms": null
+  "trap": "按另一版本的时间戳关系配对。",
+  "reference": "builders.legacy.reference"
 }

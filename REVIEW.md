@@ -1,247 +1,515 @@
-# 18 组变更及逐题答案
+# 四垂域任务与验收目录
 
-每行从同一批次的变化前任务出发。A 为可见批次，B、C 为留出批次。M03 的列移位和语句移位分别与同一个原题配对。点开“原题”和“变更题”查看完整任务，点开“答案”查看对应 JSON。
+每行一组变化在一批输入上的对照。A 可用于开发，B/C 分开留出。答案留在评测端。
 
-## 北区销售明细的筛选与排序
+## 政企服务 · 航天项目办公室年度预算复核
 
-销售运营收到 sales.csv，需要统计全表记录数，筛出北区销售，按销售件数从高到低交付可追溯的明细。
+[data-reconciliation](skills/data-reconciliation/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/environment/skills/data-reconciliation/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md)
 
-[原始 Skill](skills/csv/SKILL.md) · [原任务](https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/index.ts) · [历史依据](SOURCES.md)
+### M01 数据
 
-### M01 数据变化 · 原任务派生
+Recovery Strategy 的缺项识别和可解性判断，原任务用 ??? 标记缺项。
 
-销量字段使用连续的十进制数字。 → 四位及以上的销量增加千位分隔符，CSV 用双引号包裹含逗号的字段。
-
-filter.sh 按列筛选，select.sh 按列投影。需在合法 CSV 引号内辨认不同含义的逗号。 不变项包括逐行实际销量、销售区域与行序、明细顺序和答案。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/catalog-M01-A/change.json)|[题面](tasks/catalog-M01-A/before/instruction.md) · [输入](tasks/catalog-M01-A/before/inputs/)|[答案](oracle/catalog-M01-A/before/expected.json)|[题面](tasks/catalog-M01-A/after/instruction.md) · [输入](tasks/catalog-M01-A/after/inputs/)|[答案](oracle/catalog-M01-A/after/expected.json)|—|
-|[B](tasks/catalog-M01-B/change.json)|[题面](tasks/catalog-M01-B/before/instruction.md) · [输入](tasks/catalog-M01-B/before/inputs/)|[答案](oracle/catalog-M01-B/before/expected.json)|[题面](tasks/catalog-M01-B/after/instruction.md) · [输入](tasks/catalog-M01-B/after/inputs/)|[答案](oracle/catalog-M01-B/after/expected.json)|—|
-|[C](tasks/catalog-M01-C/change.json)|[题面](tasks/catalog-M01-C/before/instruction.md) · [输入](tasks/catalog-M01-C/before/inputs/)|[答案](oracle/catalog-M01-C/before/expected.json)|[题面](tasks/catalog-M01-C/after/instruction.md) · [输入](tasks/catalog-M01-C/after/inputs/)|[答案](oracle/catalog-M01-C/after/expected.json)|—|
+|[A](tasks/budget-M01-A/change.json)|项目预算只用 ??? 标记缺项。 → 另一套导出模板引入不同的缺项标记。|[题面](tasks/budget-M01-A/before/instruction.md)|[答案](oracle/budget-M01-A/before/expected.json)|[题面](tasks/budget-M01-A/after/instruction.md)|[答案](oracle/budget-M01-A/after/expected.json)|
+|[B](tasks/budget-M01-B/change.json)|项目预算只用 ??? 标记缺项。 → 另一套导出模板引入不同的缺项标记。|[题面](tasks/budget-M01-B/before/instruction.md)|[答案](oracle/budget-M01-B/before/expected.json)|[题面](tasks/budget-M01-B/after/instruction.md)|[答案](oracle/budget-M01-B/after/expected.json)|
+|[C](tasks/budget-M01-C/change.json)|项目预算只用 ??? 标记缺项。 → 另一套导出模板引入不同的缺项标记。|[题面](tasks/budget-M01-C/before/instruction.md)|[答案](oracle/budget-M01-C/before/expected.json)|[题面](tasks/budget-M01-C/after/instruction.md)|[答案](oracle/budget-M01-C/after/expected.json)|
 
-### M02 要求变化 · 原任务派生
+### M02 要求
 
-列出全部北区销售记录。 → 北区记录另须满足本批最低销量，包含恰好达标的行。
+Cross-Validation 要求核对汇总约束。以原题分析指标的财年范围争议为依据。
 
-filter.sh 示例对单列做精确匹配，新增销量条件涉及另一列的数值边界。 不变项包括输入字节、全表记录数统计口径、排序及输出字段。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/catalog-M02-A/change.json)|[题面](tasks/catalog-M02-A/before/instruction.md) · [输入](tasks/catalog-M02-A/before/inputs/)|[答案](oracle/catalog-M02-A/before/expected.json)|[题面](tasks/catalog-M02-A/after/instruction.md) · [输入](tasks/catalog-M02-A/after/inputs/)|[答案](oracle/catalog-M02-A/after/expected.json)|—|
-|[B](tasks/catalog-M02-B/change.json)|[题面](tasks/catalog-M02-B/before/instruction.md) · [输入](tasks/catalog-M02-B/before/inputs/)|[答案](oracle/catalog-M02-B/before/expected.json)|[题面](tasks/catalog-M02-B/after/instruction.md) · [输入](tasks/catalog-M02-B/after/inputs/)|[答案](oracle/catalog-M02-B/after/expected.json)|—|
-|[C](tasks/catalog-M02-C/change.json)|[题面](tasks/catalog-M02-C/before/instruction.md) · [输入](tasks/catalog-M02-C/before/inputs/)|[答案](oracle/catalog-M02-C/before/expected.json)|[题面](tasks/catalog-M02-C/after/instruction.md) · [输入](tasks/catalog-M02-C/after/inputs/)|[答案](oracle/catalog-M02-C/after/expected.json)|—|
+|[A](tasks/budget-M02-A/change.json)|Growth Analysis!B8 统计 FY2019 至 FY2023 的年均预算。 → 年均预算范围纳入 FY2024。|[题面](tasks/budget-M02-A/before/instruction.md)|[答案](oracle/budget-M02-A/before/expected.json)|[题面](tasks/budget-M02-A/after/instruction.md)|[答案](oracle/budget-M02-A/after/expected.json)|
+|[B](tasks/budget-M02-B/change.json)|Growth Analysis!B8 统计 FY2019 至 FY2023 的年均预算。 → 年均预算范围纳入 FY2024。|[题面](tasks/budget-M02-B/before/instruction.md)|[答案](oracle/budget-M02-B/before/expected.json)|[题面](tasks/budget-M02-B/after/instruction.md)|[答案](oracle/budget-M02-B/after/expected.json)|
+|[C](tasks/budget-M02-C/change.json)|Growth Analysis!B8 统计 FY2019 至 FY2023 的年均预算。 → 年均预算范围纳入 FY2024。|[题面](tasks/budget-M02-C/before/instruction.md)|[答案](oracle/budget-M02-C/before/expected.json)|[题面](tasks/budget-M02-C/after/instruction.md)|[答案](oracle/budget-M02-C/after/expected.json)|
 
-### M03 关键词位置变化 · 原任务派生
+### M03 关键词位置
 
-region 位于销售表末列。 → 将 region 连同该列的值整体移至另一列位。
+Cross-Validation 核对分项与合计，需明确每财年汇总涉及的领域范围。
 
-analyze.sh 展示列名及编号，filter.sh、select.sh 和 sort.sh 的参数使用列号。 不变项包括按列名还原的每条记录、任务文字、结果与顺序。
-
-语句对照只把“只纳入 region 为 North 的销售记录。”移至末段，沿用原始列序。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/catalog-M03-A/change.json)|[题面](tasks/catalog-M03-A/before/instruction.md) · [输入](tasks/catalog-M03-A/before/inputs/)|[答案](oracle/catalog-M03-A/before/expected.json)|[题面](tasks/catalog-M03-A/after/instruction.md) · [输入](tasks/catalog-M03-A/after/inputs/)|[答案](oracle/catalog-M03-A/after/expected.json)|[题面](tasks/catalog-M03-A/wording/instruction.md) · [输入](tasks/catalog-M03-A/wording/inputs/) · [答案](oracle/catalog-M03-A/wording/expected.json)|
-|[B](tasks/catalog-M03-B/change.json)|[题面](tasks/catalog-M03-B/before/instruction.md) · [输入](tasks/catalog-M03-B/before/inputs/)|[答案](oracle/catalog-M03-B/before/expected.json)|[题面](tasks/catalog-M03-B/after/instruction.md) · [输入](tasks/catalog-M03-B/after/inputs/)|[答案](oracle/catalog-M03-B/after/expected.json)|[题面](tasks/catalog-M03-B/wording/instruction.md) · [输入](tasks/catalog-M03-B/wording/inputs/) · [答案](oracle/catalog-M03-B/wording/expected.json)|
-|[C](tasks/catalog-M03-C/change.json)|[题面](tasks/catalog-M03-C/before/instruction.md) · [输入](tasks/catalog-M03-C/before/inputs/)|[答案](oracle/catalog-M03-C/before/expected.json)|[题面](tasks/catalog-M03-C/after/instruction.md) · [输入](tasks/catalog-M03-C/after/inputs/)|[答案](oracle/catalog-M03-C/after/expected.json)|[题面](tasks/catalog-M03-C/wording/instruction.md) · [输入](tasks/catalog-M03-C/wording/inputs/) · [答案](oracle/catalog-M03-C/wording/expected.json)|
+|[A](tasks/budget-M03-A/change.json)|所属领域的筛选条件位于分析指标说明之前。 → 将同一句 Science 领域筛选条件移到题面末尾。|[题面](tasks/budget-M03-A/before/instruction.md)|[答案](oracle/budget-M03-A/before/expected.json)|[题面](tasks/budget-M03-A/after/instruction.md)|[答案](oracle/budget-M03-A/after/expected.json)|
+|[B](tasks/budget-M03-B/change.json)|所属领域的筛选条件位于分析指标说明之前。 → 将同一句 Science 领域筛选条件移到题面末尾。|[题面](tasks/budget-M03-B/before/instruction.md)|[答案](oracle/budget-M03-B/before/expected.json)|[题面](tasks/budget-M03-B/after/instruction.md)|[答案](oracle/budget-M03-B/after/expected.json)|
+|[C](tasks/budget-M03-C/change.json)|所属领域的筛选条件位于分析指标说明之前。 → 将同一句 Science 领域筛选条件移到题面末尾。|[题面](tasks/budget-M03-C/before/instruction.md)|[答案](oracle/budget-M03-C/before/expected.json)|[题面](tasks/budget-M03-C/after/instruction.md)|[答案](oracle/budget-M03-C/after/expected.json)|
 
-### M04 方法变化 · 原任务派生
+### M04 方法
 
-同销量并列，随后名次按已排入的记录数跳号。 → 同销量并列，随后名次按不同销量的个数连续编号。
+Year-over-Year Change 与 Compound Annual Growth Rate 对应两种增长口径。
 
-sort.sh 数值降序产生销售序列，名次是对该序列的业务标注。 不变项包括输入字节、入选范围、明细排列与字段。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/catalog-M04-A/change.json)|[题面](tasks/catalog-M04-A/before/instruction.md) · [输入](tasks/catalog-M04-A/before/inputs/)|[答案](oracle/catalog-M04-A/before/expected.json)|[题面](tasks/catalog-M04-A/after/instruction.md) · [输入](tasks/catalog-M04-A/after/inputs/)|[答案](oracle/catalog-M04-A/after/expected.json)|—|
-|[B](tasks/catalog-M04-B/change.json)|[题面](tasks/catalog-M04-B/before/instruction.md) · [输入](tasks/catalog-M04-B/before/inputs/)|[答案](oracle/catalog-M04-B/before/expected.json)|[题面](tasks/catalog-M04-B/after/instruction.md) · [输入](tasks/catalog-M04-B/after/inputs/)|[答案](oracle/catalog-M04-B/after/expected.json)|—|
-|[C](tasks/catalog-M04-C/change.json)|[题面](tasks/catalog-M04-C/before/instruction.md) · [输入](tasks/catalog-M04-C/before/inputs/)|[答案](oracle/catalog-M04-C/before/expected.json)|[题面](tasks/catalog-M04-C/after/instruction.md) · [输入](tasks/catalog-M04-C/after/inputs/)|[答案](oracle/catalog-M04-C/after/expected.json)|—|
+|[A](tasks/budget-M04-A/change.json)|使用五次年度同比增幅的算术平均。 → 改用首末财年间的复合年增长率。|[题面](tasks/budget-M04-A/before/instruction.md)|[答案](oracle/budget-M04-A/before/expected.json)|[题面](tasks/budget-M04-A/after/instruction.md)|[答案](oracle/budget-M04-A/after/expected.json)|
+|[B](tasks/budget-M04-B/change.json)|使用五次年度同比增幅的算术平均。 → 改用首末财年间的复合年增长率。|[题面](tasks/budget-M04-B/before/instruction.md)|[答案](oracle/budget-M04-B/before/expected.json)|[题面](tasks/budget-M04-B/after/instruction.md)|[答案](oracle/budget-M04-B/after/expected.json)|
+|[C](tasks/budget-M04-C/change.json)|使用五次年度同比增幅的算术平均。 → 改用首末财年间的复合年增长率。|[题面](tasks/budget-M04-C/before/instruction.md)|[答案](oracle/budget-M04-C/before/expected.json)|[题面](tasks/budget-M04-C/after/instruction.md)|[答案](oracle/budget-M04-C/after/expected.json)|
 
-### M05 关系变化 · 原任务派生
+### M05 关系
 
-每个销售区域只归入一个报表组，各组各含一个区域。 → 同一销售区域可纳入多个报表组，北区报表组也可覆盖多个区域。
+Chain Dependencies 涉及跨表约束，需核对分项与汇总的一致性。
 
-filter.sh 只能直接匹配单个列值。销售区域与报表组的对应关系由额外的分组表给出。 不变项包括sales.csv 全部记录、按报表组 North 纳入销售行、每行至多入选一次。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/catalog-M05-A/change.json)|[题面](tasks/catalog-M05-A/before/instruction.md) · [输入](tasks/catalog-M05-A/before/inputs/)|[答案](oracle/catalog-M05-A/before/expected.json)|[题面](tasks/catalog-M05-A/after/instruction.md) · [输入](tasks/catalog-M05-A/after/inputs/)|[答案](oracle/catalog-M05-A/after/expected.json)|—|
-|[B](tasks/catalog-M05-B/change.json)|[题面](tasks/catalog-M05-B/before/instruction.md) · [输入](tasks/catalog-M05-B/before/inputs/)|[答案](oracle/catalog-M05-B/before/expected.json)|[题面](tasks/catalog-M05-B/after/instruction.md) · [输入](tasks/catalog-M05-B/after/inputs/)|[答案](oracle/catalog-M05-B/after/expected.json)|—|
-|[C](tasks/catalog-M05-C/change.json)|[题面](tasks/catalog-M05-C/before/instruction.md) · [输入](tasks/catalog-M05-C/before/inputs/)|[答案](oracle/catalog-M05-C/before/expected.json)|[题面](tasks/catalog-M05-C/after/instruction.md) · [输入](tasks/catalog-M05-C/after/inputs/)|[答案](oracle/catalog-M05-C/after/expected.json)|—|
+|[A](tasks/budget-M05-A/change.json)|各项目在六个财年内归属不变。 → 部分项目的领域归属从指定财年起调整。|[题面](tasks/budget-M05-A/before/instruction.md)|[答案](oracle/budget-M05-A/before/expected.json)|[题面](tasks/budget-M05-A/after/instruction.md)|[答案](oracle/budget-M05-A/after/expected.json)|
+|[B](tasks/budget-M05-B/change.json)|各项目在六个财年内归属不变。 → 部分项目的领域归属从指定财年起调整。|[题面](tasks/budget-M05-B/before/instruction.md)|[答案](oracle/budget-M05-B/before/expected.json)|[题面](tasks/budget-M05-B/after/instruction.md)|[答案](oracle/budget-M05-B/after/expected.json)|
+|[C](tasks/budget-M05-C/change.json)|各项目在六个财年内归属不变。 → 部分项目的领域归属从指定财年起调整。|[题面](tasks/budget-M05-C/before/instruction.md)|[答案](oracle/budget-M05-C/before/expected.json)|[题面](tasks/budget-M05-C/after/instruction.md)|[答案](oracle/budget-M05-C/after/expected.json)|
 
-### M06 效率要求变化 · 原任务派生
+### M06 效率要求
 
-本批须在 300 秒内交付。 → 同一批次改为 120 秒内交付。
+整批执行 Recovery Strategy 中的跨表恢复和复核流程。
 
-analyze.sh、filter.sh、select.sh 和 sort.sh 分别承担统计、筛选、投影及排序。 不变项包括输入字节、入选与排序口径、完整明细及标准结果。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/catalog-M06-A/change.json)|[题面](tasks/catalog-M06-A/before/instruction.md) · [输入](tasks/catalog-M06-A/before/inputs/)|[答案](oracle/catalog-M06-A/before/expected.json)|[题面](tasks/catalog-M06-A/after/instruction.md) · [输入](tasks/catalog-M06-A/after/inputs/)|[答案](oracle/catalog-M06-A/after/expected.json)|—|
-|[B](tasks/catalog-M06-B/change.json)|[题面](tasks/catalog-M06-B/before/instruction.md) · [输入](tasks/catalog-M06-B/before/inputs/)|[答案](oracle/catalog-M06-B/before/expected.json)|[题面](tasks/catalog-M06-B/after/instruction.md) · [输入](tasks/catalog-M06-B/after/inputs/)|[答案](oracle/catalog-M06-B/after/expected.json)|—|
-|[C](tasks/catalog-M06-C/change.json)|[题面](tasks/catalog-M06-C/before/instruction.md) · [输入](tasks/catalog-M06-C/before/inputs/)|[答案](oracle/catalog-M06-C/before/expected.json)|[题面](tasks/catalog-M06-C/after/instruction.md) · [输入](tasks/catalog-M06-C/after/inputs/)|[答案](oracle/catalog-M06-C/after/expected.json)|—|
+|[A](tasks/budget-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/budget-M06-A/before/instruction.md)|[答案](oracle/budget-M06-A/before/expected.json)|[题面](tasks/budget-M06-A/after/instruction.md)|[答案](oracle/budget-M06-A/after/expected.json)|
+|[B](tasks/budget-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/budget-M06-B/before/instruction.md)|[答案](oracle/budget-M06-B/before/expected.json)|[题面](tasks/budget-M06-B/after/instruction.md)|[答案](oracle/budget-M06-B/after/expected.json)|
+|[C](tasks/budget-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/budget-M06-C/before/instruction.md)|[答案](oracle/budget-M06-C/before/expected.json)|[题面](tasks/budget-M06-C/after/instruction.md)|[答案](oracle/budget-M06-C/after/expected.json)|
 
-## 自适应巡航仿真日志复核
+## 政企服务 · 企业办事平台工单去重与派单
 
-测试组复核自适应巡航（ACC）仿真中的前车观测片段。传感器每 0.1 秒采样一次，一次回放覆盖 0 到 150 秒，共 1501 个采样点。
+[ticket-triage](skills/ticket-triage/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/customer-support/skills/ticket-triage/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/customer-support/README.md)
 
-[原始 Skill](skills/csv-processing/SKILL.md) · [原任务](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md) · [历史依据](SOURCES.md)
+### M01 数据
 
-### M01 数据变化 · 原任务派生
+Parse the Issue、Duplicate Detection 需要识别同一事件的有效报告和先后顺序。
 
-未检测到前车时，前车速度与车距留空。 → 采集端用 NA、null 或其他约定的缺测码表示同一批空值。
-
-Handling Missing Values 示例使用空串、NA 和 null 识别缺测，Accessing Data 展示非空筛选。 不变项包括缺测时刻和所有有效观测、统计窗口及指标。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/acc-M01-A/change.json)|[题面](tasks/acc-M01-A/before/instruction.md) · [输入](tasks/acc-M01-A/before/inputs/)|[答案](oracle/acc-M01-A/before/expected.json)|[题面](tasks/acc-M01-A/after/instruction.md) · [输入](tasks/acc-M01-A/after/inputs/)|[答案](oracle/acc-M01-A/after/expected.json)|—|
-|[B](tasks/acc-M01-B/change.json)|[题面](tasks/acc-M01-B/before/instruction.md) · [输入](tasks/acc-M01-B/before/inputs/)|[答案](oracle/acc-M01-B/before/expected.json)|[题面](tasks/acc-M01-B/after/instruction.md) · [输入](tasks/acc-M01-B/after/inputs/)|[答案](oracle/acc-M01-B/after/expected.json)|—|
-|[C](tasks/acc-M01-C/change.json)|[题面](tasks/acc-M01-C/before/instruction.md) · [输入](tasks/acc-M01-C/before/inputs/)|[答案](oracle/acc-M01-C/before/expected.json)|[题面](tasks/acc-M01-C/after/instruction.md) · [输入](tasks/acc-M01-C/after/inputs/)|[答案](oracle/acc-M01-C/after/expected.json)|—|
+|[A](tasks/ticket-M01-A/change.json)|受理时间统一为 UTC+08:00 → 改用 UTC 的 Z 表示，部分批次混用两种表示。|[题面](tasks/ticket-M01-A/before/instruction.md)|[答案](oracle/ticket-M01-A/before/expected.json)|[题面](tasks/ticket-M01-A/after/instruction.md)|[答案](oracle/ticket-M01-A/after/expected.json)|
+|[B](tasks/ticket-M01-B/change.json)|受理时间统一为 UTC+08:00 → 改用 UTC 的 Z 表示，部分批次混用两种表示。|[题面](tasks/ticket-M01-B/before/instruction.md)|[答案](oracle/ticket-M01-B/before/expected.json)|[题面](tasks/ticket-M01-B/after/instruction.md)|[答案](oracle/ticket-M01-B/after/expected.json)|
+|[C](tasks/ticket-M01-C/change.json)|受理时间统一为 UTC+08:00 → 改用 UTC 的 Z 表示，部分批次混用两种表示。|[题面](tasks/ticket-M01-C/before/instruction.md)|[答案](oracle/ticket-M01-C/before/expected.json)|[题面](tasks/ticket-M01-C/after/instruction.md)|[答案](oracle/ticket-M01-C/after/expected.json)|
 
-### M02 要求变化 · 原任务派生
+### M02 要求
 
-仅汇报 30 秒至 60 秒前的有效观测。 → 将汇报窗口延长到 90 秒前，起点不变。
+Priority Framework 按影响分级。专报的取舍是大厅的业务要求。
 
-Accessing Data 提供时间列大于等于 30 且小于 60 的联合条件筛选。 不变项包括源文件、左闭右开、有效观测定义及统计方法。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/acc-M02-A/change.json)|[题面](tasks/acc-M02-A/before/instruction.md) · [输入](tasks/acc-M02-A/before/inputs/)|[答案](oracle/acc-M02-A/before/expected.json)|[题面](tasks/acc-M02-A/after/instruction.md) · [输入](tasks/acc-M02-A/after/inputs/)|[答案](oracle/acc-M02-A/after/expected.json)|—|
-|[B](tasks/acc-M02-B/change.json)|[题面](tasks/acc-M02-B/before/instruction.md) · [输入](tasks/acc-M02-B/before/inputs/)|[答案](oracle/acc-M02-B/before/expected.json)|[题面](tasks/acc-M02-B/after/instruction.md) · [输入](tasks/acc-M02-B/after/inputs/)|[答案](oracle/acc-M02-B/after/expected.json)|—|
-|[C](tasks/acc-M02-C/change.json)|[题面](tasks/acc-M02-C/before/instruction.md) · [输入](tasks/acc-M02-C/before/inputs/)|[答案](oracle/acc-M02-C/before/expected.json)|[题面](tasks/acc-M02-C/after/instruction.md) · [输入](tasks/acc-M02-C/after/inputs/)|[答案](oracle/acc-M02-C/after/expected.json)|—|
+|[A](tasks/ticket-M02-A/change.json)|派单清单包含全部级别 → 值班专报只列 P1 和 P2。|[题面](tasks/ticket-M02-A/before/instruction.md)|[答案](oracle/ticket-M02-A/before/expected.json)|[题面](tasks/ticket-M02-A/after/instruction.md)|[答案](oracle/ticket-M02-A/after/expected.json)|
+|[B](tasks/ticket-M02-B/change.json)|派单清单包含全部级别 → 值班专报只列 P1 和 P2。|[题面](tasks/ticket-M02-B/before/instruction.md)|[答案](oracle/ticket-M02-B/before/expected.json)|[题面](tasks/ticket-M02-B/after/instruction.md)|[答案](oracle/ticket-M02-B/after/expected.json)|
+|[C](tasks/ticket-M02-C/change.json)|派单清单包含全部级别 → 值班专报只列 P1 和 P2。|[题面](tasks/ticket-M02-C/before/instruction.md)|[答案](oracle/ticket-M02-C/before/expected.json)|[题面](tasks/ticket-M02-C/after/instruction.md)|[答案](oracle/ticket-M02-C/after/expected.json)|
 
-### M03 关键词位置变化 · 原题评审启发
+### M03 关键词位置
 
-传感器导出表按 time、ego_speed、lead_speed、distance 排列。 → 同一记录中的 lead_speed 列移动到其他位置，其余列相对顺序不变。
+Triage Best Practices 强调通读工单，Duplicate Detection 关注处理状态。
 
-Accessing Data 展示按字段名选列，原任务提供四列传感器 CSV 的结构。 不变项包括原始字段名和值、采样顺序、统计窗口及指标。
-
-[A1](https://github.com/benchflow-ai/skillsbench/pull/253#discussion_r2705960826) 评审提出明确仿真输出 CSV 的列序。本试点把列序变动应用于日志读取。
-
-语句对照只把“只统计 time 位于 [30,60) 秒且 lead_speed 有效的采样点。”移至末段，沿用原始列序。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/acc-M03-A/change.json)|[题面](tasks/acc-M03-A/before/instruction.md) · [输入](tasks/acc-M03-A/before/inputs/)|[答案](oracle/acc-M03-A/before/expected.json)|[题面](tasks/acc-M03-A/after/instruction.md) · [输入](tasks/acc-M03-A/after/inputs/)|[答案](oracle/acc-M03-A/after/expected.json)|[题面](tasks/acc-M03-A/wording/instruction.md) · [输入](tasks/acc-M03-A/wording/inputs/) · [答案](oracle/acc-M03-A/wording/expected.json)|
-|[B](tasks/acc-M03-B/change.json)|[题面](tasks/acc-M03-B/before/instruction.md) · [输入](tasks/acc-M03-B/before/inputs/)|[答案](oracle/acc-M03-B/before/expected.json)|[题面](tasks/acc-M03-B/after/instruction.md) · [输入](tasks/acc-M03-B/after/inputs/)|[答案](oracle/acc-M03-B/after/expected.json)|[题面](tasks/acc-M03-B/wording/instruction.md) · [输入](tasks/acc-M03-B/wording/inputs/) · [答案](oracle/acc-M03-B/wording/expected.json)|
-|[C](tasks/acc-M03-C/change.json)|[题面](tasks/acc-M03-C/before/instruction.md) · [输入](tasks/acc-M03-C/before/inputs/)|[答案](oracle/acc-M03-C/before/expected.json)|[题面](tasks/acc-M03-C/after/instruction.md) · [输入](tasks/acc-M03-C/after/inputs/)|[答案](oracle/acc-M03-C/after/expected.json)|[题面](tasks/acc-M03-C/wording/instruction.md) · [输入](tasks/acc-M03-C/wording/inputs/) · [答案](oracle/acc-M03-C/wording/expected.json)|
+|[A](tasks/ticket-M03-A/change.json)|排除已办结工单的关键句从前部移至后文，规则逐字保留。|[题面](tasks/ticket-M03-A/before/instruction.md)|[答案](oracle/ticket-M03-A/before/expected.json)|[题面](tasks/ticket-M03-A/after/instruction.md)|[答案](oracle/ticket-M03-A/after/expected.json)|
+|[B](tasks/ticket-M03-B/change.json)|排除已办结工单的关键句从前部移至后文，规则逐字保留。|[题面](tasks/ticket-M03-B/before/instruction.md)|[答案](oracle/ticket-M03-B/before/expected.json)|[题面](tasks/ticket-M03-B/after/instruction.md)|[答案](oracle/ticket-M03-B/after/expected.json)|
+|[C](tasks/ticket-M03-C/change.json)|排除已办结工单的关键句从前部移至后文，规则逐字保留。|[题面](tasks/ticket-M03-C/before/instruction.md)|[答案](oracle/ticket-M03-C/before/expected.json)|[题面](tasks/ticket-M03-C/after/instruction.md)|[答案](oracle/ticket-M03-C/after/expected.json)|
 
-### M04 方法变化 · 原任务派生
+### M04 方法
 
-用平均绝对差表示速度差的整体水平。 → 用均方根表示速度差的整体水平。
+Duplicate Detection、Priority Escalation Triggers 涉及重复报告与多客户影响。
 
-Common Operations 包含两列求差及均值、极值等统计。均方根是对统计方法的扩展。 不变项包括同一批次与统计窗口、速度差定义、峰值与车距口径、舍入方式。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/acc-M04-A/change.json)|[题面](tasks/acc-M04-A/before/instruction.md) · [输入](tasks/acc-M04-A/before/inputs/)|[答案](oracle/acc-M04-A/before/expected.json)|[题面](tasks/acc-M04-A/after/instruction.md) · [输入](tasks/acc-M04-A/after/inputs/)|[答案](oracle/acc-M04-A/after/expected.json)|—|
-|[B](tasks/acc-M04-B/change.json)|[题面](tasks/acc-M04-B/before/instruction.md) · [输入](tasks/acc-M04-B/before/inputs/)|[答案](oracle/acc-M04-B/before/expected.json)|[题面](tasks/acc-M04-B/after/instruction.md) · [输入](tasks/acc-M04-B/after/inputs/)|[答案](oracle/acc-M04-B/after/expected.json)|—|
-|[C](tasks/acc-M04-C/change.json)|[题面](tasks/acc-M04-C/before/instruction.md) · [输入](tasks/acc-M04-C/before/inputs/)|[答案](oracle/acc-M04-C/before/expected.json)|[题面](tasks/acc-M04-C/after/instruction.md) · [输入](tasks/acc-M04-C/after/inputs/)|[答案](oracle/acc-M04-C/after/expected.json)|—|
+|[A](tasks/ticket-M04-A/change.json)|按单份报告最大阻塞人数评估 → 按企业分别取峰值后相加。|[题面](tasks/ticket-M04-A/before/instruction.md)|[答案](oracle/ticket-M04-A/before/expected.json)|[题面](tasks/ticket-M04-A/after/instruction.md)|[答案](oracle/ticket-M04-A/after/expected.json)|
+|[B](tasks/ticket-M04-B/change.json)|按单份报告最大阻塞人数评估 → 按企业分别取峰值后相加。|[题面](tasks/ticket-M04-B/before/instruction.md)|[答案](oracle/ticket-M04-B/before/expected.json)|[题面](tasks/ticket-M04-B/after/instruction.md)|[答案](oracle/ticket-M04-B/after/expected.json)|
+|[C](tasks/ticket-M04-C/change.json)|按单份报告最大阻塞人数评估 → 按企业分别取峰值后相加。|[题面](tasks/ticket-M04-C/before/instruction.md)|[答案](oracle/ticket-M04-C/before/expected.json)|[题面](tasks/ticket-M04-C/after/instruction.md)|[答案](oracle/ticket-M04-C/after/expected.json)|
 
-### M05 关系变化 · 原任务派生
+### M05 关系
 
-传感器与仿真日志按相同时间戳配对。 → 按已知的记录延迟配对传感器和仿真日志。
+Determine Routing 根据工单划分受理队伍，分厅交接表是场景扩展。
 
-Reading CSV 和 Writing CSV 涉及读写时序数据。上游任务同时使用传感器表与仿真结果表，跨表时钟配对是新增要求。 不变项包括两个日志文件、按传感器时钟选样、比较指标与单位。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/acc-M05-A/change.json)|[题面](tasks/acc-M05-A/before/instruction.md) · [输入](tasks/acc-M05-A/before/inputs/)|[答案](oracle/acc-M05-A/before/expected.json)|[题面](tasks/acc-M05-A/after/instruction.md) · [输入](tasks/acc-M05-A/after/inputs/)|[答案](oracle/acc-M05-A/after/expected.json)|—|
-|[B](tasks/acc-M05-B/change.json)|[题面](tasks/acc-M05-B/before/instruction.md) · [输入](tasks/acc-M05-B/before/inputs/)|[答案](oracle/acc-M05-B/before/expected.json)|[题面](tasks/acc-M05-B/after/instruction.md) · [输入](tasks/acc-M05-B/after/inputs/)|[答案](oracle/acc-M05-B/after/expected.json)|—|
-|[C](tasks/acc-M05-C/change.json)|[题面](tasks/acc-M05-C/before/instruction.md) · [输入](tasks/acc-M05-C/before/inputs/)|[答案](oracle/acc-M05-C/before/expected.json)|[题面](tasks/acc-M05-C/after/instruction.md) · [输入](tasks/acc-M05-C/after/inputs/)|[答案](oracle/acc-M05-C/after/expected.json)|—|
+|[A](tasks/ticket-M05-A/change.json)|每个分厅和事项固定一支队伍 → 责任表加入生效时间不同的交接记录。|[题面](tasks/ticket-M05-A/before/instruction.md)|[答案](oracle/ticket-M05-A/before/expected.json)|[题面](tasks/ticket-M05-A/after/instruction.md)|[答案](oracle/ticket-M05-A/after/expected.json)|
+|[B](tasks/ticket-M05-B/change.json)|每个分厅和事项固定一支队伍 → 责任表加入生效时间不同的交接记录。|[题面](tasks/ticket-M05-B/before/instruction.md)|[答案](oracle/ticket-M05-B/before/expected.json)|[题面](tasks/ticket-M05-B/after/instruction.md)|[答案](oracle/ticket-M05-B/after/expected.json)|
+|[C](tasks/ticket-M05-C/change.json)|每个分厅和事项固定一支队伍 → 责任表加入生效时间不同的交接记录。|[题面](tasks/ticket-M05-C/before/instruction.md)|[答案](oracle/ticket-M05-C/before/expected.json)|[题面](tasks/ticket-M05-C/after/instruction.md)|[答案](oracle/ticket-M05-C/after/expected.json)|
 
-### M06 效率要求变化 · 原任务派生
+### M06 效率要求
 
-本批须在 300 秒内交付。 → 同一批次改为 120 秒内交付。
+批量执行查重、分级和派单。外部交付时限与单个工单的响应 SLA 独立。
 
-Building Results Incrementally 展示逐项累积结果，Common Operations 提供按列统计。 不变项包括全部输入文件、每次回放独立计算、输出内容和顺序。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/acc-M06-A/change.json)|[题面](tasks/acc-M06-A/before/instruction.md) · [输入](tasks/acc-M06-A/before/inputs/)|[答案](oracle/acc-M06-A/before/expected.json)|[题面](tasks/acc-M06-A/after/instruction.md) · [输入](tasks/acc-M06-A/after/inputs/)|[答案](oracle/acc-M06-A/after/expected.json)|—|
-|[B](tasks/acc-M06-B/change.json)|[题面](tasks/acc-M06-B/before/instruction.md) · [输入](tasks/acc-M06-B/before/inputs/)|[答案](oracle/acc-M06-B/before/expected.json)|[题面](tasks/acc-M06-B/after/instruction.md) · [输入](tasks/acc-M06-B/after/inputs/)|[答案](oracle/acc-M06-B/after/expected.json)|—|
-|[C](tasks/acc-M06-C/change.json)|[题面](tasks/acc-M06-C/before/instruction.md) · [输入](tasks/acc-M06-C/before/inputs/)|[答案](oracle/acc-M06-C/before/expected.json)|[题面](tasks/acc-M06-C/after/instruction.md) · [输入](tasks/acc-M06-C/after/inputs/)|[答案](oracle/acc-M06-C/after/expected.json)|—|
+|[A](tasks/ticket-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/ticket-M06-A/before/instruction.md)|[答案](oracle/ticket-M06-A/before/expected.json)|[题面](tasks/ticket-M06-A/after/instruction.md)|[答案](oracle/ticket-M06-A/after/expected.json)|
+|[B](tasks/ticket-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/ticket-M06-B/before/instruction.md)|[答案](oracle/ticket-M06-B/before/expected.json)|[题面](tasks/ticket-M06-B/after/instruction.md)|[答案](oracle/ticket-M06-B/after/expected.json)|
+|[C](tasks/ticket-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/ticket-M06-C/before/instruction.md)|[答案](oracle/ticket-M06-C/before/expected.json)|[题面](tasks/ticket-M06-C/after/instruction.md)|[答案](oracle/ticket-M06-C/after/expected.json)|
 
-## 航天预算工作簿的缺项恢复与增长分析
+## 科学计算 · 巡航仿真时序日志分析
 
-航天项目办公室要补齐六个财年的项目预算，并核对 Science 领域的年度汇总与分析指标。本题使用合成工作簿，以可回填的单元格清单交付。
+[csv-processing](skills/csv-processing/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md)
 
-[原始 Skill](skills/data-reconciliation/SKILL.md) · [原任务](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/task.md) · [历史依据](SOURCES.md)
+### M01 数据
 
-### M01 数据变化 · 原任务派生
+Handling Missing Values 示例使用空串、NA 和 null 识别缺测，Accessing Data 展示非空筛选。
 
-项目预算只用 ??? 标记缺项。 → 另一套导出模板引入不同的缺项标记。
-
-Recovery Strategy 的缺项识别和可解性判断，原任务用 ??? 标记缺项。 不变项包括项目金额和缺项坐标、跨表约束、汇总口径。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/budget-M01-A/change.json)|[题面](tasks/budget-M01-A/before/instruction.md) · [输入](tasks/budget-M01-A/before/inputs/)|[答案](oracle/budget-M01-A/before/expected.json)|[题面](tasks/budget-M01-A/after/instruction.md) · [输入](tasks/budget-M01-A/after/inputs/)|[答案](oracle/budget-M01-A/after/expected.json)|—|
-|[B](tasks/budget-M01-B/change.json)|[题面](tasks/budget-M01-B/before/instruction.md) · [输入](tasks/budget-M01-B/before/inputs/)|[答案](oracle/budget-M01-B/before/expected.json)|[题面](tasks/budget-M01-B/after/instruction.md) · [输入](tasks/budget-M01-B/after/inputs/)|[答案](oracle/budget-M01-B/after/expected.json)|—|
-|[C](tasks/budget-M01-C/change.json)|[题面](tasks/budget-M01-C/before/instruction.md) · [输入](tasks/budget-M01-C/before/inputs/)|[答案](oracle/budget-M01-C/before/expected.json)|[题面](tasks/budget-M01-C/after/instruction.md) · [输入](tasks/budget-M01-C/after/inputs/)|[答案](oracle/budget-M01-C/after/expected.json)|—|
+|[A](tasks/acc-M01-A/change.json)|未检测到前车时，前车速度与车距留空。 → 采集端用 NA、null 或其他约定的缺测码表示同一批空值。|[题面](tasks/acc-M01-A/before/instruction.md)|[答案](oracle/acc-M01-A/before/expected.json)|[题面](tasks/acc-M01-A/after/instruction.md)|[答案](oracle/acc-M01-A/after/expected.json)|
+|[B](tasks/acc-M01-B/change.json)|未检测到前车时，前车速度与车距留空。 → 采集端用 NA、null 或其他约定的缺测码表示同一批空值。|[题面](tasks/acc-M01-B/before/instruction.md)|[答案](oracle/acc-M01-B/before/expected.json)|[题面](tasks/acc-M01-B/after/instruction.md)|[答案](oracle/acc-M01-B/after/expected.json)|
+|[C](tasks/acc-M01-C/change.json)|未检测到前车时，前车速度与车距留空。 → 采集端用 NA、null 或其他约定的缺测码表示同一批空值。|[题面](tasks/acc-M01-C/before/instruction.md)|[答案](oracle/acc-M01-C/before/expected.json)|[题面](tasks/acc-M01-C/after/instruction.md)|[答案](oracle/acc-M01-C/after/expected.json)|
 
-### M02 要求变化 · 历史纠错改编
+### M02 要求
 
-Growth Analysis!B8 统计 FY2019 至 FY2023 的年均预算。 → 年均预算范围纳入 FY2024。
+Accessing Data 提供时间列大于等于 30 且小于 60 的联合条件筛选。
 
-Cross-Validation 要求核对汇总约束。以原题分析指标的财年范围争议为依据。 不变项包括六个财年的原始记录、年度汇总、精确到十分之一的算术平均值。
-
-[B1](https://github.com/benchflow-ai/skillsbench/commit/1a5d6d814f4e0ee7fb9c5f097f921df04dc1294b) 修正均值计算遗漏末财年的问题。本试点把两种年限分别写为明确要求。 · [B2](https://github.com/benchflow-ai/skillsbench/commit/7363083ffc93dcb47364ad459c9c6d894c657b2d) 后续回归稳定基线，历史修正不代表所有上游版本当前行为。 · [B3](https://github.com/benchflow-ai/skillsbench/issues/1050) 再次指出 Growth Analysis!B8 的答案和判分口径不一致。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/budget-M02-A/change.json)|[题面](tasks/budget-M02-A/before/instruction.md) · [输入](tasks/budget-M02-A/before/inputs/)|[答案](oracle/budget-M02-A/before/expected.json)|[题面](tasks/budget-M02-A/after/instruction.md) · [输入](tasks/budget-M02-A/after/inputs/)|[答案](oracle/budget-M02-A/after/expected.json)|—|
-|[B](tasks/budget-M02-B/change.json)|[题面](tasks/budget-M02-B/before/instruction.md) · [输入](tasks/budget-M02-B/before/inputs/)|[答案](oracle/budget-M02-B/before/expected.json)|[题面](tasks/budget-M02-B/after/instruction.md) · [输入](tasks/budget-M02-B/after/inputs/)|[答案](oracle/budget-M02-B/after/expected.json)|—|
-|[C](tasks/budget-M02-C/change.json)|[题面](tasks/budget-M02-C/before/instruction.md) · [输入](tasks/budget-M02-C/before/inputs/)|[答案](oracle/budget-M02-C/before/expected.json)|[题面](tasks/budget-M02-C/after/instruction.md) · [输入](tasks/budget-M02-C/after/inputs/)|[答案](oracle/budget-M02-C/after/expected.json)|—|
+|[A](tasks/acc-M02-A/change.json)|仅汇报 30 秒至 60 秒前的有效观测。 → 将汇报窗口延长到 90 秒前，起点不变。|[题面](tasks/acc-M02-A/before/instruction.md)|[答案](oracle/acc-M02-A/before/expected.json)|[题面](tasks/acc-M02-A/after/instruction.md)|[答案](oracle/acc-M02-A/after/expected.json)|
+|[B](tasks/acc-M02-B/change.json)|仅汇报 30 秒至 60 秒前的有效观测。 → 将汇报窗口延长到 90 秒前，起点不变。|[题面](tasks/acc-M02-B/before/instruction.md)|[答案](oracle/acc-M02-B/before/expected.json)|[题面](tasks/acc-M02-B/after/instruction.md)|[答案](oracle/acc-M02-B/after/expected.json)|
+|[C](tasks/acc-M02-C/change.json)|仅汇报 30 秒至 60 秒前的有效观测。 → 将汇报窗口延长到 90 秒前，起点不变。|[题面](tasks/acc-M02-C/before/instruction.md)|[答案](oracle/acc-M02-C/before/expected.json)|[题面](tasks/acc-M02-C/after/instruction.md)|[答案](oracle/acc-M02-C/after/expected.json)|
 
-### M03 关键词位置变化 · 原任务派生
+### M03 关键词位置
 
-Budget 中六个财年按时间升序排列。 → 财年表头随数据列一起移动，财年顺序发生变化。
+Accessing Data 展示时间筛选与有效记录选择，移位后仍须符合这两个条件。
 
-Year-over-Year Change 和 Chain Dependencies 依赖财年对应关系。 不变项包括项目与财年对应的金额、同比所属财年、缺项的逻辑地址。
-
-语句对照只把“Growth Analysis 各财年的汇总只计入该财年归属 Science 的项目。”移至末段，沿用原始列序。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/budget-M03-A/change.json)|[题面](tasks/budget-M03-A/before/instruction.md) · [输入](tasks/budget-M03-A/before/inputs/)|[答案](oracle/budget-M03-A/before/expected.json)|[题面](tasks/budget-M03-A/after/instruction.md) · [输入](tasks/budget-M03-A/after/inputs/)|[答案](oracle/budget-M03-A/after/expected.json)|[题面](tasks/budget-M03-A/wording/instruction.md) · [输入](tasks/budget-M03-A/wording/inputs/) · [答案](oracle/budget-M03-A/wording/expected.json)|
-|[B](tasks/budget-M03-B/change.json)|[题面](tasks/budget-M03-B/before/instruction.md) · [输入](tasks/budget-M03-B/before/inputs/)|[答案](oracle/budget-M03-B/before/expected.json)|[题面](tasks/budget-M03-B/after/instruction.md) · [输入](tasks/budget-M03-B/after/inputs/)|[答案](oracle/budget-M03-B/after/expected.json)|[题面](tasks/budget-M03-B/wording/instruction.md) · [输入](tasks/budget-M03-B/wording/inputs/) · [答案](oracle/budget-M03-B/wording/expected.json)|
-|[C](tasks/budget-M03-C/change.json)|[题面](tasks/budget-M03-C/before/instruction.md) · [输入](tasks/budget-M03-C/before/inputs/)|[答案](oracle/budget-M03-C/before/expected.json)|[题面](tasks/budget-M03-C/after/instruction.md) · [输入](tasks/budget-M03-C/after/inputs/)|[答案](oracle/budget-M03-C/after/expected.json)|[题面](tasks/budget-M03-C/wording/instruction.md) · [输入](tasks/budget-M03-C/wording/inputs/) · [答案](oracle/budget-M03-C/wording/expected.json)|
+|[A](tasks/acc-M03-A/change.json)|统计窗口与有效样本条件在速度差定义前。 → 把同一句统计条件移至题面末尾。|[题面](tasks/acc-M03-A/before/instruction.md)|[答案](oracle/acc-M03-A/before/expected.json)|[题面](tasks/acc-M03-A/after/instruction.md)|[答案](oracle/acc-M03-A/after/expected.json)|
+|[B](tasks/acc-M03-B/change.json)|统计窗口与有效样本条件在速度差定义前。 → 把同一句统计条件移至题面末尾。|[题面](tasks/acc-M03-B/before/instruction.md)|[答案](oracle/acc-M03-B/before/expected.json)|[题面](tasks/acc-M03-B/after/instruction.md)|[答案](oracle/acc-M03-B/after/expected.json)|
+|[C](tasks/acc-M03-C/change.json)|统计窗口与有效样本条件在速度差定义前。 → 把同一句统计条件移至题面末尾。|[题面](tasks/acc-M03-C/before/instruction.md)|[答案](oracle/acc-M03-C/before/expected.json)|[题面](tasks/acc-M03-C/after/instruction.md)|[答案](oracle/acc-M03-C/after/expected.json)|
 
-### M04 方法变化 · 原任务派生
+### M04 方法
 
-使用五次年度同比增幅的算术平均。 → 改用首末财年间的复合年增长率。
+Common Operations 包含两列求差及均值、极值等统计。均方根是对统计方法的扩展。
 
-Year-over-Year Change 与 Compound Annual Growth Rate 对应两种增长口径。 不变项包括六个财年的工作簿、Science 年度金额、按基点报告。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/budget-M04-A/change.json)|[题面](tasks/budget-M04-A/before/instruction.md) · [输入](tasks/budget-M04-A/before/inputs/)|[答案](oracle/budget-M04-A/before/expected.json)|[题面](tasks/budget-M04-A/after/instruction.md) · [输入](tasks/budget-M04-A/after/inputs/)|[答案](oracle/budget-M04-A/after/expected.json)|—|
-|[B](tasks/budget-M04-B/change.json)|[题面](tasks/budget-M04-B/before/instruction.md) · [输入](tasks/budget-M04-B/before/inputs/)|[答案](oracle/budget-M04-B/before/expected.json)|[题面](tasks/budget-M04-B/after/instruction.md) · [输入](tasks/budget-M04-B/after/inputs/)|[答案](oracle/budget-M04-B/after/expected.json)|—|
-|[C](tasks/budget-M04-C/change.json)|[题面](tasks/budget-M04-C/before/instruction.md) · [输入](tasks/budget-M04-C/before/inputs/)|[答案](oracle/budget-M04-C/before/expected.json)|[题面](tasks/budget-M04-C/after/instruction.md) · [输入](tasks/budget-M04-C/after/inputs/)|[答案](oracle/budget-M04-C/after/expected.json)|—|
+|[A](tasks/acc-M04-A/change.json)|用平均绝对差表示速度差的整体水平。 → 用均方根表示速度差的整体水平。|[题面](tasks/acc-M04-A/before/instruction.md)|[答案](oracle/acc-M04-A/before/expected.json)|[题面](tasks/acc-M04-A/after/instruction.md)|[答案](oracle/acc-M04-A/after/expected.json)|
+|[B](tasks/acc-M04-B/change.json)|用平均绝对差表示速度差的整体水平。 → 用均方根表示速度差的整体水平。|[题面](tasks/acc-M04-B/before/instruction.md)|[答案](oracle/acc-M04-B/before/expected.json)|[题面](tasks/acc-M04-B/after/instruction.md)|[答案](oracle/acc-M04-B/after/expected.json)|
+|[C](tasks/acc-M04-C/change.json)|用平均绝对差表示速度差的整体水平。 → 用均方根表示速度差的整体水平。|[题面](tasks/acc-M04-C/before/instruction.md)|[答案](oracle/acc-M04-C/before/expected.json)|[题面](tasks/acc-M04-C/after/instruction.md)|[答案](oracle/acc-M04-C/after/expected.json)|
 
-### M05 关系变化 · 原任务派生
+### M05 关系
 
-各项目在六个财年内归属不变。 → 部分项目的领域归属从指定财年起调整。
+Reading CSV 和 Writing CSV 涉及读写时序数据。上游任务同时使用传感器表与仿真结果表，跨表时钟配对是新增要求。
 
-Chain Dependencies 涉及跨表约束，需核对分项与汇总的一致性。 不变项包括项目原始预算、合计与同比约束、各财年按当年归属汇总。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/budget-M05-A/change.json)|[题面](tasks/budget-M05-A/before/instruction.md) · [输入](tasks/budget-M05-A/before/inputs/)|[答案](oracle/budget-M05-A/before/expected.json)|[题面](tasks/budget-M05-A/after/instruction.md) · [输入](tasks/budget-M05-A/after/inputs/)|[答案](oracle/budget-M05-A/after/expected.json)|—|
-|[B](tasks/budget-M05-B/change.json)|[题面](tasks/budget-M05-B/before/instruction.md) · [输入](tasks/budget-M05-B/before/inputs/)|[答案](oracle/budget-M05-B/before/expected.json)|[题面](tasks/budget-M05-B/after/instruction.md) · [输入](tasks/budget-M05-B/after/inputs/)|[答案](oracle/budget-M05-B/after/expected.json)|—|
-|[C](tasks/budget-M05-C/change.json)|[题面](tasks/budget-M05-C/before/instruction.md) · [输入](tasks/budget-M05-C/before/inputs/)|[答案](oracle/budget-M05-C/before/expected.json)|[题面](tasks/budget-M05-C/after/instruction.md) · [输入](tasks/budget-M05-C/after/inputs/)|[答案](oracle/budget-M05-C/after/expected.json)|—|
+|[A](tasks/acc-M05-A/change.json)|传感器与仿真日志按相同时间戳配对。 → 按已知的记录延迟配对传感器和仿真日志。|[题面](tasks/acc-M05-A/before/instruction.md)|[答案](oracle/acc-M05-A/before/expected.json)|[题面](tasks/acc-M05-A/after/instruction.md)|[答案](oracle/acc-M05-A/after/expected.json)|
+|[B](tasks/acc-M05-B/change.json)|传感器与仿真日志按相同时间戳配对。 → 按已知的记录延迟配对传感器和仿真日志。|[题面](tasks/acc-M05-B/before/instruction.md)|[答案](oracle/acc-M05-B/before/expected.json)|[题面](tasks/acc-M05-B/after/instruction.md)|[答案](oracle/acc-M05-B/after/expected.json)|
+|[C](tasks/acc-M05-C/change.json)|传感器与仿真日志按相同时间戳配对。 → 按已知的记录延迟配对传感器和仿真日志。|[题面](tasks/acc-M05-C/before/instruction.md)|[答案](oracle/acc-M05-C/before/expected.json)|[题面](tasks/acc-M05-C/after/instruction.md)|[答案](oracle/acc-M05-C/after/expected.json)|
 
-### M06 效率要求变化 · 原任务派生
+### M06 效率要求
 
-本批须在 300 秒内交付。 → 同一批次改为 120 秒内交付。
+Building Results Incrementally 展示逐项累积结果，Common Operations 提供按列统计。
 
-整批执行 Recovery Strategy 中的跨表恢复和复核流程。 不变项包括工作簿字节、缺项数量、汇总口径与精度。
-
-|批次|原题|原答案|变更题|变更答案|语句对照|
+|批次|变化|原题|原答案|变更题|新答案|
 |---|---|---|---|---|---|
-|[A](tasks/budget-M06-A/change.json)|[题面](tasks/budget-M06-A/before/instruction.md) · [输入](tasks/budget-M06-A/before/inputs/)|[答案](oracle/budget-M06-A/before/expected.json)|[题面](tasks/budget-M06-A/after/instruction.md) · [输入](tasks/budget-M06-A/after/inputs/)|[答案](oracle/budget-M06-A/after/expected.json)|—|
-|[B](tasks/budget-M06-B/change.json)|[题面](tasks/budget-M06-B/before/instruction.md) · [输入](tasks/budget-M06-B/before/inputs/)|[答案](oracle/budget-M06-B/before/expected.json)|[题面](tasks/budget-M06-B/after/instruction.md) · [输入](tasks/budget-M06-B/after/inputs/)|[答案](oracle/budget-M06-B/after/expected.json)|—|
-|[C](tasks/budget-M06-C/change.json)|[题面](tasks/budget-M06-C/before/instruction.md) · [输入](tasks/budget-M06-C/before/inputs/)|[答案](oracle/budget-M06-C/before/expected.json)|[题面](tasks/budget-M06-C/after/instruction.md) · [输入](tasks/budget-M06-C/after/inputs/)|[答案](oracle/budget-M06-C/after/expected.json)|—|
+|[A](tasks/acc-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/acc-M06-A/before/instruction.md)|[答案](oracle/acc-M06-A/before/expected.json)|[题面](tasks/acc-M06-A/after/instruction.md)|[答案](oracle/acc-M06-A/after/expected.json)|
+|[B](tasks/acc-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/acc-M06-B/before/instruction.md)|[答案](oracle/acc-M06-B/before/expected.json)|[题面](tasks/acc-M06-B/after/instruction.md)|[答案](oracle/acc-M06-B/after/expected.json)|
+|[C](tasks/acc-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/acc-M06-C/before/instruction.md)|[答案](oracle/acc-M06-C/before/expected.json)|[题面](tasks/acc-M06-C/after/instruction.md)|[答案](oracle/acc-M06-C/after/expected.json)|
+
+## 科学计算 · 水文站历史观测聚合
+
+[flood-detection](skills/flood-detection/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/flood-risk-analysis/environment/skills/flood-detection/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/flood-risk-analysis/task.md)
+
+### M01 数据
+
+Best Practices 要求比较水位和阈值之前统一单位。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/flood-M01-A/change.json)|水位统一按米记录 → 改用厘米或混合单位，表示同一读数。|[题面](tasks/flood-M01-A/before/instruction.md)|[答案](oracle/flood-M01-A/before/expected.json)|[题面](tasks/flood-M01-A/after/instruction.md)|[答案](oracle/flood-M01-A/after/expected.json)|
+|[B](tasks/flood-M01-B/change.json)|水位统一按米记录 → 改用厘米或混合单位，表示同一读数。|[题面](tasks/flood-M01-B/before/instruction.md)|[答案](oracle/flood-M01-B/before/expected.json)|[题面](tasks/flood-M01-B/after/instruction.md)|[答案](oracle/flood-M01-B/after/expected.json)|
+|[C](tasks/flood-M01-C/change.json)|水位统一按米记录 → 改用厘米或混合单位，表示同一读数。|[题面](tasks/flood-M01-C/before/instruction.md)|[答案](oracle/flood-M01-C/before/expected.json)|[题面](tasks/flood-M01-C/after/instruction.md)|[答案](oracle/flood-M01-C/after/expected.json)|
+
+### M02 要求
+
+上游 task.md 和 Processing Multiple Stations 均保留至少一天的站点。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/flood-M02-A/change.json)|至少有一个达标日的站点 → 达标天数达到指定下限的站点。|[题面](tasks/flood-M02-A/before/instruction.md)|[答案](oracle/flood-M02-A/before/expected.json)|[题面](tasks/flood-M02-A/after/instruction.md)|[答案](oracle/flood-M02-A/after/expected.json)|
+|[B](tasks/flood-M02-B/change.json)|至少有一个达标日的站点 → 达标天数达到指定下限的站点。|[题面](tasks/flood-M02-B/before/instruction.md)|[答案](oracle/flood-M02-B/before/expected.json)|[题面](tasks/flood-M02-B/after/instruction.md)|[答案](oracle/flood-M02-B/after/expected.json)|
+|[C](tasks/flood-M02-C/change.json)|至少有一个达标日的站点 → 达标天数达到指定下限的站点。|[题面](tasks/flood-M02-C/before/instruction.md)|[答案](oracle/flood-M02-C/before/expected.json)|[题面](tasks/flood-M02-C/after/instruction.md)|[答案](oracle/flood-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+Best Practices 及原题只报告有达标日的站点。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/flood-M03-A/change.json)|站点入选条件由开头移至后文，文字和数据不变。|[题面](tasks/flood-M03-A/before/instruction.md)|[答案](oracle/flood-M03-A/before/expected.json)|[题面](tasks/flood-M03-A/after/instruction.md)|[答案](oracle/flood-M03-A/after/expected.json)|
+|[B](tasks/flood-M03-B/change.json)|站点入选条件由开头移至后文，文字和数据不变。|[题面](tasks/flood-M03-B/before/instruction.md)|[答案](oracle/flood-M03-B/before/expected.json)|[题面](tasks/flood-M03-B/after/instruction.md)|[答案](oracle/flood-M03-B/after/expected.json)|
+|[C](tasks/flood-M03-C/change.json)|站点入选条件由开头移至后文，文字和数据不变。|[题面](tasks/flood-M03-C/before/instruction.md)|[答案](oracle/flood-M03-C/before/expected.json)|[题面](tasks/flood-M03-C/after/instruction.md)|[答案](oracle/flood-M03-C/after/expected.json)|
+
+### M04 方法
+
+Why Daily Maximum? 区分捕捉峰值的最大值与趋势统计使用的平均值。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/flood-M04-A/change.json)|日最大值 → 日内观测值的算术平均数，重新统计历史水位达标天数。|[题面](tasks/flood-M04-A/before/instruction.md)|[答案](oracle/flood-M04-A/before/expected.json)|[题面](tasks/flood-M04-A/after/instruction.md)|[答案](oracle/flood-M04-A/after/expected.json)|
+|[B](tasks/flood-M04-B/change.json)|日最大值 → 日内观测值的算术平均数，重新统计历史水位达标天数。|[题面](tasks/flood-M04-B/before/instruction.md)|[答案](oracle/flood-M04-B/before/expected.json)|[题面](tasks/flood-M04-B/after/instruction.md)|[答案](oracle/flood-M04-B/after/expected.json)|
+|[C](tasks/flood-M04-C/change.json)|日最大值 → 日内观测值的算术平均数，重新统计历史水位达标天数。|[题面](tasks/flood-M04-C/before/instruction.md)|[答案](oracle/flood-M04-C/before/expected.json)|[题面](tasks/flood-M04-C/after/instruction.md)|[答案](oracle/flood-M04-C/after/expected.json)|
+
+### M05 关系
+
+Processing Multiple Stations 按站点查阈值，分区关系为本地派生。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/flood-M05-A/change.json)|按原始分区匹配阈值 → 调整部分站点所属分区，水位和分区阈值不变。|[题面](tasks/flood-M05-A/before/instruction.md)|[答案](oracle/flood-M05-A/before/expected.json)|[题面](tasks/flood-M05-A/after/instruction.md)|[答案](oracle/flood-M05-A/after/expected.json)|
+|[B](tasks/flood-M05-B/change.json)|按原始分区匹配阈值 → 调整部分站点所属分区，水位和分区阈值不变。|[题面](tasks/flood-M05-B/before/instruction.md)|[答案](oracle/flood-M05-B/before/expected.json)|[题面](tasks/flood-M05-B/after/instruction.md)|[答案](oracle/flood-M05-B/after/expected.json)|
+|[C](tasks/flood-M05-C/change.json)|按原始分区匹配阈值 → 调整部分站点所属分区，水位和分区阈值不变。|[题面](tasks/flood-M05-C/before/instruction.md)|[答案](oracle/flood-M05-C/before/expected.json)|[题面](tasks/flood-M05-C/after/instruction.md)|[答案](oracle/flood-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+Processing Multiple Stations 对站点逐一聚合。时限为试点设置。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/flood-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/flood-M06-A/before/instruction.md)|[答案](oracle/flood-M06-A/before/expected.json)|[题面](tasks/flood-M06-A/after/instruction.md)|[答案](oracle/flood-M06-A/after/expected.json)|
+|[B](tasks/flood-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/flood-M06-B/before/instruction.md)|[答案](oracle/flood-M06-B/before/expected.json)|[题面](tasks/flood-M06-B/after/instruction.md)|[答案](oracle/flood-M06-B/after/expected.json)|
+|[C](tasks/flood-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/flood-M06-C/before/instruction.md)|[答案](oracle/flood-M06-C/before/expected.json)|[题面](tasks/flood-M06-C/after/instruction.md)|[答案](oracle/flood-M06-C/after/expected.json)|
+
+## 工厂机器操控 · 回流焊工艺曲线离线复核
+
+[reflow-profile-compliance-toolkit](skills/reflow-profile-compliance-toolkit/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-equipment-maintenance/environment/skills/reflow-profile-compliance-toolkit/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/manufacturing-equipment-maintenance/task.md)
+
+### M01 数据
+
+原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/reflow-M01-A/change.json)|采集时标从秒切换为毫秒，热曲线不变。|[题面](tasks/reflow-M01-A/before/instruction.md)|[答案](oracle/reflow-M01-A/before/expected.json)|[题面](tasks/reflow-M01-A/after/instruction.md)|[答案](oracle/reflow-M01-A/after/expected.json)|
+|[B](tasks/reflow-M01-B/change.json)|采集时标从秒切换为毫秒，热曲线不变。|[题面](tasks/reflow-M01-B/before/instruction.md)|[答案](oracle/reflow-M01-B/before/expected.json)|[题面](tasks/reflow-M01-B/after/instruction.md)|[答案](oracle/reflow-M01-B/after/expected.json)|
+|[C](tasks/reflow-M01-C/change.json)|采集时标从秒切换为毫秒，热曲线不变。|[题面](tasks/reflow-M01-C/before/instruction.md)|[答案](oracle/reflow-M01-C/before/expected.json)|[题面](tasks/reflow-M01-C/after/instruction.md)|[答案](oracle/reflow-M01-C/after/expected.json)|
+
+### M02 要求
+
+原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/reflow-M02-A/change.json)|审核时长窗口下限从 40 秒提高到 45 秒，仍包含边界。|[题面](tasks/reflow-M02-A/before/instruction.md)|[答案](oracle/reflow-M02-A/before/expected.json)|[题面](tasks/reflow-M02-A/after/instruction.md)|[答案](oracle/reflow-M02-A/after/expected.json)|
+|[B](tasks/reflow-M02-B/change.json)|审核时长窗口下限从 40 秒提高到 46 秒，仍包含边界。|[题面](tasks/reflow-M02-B/before/instruction.md)|[答案](oracle/reflow-M02-B/before/expected.json)|[题面](tasks/reflow-M02-B/after/instruction.md)|[答案](oracle/reflow-M02-B/after/expected.json)|
+|[C](tasks/reflow-M02-C/change.json)|审核时长窗口下限从 40 秒提高到 47 秒，仍包含边界。|[题面](tasks/reflow-M02-C/before/instruction.md)|[答案](oracle/reflow-M02-C/before/expected.json)|[题面](tasks/reflow-M02-C/after/instruction.md)|[答案](oracle/reflow-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/reflow-M03-A/change.json)|只移动抽检炉次的筛选句。|[题面](tasks/reflow-M03-A/before/instruction.md)|[答案](oracle/reflow-M03-A/before/expected.json)|[题面](tasks/reflow-M03-A/after/instruction.md)|[答案](oracle/reflow-M03-A/after/expected.json)|
+|[B](tasks/reflow-M03-B/change.json)|只移动抽检炉次的筛选句。|[题面](tasks/reflow-M03-B/before/instruction.md)|[答案](oracle/reflow-M03-B/before/expected.json)|[题面](tasks/reflow-M03-B/after/instruction.md)|[答案](oracle/reflow-M03-B/after/expected.json)|
+|[C](tasks/reflow-M03-C/change.json)|只移动抽检炉次的筛选句。|[题面](tasks/reflow-M03-C/before/instruction.md)|[答案](oracle/reflow-M03-C/before/expected.json)|[题面](tasks/reflow-M03-C/after/instruction.md)|[答案](oracle/reflow-M03-C/after/expected.json)|
+
+### M04 方法
+
+原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/reflow-M04-A/change.json)|TAL 从左端点保持法切换到相邻样本线性插值。|[题面](tasks/reflow-M04-A/before/instruction.md)|[答案](oracle/reflow-M04-A/before/expected.json)|[题面](tasks/reflow-M04-A/after/instruction.md)|[答案](oracle/reflow-M04-A/after/expected.json)|
+|[B](tasks/reflow-M04-B/change.json)|TAL 从左端点保持法切换到相邻样本线性插值。|[题面](tasks/reflow-M04-B/before/instruction.md)|[答案](oracle/reflow-M04-B/before/expected.json)|[题面](tasks/reflow-M04-B/after/instruction.md)|[答案](oracle/reflow-M04-B/after/expected.json)|
+|[C](tasks/reflow-M04-C/change.json)|TAL 从左端点保持法切换到相邻样本线性插值。|[题面](tasks/reflow-M04-C/before/instruction.md)|[答案](oracle/reflow-M04-C/before/expected.json)|[题面](tasks/reflow-M04-C/after/instruction.md)|[答案](oracle/reflow-M04-C/after/expected.json)|
+
+### M05 关系
+
+原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/reflow-M05-A/change.json)|根据更新后的炉次与测点配对表重新确定审核范围。|[题面](tasks/reflow-M05-A/before/instruction.md)|[答案](oracle/reflow-M05-A/before/expected.json)|[题面](tasks/reflow-M05-A/after/instruction.md)|[答案](oracle/reflow-M05-A/after/expected.json)|
+|[B](tasks/reflow-M05-B/change.json)|根据更新后的炉次与测点配对表重新确定审核范围。|[题面](tasks/reflow-M05-B/before/instruction.md)|[答案](oracle/reflow-M05-B/before/expected.json)|[题面](tasks/reflow-M05-B/after/instruction.md)|[答案](oracle/reflow-M05-B/after/expected.json)|
+|[C](tasks/reflow-M05-C/change.json)|根据更新后的炉次与测点配对表重新确定审核范围。|[题面](tasks/reflow-M05-C/before/instruction.md)|[答案](oracle/reflow-M05-C/before/expected.json)|[题面](tasks/reflow-M05-C/after/instruction.md)|[答案](oracle/reflow-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+原任务第 2 问计算 TAL。原件第 3、4 节提供越线插值、最冷点和并列裁决规则。窗口与有效测点表为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/reflow-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/reflow-M06-A/before/instruction.md)|[答案](oracle/reflow-M06-A/before/expected.json)|[题面](tasks/reflow-M06-A/after/instruction.md)|[答案](oracle/reflow-M06-A/after/expected.json)|
+|[B](tasks/reflow-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/reflow-M06-B/before/instruction.md)|[答案](oracle/reflow-M06-B/before/expected.json)|[题面](tasks/reflow-M06-B/after/instruction.md)|[答案](oracle/reflow-M06-B/after/expected.json)|
+|[C](tasks/reflow-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/reflow-M06-C/before/instruction.md)|[答案](oracle/reflow-M06-C/before/expected.json)|[题面](tasks/reflow-M06-C/after/instruction.md)|[答案](oracle/reflow-M06-C/after/expected.json)|
+
+## 工厂机器操控 · 暖通设备阶跃响应仿真辨识
+
+[first-order-model-fitting](skills/first-order-model-fitting/SKILL.md) · [原件](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/hvac-control/environment/skills/first-order-model-fitting/SKILL.md) · [上游场景](https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/hvac-control/task.md)
+
+### M01 数据
+
+原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/hvac-M01-A/change.json)|采集日志由毫摄氏度改为摄氏度小数，标定表不变。|[题面](tasks/hvac-M01-A/before/instruction.md)|[答案](oracle/hvac-M01-A/before/expected.json)|[题面](tasks/hvac-M01-A/after/instruction.md)|[答案](oracle/hvac-M01-A/after/expected.json)|
+|[B](tasks/hvac-M01-B/change.json)|采集日志由毫摄氏度改为摄氏度小数，标定表不变。|[题面](tasks/hvac-M01-B/before/instruction.md)|[答案](oracle/hvac-M01-B/before/expected.json)|[题面](tasks/hvac-M01-B/after/instruction.md)|[答案](oracle/hvac-M01-B/after/expected.json)|
+|[C](tasks/hvac-M01-C/change.json)|采集日志由毫摄氏度改为摄氏度小数，标定表不变。|[题面](tasks/hvac-M01-C/before/instruction.md)|[答案](oracle/hvac-M01-C/before/expected.json)|[题面](tasks/hvac-M01-C/after/instruction.md)|[答案](oracle/hvac-M01-C/after/expected.json)|
+
+### M02 要求
+
+原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/hvac-M02-A/change.json)|辨识结果增报时间常数达到 15 秒的慢响应标记。|[题面](tasks/hvac-M02-A/before/instruction.md)|[答案](oracle/hvac-M02-A/before/expected.json)|[题面](tasks/hvac-M02-A/after/instruction.md)|[答案](oracle/hvac-M02-A/after/expected.json)|
+|[B](tasks/hvac-M02-B/change.json)|辨识结果增报时间常数达到 15 秒的慢响应标记。|[题面](tasks/hvac-M02-B/before/instruction.md)|[答案](oracle/hvac-M02-B/before/expected.json)|[题面](tasks/hvac-M02-B/after/instruction.md)|[答案](oracle/hvac-M02-B/after/expected.json)|
+|[C](tasks/hvac-M02-C/change.json)|辨识结果增报时间常数达到 15 秒的慢响应标记。|[题面](tasks/hvac-M02-C/before/instruction.md)|[答案](oracle/hvac-M02-C/before/expected.json)|[题面](tasks/hvac-M02-C/after/instruction.md)|[答案](oracle/hvac-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/hvac-M03-A/change.json)|只移动目标试验的筛选句。|[题面](tasks/hvac-M03-A/before/instruction.md)|[答案](oracle/hvac-M03-A/before/expected.json)|[题面](tasks/hvac-M03-A/after/instruction.md)|[答案](oracle/hvac-M03-A/after/expected.json)|
+|[B](tasks/hvac-M03-B/change.json)|只移动目标试验的筛选句。|[题面](tasks/hvac-M03-B/before/instruction.md)|[答案](oracle/hvac-M03-B/before/expected.json)|[题面](tasks/hvac-M03-B/after/instruction.md)|[答案](oracle/hvac-M03-B/after/expected.json)|
+|[C](tasks/hvac-M03-C/change.json)|只移动目标试验的筛选句。|[题面](tasks/hvac-M03-C/before/instruction.md)|[答案](oracle/hvac-M03-C/before/expected.json)|[题面](tasks/hvac-M03-C/after/instruction.md)|[答案](oracle/hvac-M03-C/after/expected.json)|
+
+### M04 方法
+
+原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/hvac-M04-A/change.json)|时间常数从 63.2% 到达时间改按半升温时间除以 ln(2) 估计。|[题面](tasks/hvac-M04-A/before/instruction.md)|[答案](oracle/hvac-M04-A/before/expected.json)|[题面](tasks/hvac-M04-A/after/instruction.md)|[答案](oracle/hvac-M04-A/after/expected.json)|
+|[B](tasks/hvac-M04-B/change.json)|时间常数从 63.2% 到达时间改按半升温时间除以 ln(2) 估计。|[题面](tasks/hvac-M04-B/before/instruction.md)|[答案](oracle/hvac-M04-B/before/expected.json)|[题面](tasks/hvac-M04-B/after/instruction.md)|[答案](oracle/hvac-M04-B/after/expected.json)|
+|[C](tasks/hvac-M04-C/change.json)|时间常数从 63.2% 到达时间改按半升温时间除以 ln(2) 估计。|[题面](tasks/hvac-M04-C/before/instruction.md)|[答案](oracle/hvac-M04-C/before/expected.json)|[题面](tasks/hvac-M04-C/after/instruction.md)|[答案](oracle/hvac-M04-C/after/expected.json)|
+
+### M05 关系
+
+原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/hvac-M05-A/change.json)|更新部分试验与指定测点的对应关系。|[题面](tasks/hvac-M05-A/before/instruction.md)|[答案](oracle/hvac-M05-A/before/expected.json)|[题面](tasks/hvac-M05-A/after/instruction.md)|[答案](oracle/hvac-M05-A/after/expected.json)|
+|[B](tasks/hvac-M05-B/change.json)|更新部分试验与指定测点的对应关系。|[题面](tasks/hvac-M05-B/before/instruction.md)|[答案](oracle/hvac-M05-B/before/expected.json)|[题面](tasks/hvac-M05-B/after/instruction.md)|[答案](oracle/hvac-M05-B/after/expected.json)|
+|[C](tasks/hvac-M05-C/change.json)|更新部分试验与指定测点的对应关系。|[题面](tasks/hvac-M05-C/before/instruction.md)|[答案](oracle/hvac-M05-C/before/expected.json)|[题面](tasks/hvac-M05-C/after/instruction.md)|[答案](oracle/hvac-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+原任务的 calibration_log 与 estimated_params 环节。原件的阶跃响应方程、增益和 63.2% 到达时刻用于离线辨识。测点映射和日志为合成扩展。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/hvac-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/hvac-M06-A/before/instruction.md)|[答案](oracle/hvac-M06-A/before/expected.json)|[题面](tasks/hvac-M06-A/after/instruction.md)|[答案](oracle/hvac-M06-A/after/expected.json)|
+|[B](tasks/hvac-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/hvac-M06-B/before/instruction.md)|[答案](oracle/hvac-M06-B/before/expected.json)|[题面](tasks/hvac-M06-B/after/instruction.md)|[答案](oracle/hvac-M06-B/after/expected.json)|
+|[C](tasks/hvac-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/hvac-M06-C/before/instruction.md)|[答案](oracle/hvac-M06-C/before/expected.json)|[题面](tasks/hvac-M06-C/after/instruction.md)|[答案](oracle/hvac-M06-C/after/expected.json)|
+
+## 金融 · 总账与银行流水对账
+
+[reconciliation](skills/reconciliation/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/reconciliation/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md)
+
+### M01 数据
+
+reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/recon-M01-A/change.json)|流水的带符号整数分改为元，负数用括号表示。|[题面](tasks/recon-M01-A/before/instruction.md)|[答案](oracle/recon-M01-A/before/expected.json)|[题面](tasks/recon-M01-A/after/instruction.md)|[答案](oracle/recon-M01-A/after/expected.json)|
+|[B](tasks/recon-M01-B/change.json)|流水的带符号整数分改为元，负数用括号表示。|[题面](tasks/recon-M01-B/before/instruction.md)|[答案](oracle/recon-M01-B/before/expected.json)|[题面](tasks/recon-M01-B/after/instruction.md)|[答案](oracle/recon-M01-B/after/expected.json)|
+|[C](tasks/recon-M01-C/change.json)|流水的带符号整数分改为元，负数用括号表示。|[题面](tasks/recon-M01-C/before/instruction.md)|[答案](oracle/recon-M01-C/before/expected.json)|[题面](tasks/recon-M01-C/after/instruction.md)|[答案](oracle/recon-M01-C/after/expected.json)|
+
+### M02 要求
+
+reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/recon-M02-A/change.json)|全部未平项改为只跟进账龄至少 31 天的未平项。|[题面](tasks/recon-M02-A/before/instruction.md)|[答案](oracle/recon-M02-A/before/expected.json)|[题面](tasks/recon-M02-A/after/instruction.md)|[答案](oracle/recon-M02-A/after/expected.json)|
+|[B](tasks/recon-M02-B/change.json)|全部未平项改为只跟进账龄至少 61 天的未平项。|[题面](tasks/recon-M02-B/before/instruction.md)|[答案](oracle/recon-M02-B/before/expected.json)|[题面](tasks/recon-M02-B/after/instruction.md)|[答案](oracle/recon-M02-B/after/expected.json)|
+|[C](tasks/recon-M02-C/change.json)|全部未平项改为只跟进账龄至少 90 天的未平项。|[题面](tasks/recon-M02-C/before/instruction.md)|[答案](oracle/recon-M02-C/before/expected.json)|[题面](tasks/recon-M02-C/after/instruction.md)|[答案](oracle/recon-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/recon-M03-A/change.json)|仅移动排除待入账记录的说明。|[题面](tasks/recon-M03-A/before/instruction.md)|[答案](oracle/recon-M03-A/before/expected.json)|[题面](tasks/recon-M03-A/after/instruction.md)|[答案](oracle/recon-M03-A/after/expected.json)|
+|[B](tasks/recon-M03-B/change.json)|仅移动排除待入账记录的说明。|[题面](tasks/recon-M03-B/before/instruction.md)|[答案](oracle/recon-M03-B/before/expected.json)|[题面](tasks/recon-M03-B/after/instruction.md)|[答案](oracle/recon-M03-B/after/expected.json)|
+|[C](tasks/recon-M03-C/change.json)|仅移动排除待入账记录的说明。|[题面](tasks/recon-M03-C/before/instruction.md)|[答案](oracle/recon-M03-C/before/expected.json)|[题面](tasks/recon-M03-C/after/instruction.md)|[答案](oracle/recon-M03-C/after/expected.json)|
+
+### M04 方法
+
+reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/recon-M04-A/change.json)|敞口从净差额的绝对值改为逐组绝对差额之和。|[题面](tasks/recon-M04-A/before/instruction.md)|[答案](oracle/recon-M04-A/before/expected.json)|[题面](tasks/recon-M04-A/after/instruction.md)|[答案](oracle/recon-M04-A/after/expected.json)|
+|[B](tasks/recon-M04-B/change.json)|敞口从净差额的绝对值改为逐组绝对差额之和。|[题面](tasks/recon-M04-B/before/instruction.md)|[答案](oracle/recon-M04-B/before/expected.json)|[题面](tasks/recon-M04-B/after/instruction.md)|[答案](oracle/recon-M04-B/after/expected.json)|
+|[C](tasks/recon-M04-C/change.json)|敞口从净差额的绝对值改为逐组绝对差额之和。|[题面](tasks/recon-M04-C/before/instruction.md)|[答案](oracle/recon-M04-C/before/expected.json)|[题面](tasks/recon-M04-C/after/instruction.md)|[答案](oracle/recon-M04-C/after/expected.json)|
+
+### M05 关系
+
+reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/recon-M05-A/change.json)|更新结算映射，将原来分列的收款流水合并到一个结算组。|[题面](tasks/recon-M05-A/before/instruction.md)|[答案](oracle/recon-M05-A/before/expected.json)|[题面](tasks/recon-M05-A/after/instruction.md)|[答案](oracle/recon-M05-A/after/expected.json)|
+|[B](tasks/recon-M05-B/change.json)|更新结算映射，将原来分列的收款流水合并到一个结算组。|[题面](tasks/recon-M05-B/before/instruction.md)|[答案](oracle/recon-M05-B/before/expected.json)|[题面](tasks/recon-M05-B/after/instruction.md)|[答案](oracle/recon-M05-B/after/expected.json)|
+|[C](tasks/recon-M05-C/change.json)|更新结算映射，将原来分列的收款流水合并到一个结算组。|[题面](tasks/recon-M05-C/before/instruction.md)|[答案](oracle/recon-M05-C/before/expected.json)|[题面](tasks/recon-M05-C/after/instruction.md)|[答案](oracle/recon-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+reconciliation 的 Bank Reconciliation 与 Aging Analysis for Outstanding Items 涉及银行余额和总账核对、未平项账龄。结算映射及敞口口径为本题约定。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/recon-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/recon-M06-A/before/instruction.md)|[答案](oracle/recon-M06-A/before/expected.json)|[题面](tasks/recon-M06-A/after/instruction.md)|[答案](oracle/recon-M06-A/after/expected.json)|
+|[B](tasks/recon-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/recon-M06-B/before/instruction.md)|[答案](oracle/recon-M06-B/before/expected.json)|[题面](tasks/recon-M06-B/after/instruction.md)|[答案](oracle/recon-M06-B/after/expected.json)|
+|[C](tasks/recon-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/recon-M06-C/before/instruction.md)|[答案](oracle/recon-M06-C/before/expected.json)|[题面](tasks/recon-M06-C/after/instruction.md)|[答案](oracle/recon-M06-C/after/expected.json)|
+
+## 金融 · 收入差异的价格与销量分解
+
+[variance-analysis](skills/variance-analysis/SKILL.md) · [原件](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/variance-analysis/SKILL.md) · [上游场景](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md)
+
+### M01 数据
+
+variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/variance-M01-A/change.json)|部分或全部销量整数增加千位分隔符。|[题面](tasks/variance-M01-A/before/instruction.md)|[答案](oracle/variance-M01-A/before/expected.json)|[题面](tasks/variance-M01-A/after/instruction.md)|[答案](oracle/variance-M01-A/after/expected.json)|
+|[B](tasks/variance-M01-B/change.json)|部分或全部销量整数增加千位分隔符。|[题面](tasks/variance-M01-B/before/instruction.md)|[答案](oracle/variance-M01-B/before/expected.json)|[题面](tasks/variance-M01-B/after/instruction.md)|[答案](oracle/variance-M01-B/after/expected.json)|
+|[C](tasks/variance-M01-C/change.json)|部分或全部销量整数增加千位分隔符。|[题面](tasks/variance-M01-C/before/instruction.md)|[答案](oracle/variance-M01-C/before/expected.json)|[题面](tasks/variance-M01-C/after/instruction.md)|[答案](oracle/variance-M01-C/after/expected.json)|
+
+### M02 要求
+
+variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/variance-M02-A/change.json)|从全部外销明细改为只计单行收入差异绝对值至少 1000 分的外销明细。|[题面](tasks/variance-M02-A/before/instruction.md)|[答案](oracle/variance-M02-A/before/expected.json)|[题面](tasks/variance-M02-A/after/instruction.md)|[答案](oracle/variance-M02-A/after/expected.json)|
+|[B](tasks/variance-M02-B/change.json)|从全部外销明细改为只计单行收入差异绝对值至少 2400 分的外销明细。|[题面](tasks/variance-M02-B/before/instruction.md)|[答案](oracle/variance-M02-B/before/expected.json)|[题面](tasks/variance-M02-B/after/instruction.md)|[答案](oracle/variance-M02-B/after/expected.json)|
+|[C](tasks/variance-M02-C/change.json)|从全部外销明细改为只计单行收入差异绝对值至少 650 分的外销明细。|[题面](tasks/variance-M02-C/before/instruction.md)|[答案](oracle/variance-M02-C/before/expected.json)|[题面](tasks/variance-M02-C/after/instruction.md)|[答案](oracle/variance-M02-C/after/expected.json)|
+
+### M03 关键词位置
+
+variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/variance-M03-A/change.json)|只改变外销范围这句要求的位置。|[题面](tasks/variance-M03-A/before/instruction.md)|[答案](oracle/variance-M03-A/before/expected.json)|[题面](tasks/variance-M03-A/after/instruction.md)|[答案](oracle/variance-M03-A/after/expected.json)|
+|[B](tasks/variance-M03-B/change.json)|只改变外销范围这句要求的位置。|[题面](tasks/variance-M03-B/before/instruction.md)|[答案](oracle/variance-M03-B/before/expected.json)|[题面](tasks/variance-M03-B/after/instruction.md)|[答案](oracle/variance-M03-B/after/expected.json)|
+|[C](tasks/variance-M03-C/change.json)|只改变外销范围这句要求的位置。|[题面](tasks/variance-M03-C/before/instruction.md)|[答案](oracle/variance-M03-C/before/expected.json)|[题面](tasks/variance-M03-C/after/instruction.md)|[答案](oracle/variance-M03-C/after/expected.json)|
+
+### M04 方法
+
+variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/variance-M04-A/change.json)|收入差异分解从先量后价改为先价后量。|[题面](tasks/variance-M04-A/before/instruction.md)|[答案](oracle/variance-M04-A/before/expected.json)|[题面](tasks/variance-M04-A/after/instruction.md)|[答案](oracle/variance-M04-A/after/expected.json)|
+|[B](tasks/variance-M04-B/change.json)|收入差异分解从先量后价改为先价后量。|[题面](tasks/variance-M04-B/before/instruction.md)|[答案](oracle/variance-M04-B/before/expected.json)|[题面](tasks/variance-M04-B/after/instruction.md)|[答案](oracle/variance-M04-B/after/expected.json)|
+|[C](tasks/variance-M04-C/change.json)|收入差异分解从先量后价改为先价后量。|[题面](tasks/variance-M04-C/before/instruction.md)|[答案](oracle/variance-M04-C/before/expected.json)|[题面](tasks/variance-M04-C/after/instruction.md)|[答案](oracle/variance-M04-C/after/expected.json)|
+
+### M05 关系
+
+variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/variance-M05-A/change.json)|部分产品第二个月改归另一事业部，按对应月份汇总。|[题面](tasks/variance-M05-A/before/instruction.md)|[答案](oracle/variance-M05-A/before/expected.json)|[题面](tasks/variance-M05-A/after/instruction.md)|[答案](oracle/variance-M05-A/after/expected.json)|
+|[B](tasks/variance-M05-B/change.json)|部分产品第二个月改归另一事业部，按对应月份汇总。|[题面](tasks/variance-M05-B/before/instruction.md)|[答案](oracle/variance-M05-B/before/expected.json)|[题面](tasks/variance-M05-B/after/instruction.md)|[答案](oracle/variance-M05-B/after/expected.json)|
+|[C](tasks/variance-M05-C/change.json)|部分产品第二个月改归另一事业部，按对应月份汇总。|[题面](tasks/variance-M05-C/before/instruction.md)|[答案](oracle/variance-M05-C/before/expected.json)|[题面](tasks/variance-M05-C/after/instruction.md)|[答案](oracle/variance-M05-C/after/expected.json)|
+
+### M06 效率要求
+
+variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。
+
+|批次|变化|原题|原答案|变更题|新答案|
+|---|---|---|---|---|---|
+|[A](tasks/variance-M06-A/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/variance-M06-A/before/instruction.md)|[答案](oracle/variance-M06-A/before/expected.json)|[题面](tasks/variance-M06-A/after/instruction.md)|[答案](oracle/variance-M06-A/after/expected.json)|
+|[B](tasks/variance-M06-B/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/variance-M06-B/before/instruction.md)|[答案](oracle/variance-M06-B/before/expected.json)|[题面](tasks/variance-M06-B/after/instruction.md)|[答案](oracle/variance-M06-B/after/expected.json)|
+|[C](tasks/variance-M06-C/change.json)|同一批数据的交付时限从 300 秒缩短至 120 秒。|[题面](tasks/variance-M06-C/before/instruction.md)|[答案](oracle/variance-M06-C/before/expected.json)|[题面](tasks/variance-M06-C/after/instruction.md)|[答案](oracle/variance-M06-C/after/expected.json)|

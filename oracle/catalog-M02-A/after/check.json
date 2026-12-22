@@ -1,5 +1,0 @@
-{
-  "reason": "遗漏恰好达到最低销量的销售。",
-  "reference": "bench/catalog.py:reference",
-  "budget_ms": null
-}

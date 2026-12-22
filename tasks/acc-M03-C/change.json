@@ -1,32 +1,20 @@
 {
   "id": "acc-M03-C",
-  "version": "0.4.0",
+  "domain": "科学计算",
   "family": "acc",
+  "scenario": "巡航仿真时序日志分析",
   "skill": "skills/csv-processing",
-  "scenario": "测试组复核自适应巡航（ACC）仿真中的前车观测片段。传感器每 0.1 秒采样一次，一次回放覆盖 0 到 150 秒，共 1501 个采样点。",
+  "license": "licenses/SkillsBench-LICENSE",
   "kind": "M03",
-  "change_type": "关键词位置变化",
+  "change_type": "关键词位置",
   "variant": "C",
-  "split": "heldout",
-  "source_task": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md",
-  "origin": "review",
-  "history": [
-    "A1"
-  ],
-  "before": "传感器导出表按 time、ego_speed、lead_speed、distance 排列。",
-  "after": "同一记录中的 lead_speed 列移动到其他位置，其余列相对顺序不变。",
-  "invariants": [
-    "原始字段名和值",
-    "采样顺序",
-    "统计窗口及指标"
-  ],
-  "skill_basis": "Accessing Data 展示按字段名选列，原任务提供四列传感器 CSV 的结构。",
-  "wording": {
-    "move": "只统计 time 位于 [30,60) 秒且 lead_speed 有效的采样点。",
-    "change": "只将关键句移至末段，沿用原题输入",
-    "origin": "derived",
-    "compare_to": "before"
-  },
+  "split": "test",
+  "delta": "统计窗口与有效样本条件在速度差定义前。 → 把同一句统计条件移至题面末尾。",
+  "basis": "Accessing Data 展示时间筛选与有效记录选择，移位后仍须符合这两个条件。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/task.md",
+  "expected_relation": "equal",
   "cases": {
     "before": {
       "path": "tasks/acc-M03-C/before",
@@ -36,11 +24,6 @@
     "after": {
       "path": "tasks/acc-M03-C/after",
       "oracle": "oracle/acc-M03-C/after",
-      "budget_ms": null
-    },
-    "wording": {
-      "path": "tasks/acc-M03-C/wording",
-      "oracle": "oracle/acc-M03-C/wording",
       "budget_ms": null
     }
   }

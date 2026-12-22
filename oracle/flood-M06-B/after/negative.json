@@ -1,0 +1,844 @@
+{
+  "stations": [
+    {
+      "station_id": "S104533",
+      "days": 28
+    },
+    {
+      "station_id": "S244629",
+      "days": 28
+    },
+    {
+      "station_id": "S279122",
+      "days": 28
+    },
+    {
+      "station_id": "S290311",
+      "days": 28
+    },
+    {
+      "station_id": "S352697",
+      "days": 28
+    },
+    {
+      "station_id": "S858549",
+      "days": 28
+    },
+    {
+      "station_id": "S149285",
+      "days": 27
+    },
+    {
+      "station_id": "S227731",
+      "days": 27
+    },
+    {
+      "station_id": "S260826",
+      "days": 27
+    },
+    {
+      "station_id": "S284014",
+      "days": 27
+    },
+    {
+      "station_id": "S674930",
+      "days": 27
+    },
+    {
+      "station_id": "S774228",
+      "days": 27
+    },
+    {
+      "station_id": "S944436",
+      "days": 27
+    },
+    {
+      "station_id": "S100667",
+      "days": 26
+    },
+    {
+      "station_id": "S109750",
+      "days": 26
+    },
+    {
+      "station_id": "S332220",
+      "days": 26
+    },
+    {
+      "station_id": "S350833",
+      "days": 26
+    },
+    {
+      "station_id": "S461426",
+      "days": 26
+    },
+    {
+      "station_id": "S461539",
+      "days": 26
+    },
+    {
+      "station_id": "S631511",
+      "days": 26
+    },
+    {
+      "station_id": "S737136",
+      "days": 26
+    },
+    {
+      "station_id": "S852852",
+      "days": 26
+    },
+    {
+      "station_id": "S896719",
+      "days": 26
+    },
+    {
+      "station_id": "S147853",
+      "days": 25
+    },
+    {
+      "station_id": "S188650",
+      "days": 25
+    },
+    {
+      "station_id": "S271664",
+      "days": 25
+    },
+    {
+      "station_id": "S330544",
+      "days": 25
+    },
+    {
+      "station_id": "S631041",
+      "days": 25
+    },
+    {
+      "station_id": "S721290",
+      "days": 25
+    },
+    {
+      "station_id": "S252785",
+      "days": 24
+    },
+    {
+      "station_id": "S293194",
+      "days": 24
+    },
+    {
+      "station_id": "S617675",
+      "days": 24
+    },
+    {
+      "station_id": "S115168",
+      "days": 23
+    },
+    {
+      "station_id": "S331562",
+      "days": 23
+    },
+    {
+      "station_id": "S509934",
+      "days": 23
+    },
+    {
+      "station_id": "S576289",
+      "days": 23
+    },
+    {
+      "station_id": "S844069",
+      "days": 23
+    },
+    {
+      "station_id": "S850463",
+      "days": 23
+    },
+    {
+      "station_id": "S897305",
+      "days": 23
+    },
+    {
+      "station_id": "S139804",
+      "days": 22
+    },
+    {
+      "station_id": "S197732",
+      "days": 22
+    },
+    {
+      "station_id": "S306683",
+      "days": 22
+    },
+    {
+      "station_id": "S349237",
+      "days": 22
+    },
+    {
+      "station_id": "S369600",
+      "days": 22
+    },
+    {
+      "station_id": "S489542",
+      "days": 22
+    },
+    {
+      "station_id": "S561488",
+      "days": 22
+    },
+    {
+      "station_id": "S567573",
+      "days": 22
+    },
+    {
+      "station_id": "S793444",
+      "days": 22
+    },
+    {
+      "station_id": "S909744",
+      "days": 22
+    },
+    {
+      "station_id": "S201234",
+      "days": 21
+    },
+    {
+      "station_id": "S401637",
+      "days": 21
+    },
+    {
+      "station_id": "S521621",
+      "days": 21
+    },
+    {
+      "station_id": "S682152",
+      "days": 21
+    },
+    {
+      "station_id": "S813191",
+      "days": 21
+    },
+    {
+      "station_id": "S284018",
+      "days": 20
+    },
+    {
+      "station_id": "S318369",
+      "days": 20
+    },
+    {
+      "station_id": "S371142",
+      "days": 20
+    },
+    {
+      "station_id": "S413889",
+      "days": 20
+    },
+    {
+      "station_id": "S630902",
+      "days": 20
+    },
+    {
+      "station_id": "S683008",
+      "days": 20
+    },
+    {
+      "station_id": "S757381",
+      "days": 20
+    },
+    {
+      "station_id": "S768211",
+      "days": 20
+    },
+    {
+      "station_id": "S843914",
+      "days": 20
+    },
+    {
+      "station_id": "S867840",
+      "days": 20
+    },
+    {
+      "station_id": "S438149",
+      "days": 19
+    },
+    {
+      "station_id": "S461595",
+      "days": 19
+    },
+    {
+      "station_id": "S606252",
+      "days": 19
+    },
+    {
+      "station_id": "S673787",
+      "days": 19
+    },
+    {
+      "station_id": "S787474",
+      "days": 19
+    },
+    {
+      "station_id": "S824869",
+      "days": 19
+    },
+    {
+      "station_id": "S867034",
+      "days": 19
+    },
+    {
+      "station_id": "S896902",
+      "days": 19
+    },
+    {
+      "station_id": "S931583",
+      "days": 19
+    },
+    {
+      "station_id": "S950797",
+      "days": 19
+    },
+    {
+      "station_id": "S233227",
+      "days": 18
+    },
+    {
+      "station_id": "S460556",
+      "days": 18
+    },
+    {
+      "station_id": "S508537",
+      "days": 18
+    },
+    {
+      "station_id": "S584773",
+      "days": 18
+    },
+    {
+      "station_id": "S964397",
+      "days": 18
+    },
+    {
+      "station_id": "S993570",
+      "days": 18
+    },
+    {
+      "station_id": "S323575",
+      "days": 17
+    },
+    {
+      "station_id": "S453472",
+      "days": 17
+    },
+    {
+      "station_id": "S699790",
+      "days": 17
+    },
+    {
+      "station_id": "S769547",
+      "days": 17
+    },
+    {
+      "station_id": "S844731",
+      "days": 17
+    },
+    {
+      "station_id": "S919893",
+      "days": 17
+    },
+    {
+      "station_id": "S149232",
+      "days": 16
+    },
+    {
+      "station_id": "S279966",
+      "days": 16
+    },
+    {
+      "station_id": "S442077",
+      "days": 16
+    },
+    {
+      "station_id": "S515770",
+      "days": 16
+    },
+    {
+      "station_id": "S573700",
+      "days": 16
+    },
+    {
+      "station_id": "S593589",
+      "days": 16
+    },
+    {
+      "station_id": "S636638",
+      "days": 16
+    },
+    {
+      "station_id": "S674804",
+      "days": 16
+    },
+    {
+      "station_id": "S710304",
+      "days": 16
+    },
+    {
+      "station_id": "S716681",
+      "days": 16
+    },
+    {
+      "station_id": "S781365",
+      "days": 16
+    },
+    {
+      "station_id": "S242288",
+      "days": 15
+    },
+    {
+      "station_id": "S328792",
+      "days": 15
+    },
+    {
+      "station_id": "S373585",
+      "days": 15
+    },
+    {
+      "station_id": "S641667",
+      "days": 15
+    },
+    {
+      "station_id": "S646971",
+      "days": 15
+    },
+    {
+      "station_id": "S985096",
+      "days": 15
+    },
+    {
+      "station_id": "S344125",
+      "days": 14
+    },
+    {
+      "station_id": "S411079",
+      "days": 14
+    },
+    {
+      "station_id": "S626429",
+      "days": 14
+    },
+    {
+      "station_id": "S270494",
+      "days": 13
+    },
+    {
+      "station_id": "S339192",
+      "days": 13
+    },
+    {
+      "station_id": "S372669",
+      "days": 13
+    },
+    {
+      "station_id": "S381390",
+      "days": 13
+    },
+    {
+      "station_id": "S527273",
+      "days": 13
+    },
+    {
+      "station_id": "S566705",
+      "days": 13
+    },
+    {
+      "station_id": "S625190",
+      "days": 13
+    },
+    {
+      "station_id": "S628402",
+      "days": 13
+    },
+    {
+      "station_id": "S848204",
+      "days": 13
+    },
+    {
+      "station_id": "S869094",
+      "days": 13
+    },
+    {
+      "station_id": "S986869",
+      "days": 13
+    },
+    {
+      "station_id": "S221287",
+      "days": 12
+    },
+    {
+      "station_id": "S247989",
+      "days": 12
+    },
+    {
+      "station_id": "S334820",
+      "days": 12
+    },
+    {
+      "station_id": "S464493",
+      "days": 12
+    },
+    {
+      "station_id": "S475475",
+      "days": 12
+    },
+    {
+      "station_id": "S573768",
+      "days": 12
+    },
+    {
+      "station_id": "S580153",
+      "days": 12
+    },
+    {
+      "station_id": "S822745",
+      "days": 12
+    },
+    {
+      "station_id": "S825450",
+      "days": 12
+    },
+    {
+      "station_id": "S858021",
+      "days": 12
+    },
+    {
+      "station_id": "S110845",
+      "days": 11
+    },
+    {
+      "station_id": "S200242",
+      "days": 11
+    },
+    {
+      "station_id": "S230227",
+      "days": 11
+    },
+    {
+      "station_id": "S428493",
+      "days": 11
+    },
+    {
+      "station_id": "S433297",
+      "days": 11
+    },
+    {
+      "station_id": "S518203",
+      "days": 11
+    },
+    {
+      "station_id": "S616652",
+      "days": 11
+    },
+    {
+      "station_id": "S763635",
+      "days": 11
+    },
+    {
+      "station_id": "S794581",
+      "days": 11
+    },
+    {
+      "station_id": "S207314",
+      "days": 10
+    },
+    {
+      "station_id": "S286058",
+      "days": 10
+    },
+    {
+      "station_id": "S297632",
+      "days": 10
+    },
+    {
+      "station_id": "S369411",
+      "days": 10
+    },
+    {
+      "station_id": "S375832",
+      "days": 10
+    },
+    {
+      "station_id": "S419547",
+      "days": 10
+    },
+    {
+      "station_id": "S470914",
+      "days": 10
+    },
+    {
+      "station_id": "S644773",
+      "days": 10
+    },
+    {
+      "station_id": "S702945",
+      "days": 10
+    },
+    {
+      "station_id": "S844585",
+      "days": 10
+    },
+    {
+      "station_id": "S378722",
+      "days": 9
+    },
+    {
+      "station_id": "S459947",
+      "days": 9
+    },
+    {
+      "station_id": "S461134",
+      "days": 9
+    },
+    {
+      "station_id": "S844354",
+      "days": 9
+    },
+    {
+      "station_id": "S855906",
+      "days": 9
+    },
+    {
+      "station_id": "S466748",
+      "days": 8
+    },
+    {
+      "station_id": "S527749",
+      "days": 8
+    },
+    {
+      "station_id": "S777183",
+      "days": 8
+    },
+    {
+      "station_id": "S153421",
+      "days": 7
+    },
+    {
+      "station_id": "S197776",
+      "days": 7
+    },
+    {
+      "station_id": "S651139",
+      "days": 7
+    },
+    {
+      "station_id": "S136825",
+      "days": 6
+    },
+    {
+      "station_id": "S392929",
+      "days": 6
+    },
+    {
+      "station_id": "S414937",
+      "days": 6
+    },
+    {
+      "station_id": "S455060",
+      "days": 6
+    },
+    {
+      "station_id": "S524590",
+      "days": 6
+    },
+    {
+      "station_id": "S585769",
+      "days": 6
+    },
+    {
+      "station_id": "S968774",
+      "days": 6
+    },
+    {
+      "station_id": "S136865",
+      "days": 5
+    },
+    {
+      "station_id": "S299142",
+      "days": 5
+    },
+    {
+      "station_id": "S313261",
+      "days": 5
+    },
+    {
+      "station_id": "S407584",
+      "days": 5
+    },
+    {
+      "station_id": "S409605",
+      "days": 5
+    },
+    {
+      "station_id": "S467088",
+      "days": 5
+    },
+    {
+      "station_id": "S494143",
+      "days": 5
+    },
+    {
+      "station_id": "S731548",
+      "days": 5
+    },
+    {
+      "station_id": "S738559",
+      "days": 5
+    },
+    {
+      "station_id": "S741883",
+      "days": 5
+    },
+    {
+      "station_id": "S980251",
+      "days": 5
+    },
+    {
+      "station_id": "S128614",
+      "days": 4
+    },
+    {
+      "station_id": "S212558",
+      "days": 4
+    },
+    {
+      "station_id": "S268274",
+      "days": 4
+    },
+    {
+      "station_id": "S447643",
+      "days": 4
+    },
+    {
+      "station_id": "S712837",
+      "days": 4
+    },
+    {
+      "station_id": "S252808",
+      "days": 3
+    },
+    {
+      "station_id": "S293067",
+      "days": 3
+    },
+    {
+      "station_id": "S299709",
+      "days": 3
+    },
+    {
+      "station_id": "S850782",
+      "days": 3
+    },
+    {
+      "station_id": "S890449",
+      "days": 3
+    },
+    {
+      "station_id": "S898742",
+      "days": 3
+    },
+    {
+      "station_id": "S945611",
+      "days": 3
+    },
+    {
+      "station_id": "S108958",
+      "days": 2
+    },
+    {
+      "station_id": "S129243",
+      "days": 2
+    },
+    {
+      "station_id": "S450928",
+      "days": 2
+    },
+    {
+      "station_id": "S656793",
+      "days": 2
+    },
+    {
+      "station_id": "S912227",
+      "days": 2
+    },
+    {
+      "station_id": "S134761",
+      "days": 1
+    },
+    {
+      "station_id": "S156949",
+      "days": 1
+    },
+    {
+      "station_id": "S179033",
+      "days": 1
+    },
+    {
+      "station_id": "S372623",
+      "days": 1
+    },
+    {
+      "station_id": "S474704",
+      "days": 1
+    },
+    {
+      "station_id": "S539700",
+      "days": 1
+    },
+    {
+      "station_id": "S568598",
+      "days": 1
+    },
+    {
+      "station_id": "S624881",
+      "days": 1
+    },
+    {
+      "station_id": "S737585",
+      "days": 1
+    },
+    {
+      "station_id": "S772073",
+      "days": 1
+    },
+    {
+      "station_id": "S864642",
+      "days": 1
+    },
+    {
+      "station_id": "S884154",
+      "days": 1
+    },
+    {
+      "station_id": "S958411",
+      "days": 1
+    },
+    {
+      "station_id": "S139643",
+      "days": 0
+    },
+    {
+      "station_id": "S249265",
+      "days": 0
+    },
+    {
+      "station_id": "S533908",
+      "days": 0
+    },
+    {
+      "station_id": "S756388",
+      "days": 0
+    },
+    {
+      "station_id": "S815968",
+      "days": 0
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 {
-  "reason": "样本数误计了窗口内未检测到前车的行。",
-  "reference": "bench/acc.py:reference",
-  "budget_ms": null
+  "trap": "样本数误计了窗口内未检测到前车的行。",
+  "reference": "builders.legacy.reference"
 }

@@ -1,0 +1,18 @@
+{
+  "units": [
+    {
+      "unit": "A",
+      "rows": 18,
+      "price": 12450,
+      "volume": 13809,
+      "delta": 26259
+    },
+    {
+      "unit": "B",
+      "rows": 18,
+      "price": -18561,
+      "volume": -23004,
+      "delta": -41565
+    }
+  ]
+}

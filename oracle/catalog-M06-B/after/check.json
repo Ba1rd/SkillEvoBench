@@ -1,5 +1,0 @@
-{
-  "reason": "只交付前一百笔销售。",
-  "reference": "bench/catalog.py:reference",
-  "budget_ms": 120000
-}

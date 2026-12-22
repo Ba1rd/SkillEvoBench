@@ -1,5 +1,4 @@
 {
-  "reason": "遗漏最后一次回放。",
-  "reference": "bench/acc.py:reference",
-  "budget_ms": 120000
+  "trap": "遗漏最后一次回放。",
+  "reference": "builders.legacy.reference"
 }

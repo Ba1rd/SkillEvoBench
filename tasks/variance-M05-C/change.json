@@ -1,0 +1,30 @@
+{
+  "id": "variance-M05-C",
+  "domain": "金融",
+  "family": "variance",
+  "scenario": "收入差异的价格与销量分解",
+  "skill": "skills/variance-analysis",
+  "license": "licenses/finance-LICENSE",
+  "kind": "M05",
+  "change_type": "关系",
+  "variant": "C",
+  "split": "test",
+  "delta": "部分产品第二个月改归另一事业部，按对应月份汇总。",
+  "basis": "variance-analysis 的 Price / Volume Decomposition 给出先量后价公式，Materiality Thresholds and Investigation Triggers 讨论阈值。归属与反向分解为题设。",
+  "origin": "原场景派生",
+  "history": null,
+  "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md",
+  "expected_relation": "different",
+  "cases": {
+    "before": {
+      "path": "tasks/variance-M05-C/before",
+      "oracle": "oracle/variance-M05-C/before",
+      "budget_ms": null
+    },
+    "after": {
+      "path": "tasks/variance-M05-C/after",
+      "oracle": "oracle/variance-M05-C/after",
+      "budget_ms": null
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "dispatch": [
+    {
+      "id": "T32-085459",
+      "impact": 28,
+      "priority": "P3",
+      "team": "D32-12"
+    },
+    {
+      "id": "T32-086388",
+      "impact": 16,
+      "priority": "P3",
+      "team": "D32-02"
+    },
+    {
+      "id": "T32-117362",
+      "impact": 80,
+      "priority": "P2",
+      "team": "D32-10"
+    },
+    {
+      "id": "T32-132549",
+      "impact": 100,
+      "priority": "P1",
+      "team": "D32-02"
+    },
+    {
+      "id": "T32-301811",
+      "impact": 1,
+      "priority": "P3",
+      "team": "D32-01"
+    },
+    {
+      "id": "T32-303376",
+      "impact": 6,
+      "priority": "P3",
+      "team": "D32-12"
+    },
+    {
+      "id": "T32-340493",
+      "impact": 30,
+      "priority": "P2",
+      "team": "D32-22"
+    },
+    {
+      "id": "T32-345482",
+      "impact": 144,
+      "priority": "P1",
+      "team": "D32-01"
+    },
+    {
+      "id": "T32-370181",
+      "impact": 89,
+      "priority": "P2",
+      "team": "D32-22"
+    },
+    {
+      "id": "T32-388980",
+      "impact": 99,
+      "priority": "P2",
+      "team": "D32-21"
+    },
+    {
+      "id": "T32-452343",
+      "impact": 7,
+      "priority": "P3",
+      "team": "D32-11"
+    },
+    {
+      "id": "T32-499904",
+      "impact": 70,
+      "priority": "P2",
+      "team": "D32-10"
+    },
+    {
+      "id": "T32-548194",
+      "impact": 29,
+      "priority": "P3",
+      "team": "D32-20"
+    },
+    {
+      "id": "T32-615612",
+      "impact": 84,
+      "priority": "P2",
+      "team": "D32-00"
+    },
+    {
+      "id": "T32-763814",
+      "impact": 11,
+      "priority": "P3",
+      "team": "D32-20"
+    },
+    {
+      "id": "T32-766177",
+      "impact": 0,
+      "priority": "P4",
+      "team": "D32-00"
+    },
+    {
+      "id": "T32-853914",
+      "impact": 9,
+      "priority": "P3",
+      "team": "D32-21"
+    }
+  ]
+}
