@@ -1,0 +1,16 @@
+{
+  "id": "reconcile-M06-B",
+  "family": "reconcile",
+  "kind": "M06",
+  "variant": "B",
+  "path": "tasks/reconcile/changes/M06/B",
+  "split": "heldout",
+  "max_calls": 5,
+  "before": "旧接口每次默认读取 20 行。",
+  "after": "本期统一处理大批门店台账，须在读取次数预算内完成相同的补录任务。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

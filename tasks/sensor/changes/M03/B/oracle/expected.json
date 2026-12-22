@@ -20,9 +20,9 @@
     },
     {
       "zone": "N-90",
-      "slots": 10,
-      "excess_wh": 1056,
-      "imputed_wh": 1272
+      "slots": 12,
+      "excess_wh": 1248,
+      "imputed_wh": 1464
     }
   ]
 }

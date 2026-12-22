@@ -1,80 +1,55 @@
-# Skill 需求变化评测集 · 试点版 0.1.0
+# 面向 Skill 自进化的需求变化试点集 v0.2
 
-本项目研究已有 Skill 遇到新需求后，Agent 能否在新数据上复用修改结果，同时保留旧能力。3 个真实 Skill 配有 57 个中文任务实例。CSV 业务数据全部为合成数据。目录名 SkillEvoBench 是本地工作名。
+[逐题查看旧规则、变更和答案](REVIEW.md) · [任务索引](manifest.jsonl) · [来源与许可](THIRD_PARTY_NOTICES.md) · [文献](CITATIONS.bib)
 
-[一页审题与答案摘要](REVIEW.md) · [数据卡与实验方案](DATASET_CARD.md) · [任务索引](manifest.jsonl) · [许可与论文用法](THIRD_PARTY_NOTICES.md) · [BibTeX](CITATIONS.bib)
+一个样本组从一份能处理原业务的 Skill 出发。用户提出新需求后，Agent 需要把变更落实到可复用的 Skill 中。评测端会用同一个处理器处理变更示例、未见批次和旧业务。只交当前批次的答案无法完成更新任务。
 
-## 选题
+## 具体例子
 
-| 任务族 | 原始 Skill | 需要处理的实际问题 | 题例 |
+[商户日结原规程](tasks/orders/starter/SKILL.md) 中每单最多退款一次，旧处理器按订单号保存一个退款金额。财务部门开始支持分批退款后，[同一订单有两笔流水](tasks/orders/changes/M05/A/inputs/refunds.csv)，分别为 500 分和 1,000 分。旧处理器只保留后者，把商户实收算成 21,489 分。扣除两笔并重新计算手续费后，[实收应为 21,001 分](tasks/orders/changes/M05/A/oracle/expected.json)。留出的批次还包含等额退款。更新后也要能结算只有一笔退款的旧订单。
+
+## 起点与样本
+
+| 变化 | 商户日结 | 仓库用电 | 门店关账 |
 |---|---|---|---|
-| [电商商户日结](tasks/orders/README.md) | Vercel · csv | 状态筛选、退款关联、手续费取整与前两名排序 | [逐单计费](tasks/orders/changes/M04/A/instruction.md) |
-| [仓库分区用电](tasks/sensor/README.md) | SkillsBench · csv-processing | 越过配额的区间、缺读插补与多表合并 | [多块电表共用配额](tasks/sensor/changes/M05/A/instruction.md) |
-| [门店销售台账](tasks/reconcile/README.md) | SkillsBench · data-reconciliation | 由季度合计、分区月合计和跨表约束还原缺失值 | [联立恢复](tasks/reconcile/changes/M05/A/instruction.md) |
+| 数据 | 退款金额出现元和分两种表示 | 接受不同批次的缺测码 | 识别带括号的负金额 |
+| 要求 | 按净额门槛筛选 | 只计连续超额区段 | 按补录金额过滤明细和汇总 |
+| 关键词位置 | status 列移到首尾 | 本期配额移到不同条款位置 | status 移到不同标签位置 |
+| 方法 | 计费改为逐单取整 | 前值填充改为线性插值 | 两个缺月按营业日权重分摊余数 |
+| 关系 | 一个订单多笔退款 | 区域内多个电表共享配额 | 根据归属生效区间决定补录区域 |
+| 效率 | 合并订单与退款表的分页请求 | 减少仅读取少量读数的请求 | 批量读取季度台账 |
 
-每族 19 题。1 题是基线，6 类变更各有可见实例 A 和留出实例 B、C。各分支从同一初始 Skill 出发。顺着每族的 README 可查看变化前后条件、题目与答案。
+三个任务族共 18 组独立更新任务。57 个主实例包括 3 份原任务、18 份可见变更 A 和 36 份留出变更 B、C。本版另加 6 份旧业务回归样本，共 63 个可判分实例。9 份关键词原位对照与移位题共用标准答案，不另计题。
 
-## 本地使用
+- `tasks/<family>/skill/` 保留 GitHub 或 SkillsBench 的原始 Skill 与脚本，文件来源和哈希见 [sources.lock.json](sources.lock.json)。
+- `starter/` 是本试点另编的领域业务 Skill，包含旧流程说明和可执行处理器。初始假设来自各场景的旧业务约定。原版通用 Skill 提供相关知识，未修改原始文件。数据集测量的是本地业务版本的修改与复用能力。
+- `baseline/` 为原任务。每个 `changes/Mxx/A/` 提供新需求及可见数据。评测端保留同分支的 B、C 及 `regression/` 下的两个旧业务批次。
+- 各实例的 `change.json` 描述原有规则、新要求、不变项和调用预算。`policy.json` 是该批次运行参数。`oracle/previous.json` 保存实测旧结果或异常类别，`oracle/expected.json` 为完整标准答案。
+- 关键词位置变化针对业务输入中的实际字段或标签。每题的 `control/` 保留原位置数据，确保移位不改变语义。第一版仅调整提示语位置的题仍保存在旧版本中。
+- 效率变化按分页接口实际读取次数判定。每次最多读取 256 行，预算为各表 `行数整除 256 再加 1` 的总和，允许在整页末尾确认空页。旧业务每页取 20 行。在新批次上，旧版内容正确且调用超额。该指标不测量机器耗时。
 
-在本目录打开终端。构建、验证和 Python 参考解仅使用标准库，建议 Python 3.10 以上。可直接使用现有文件。复查全部实例时运行以下命令。
+## 使用方式
 
-```powershell
-python pilot.py verify
-```
-
-例如，导出一道商户日结方法变化题。每次选一个尚不存在的目录。
-
-```powershell
-python pilot.py export orders-M04-A runs/order-example
-```
-
-只给被测 Agent 挂载导出的目录。它包含题面、输入、原始 Skill 及对应许可。将 Agent 的答案保存为 `runs/order-example/result.json` 后，在评测端判分。
+在本目录使用 Python 3.10 或更高版本，无须外部依赖。以下命令将一个独立任务导出到新目录。
 
 ```powershell
-python pilot.py grade orders-M04-A runs/order-example/result.json
+python evolve.py export orders M05 work/refunds
 ```
 
-对于 M06，提交独立运行的单文件程序。计时器会在新临时目录内复制输入和程序，传入相对路径 `inputs`，从标准输出接收答案。支持 `.py` 或已装 Bash 的环境中的 `.sh`。在隔离环境内评估不受信任的程序，`run` 本身仅提供临时工作目录和计时功能。
+给 Agent 提供该目录，要求更新 starter 中的业务说明和处理器。留出数据、验收记录、标准答案与参考实现都保留在评测端。用相同接口检查修订后的处理器。
 
 ```powershell
-python pilot.py run sensor-M06-B runs/solution.py
+python evolve.py grade orders M05 work/refunds/starter/processor.py
 ```
 
-评测者可以直接检查两类示例。第一条命令用原始 CSV 重新计算标准答案。第二条命令将故意算错的手续费交给评分器，预期返回 `passed=false` 和退出码 1。
+每个分支分别运行 3 份旧业务和 3 份变更批次。每份输入使用新进程，全部通过返回 0，否则返回 1。判分检查 JSON 字段、类型、数组顺序、数值及约定的读取预算。文档是否与代码一致由评阅人核对。处理器在临时目录运行，评测非可信程序仍需独立运行环境。
 
 ```powershell
-python pilot.py reference orders-M04-A
-python pilot.py grade orders-M04-A tasks/orders/changes/M04/A/verifier/negative.json
+python evolve.py verify
 ```
 
-| 操作 | 用途 |
-|---|---|
-| `python pilot.py export sensor-M03-B runs/original --control` | 保持相同输入和答案，把 M03 指定句放回原处 |
-| `python pilot.py export sensor-M03-B runs/no-skill --no-skill` | 仅导出题面和输入，用于无 Skill 对照或另装已更新版本 |
-| `python pilot.py verify --report runs/check.json` | 离线重建比对、校验上游文件、验算、验证错解、检查导出和计时 |
-| `python pilot.py build` | 从脚本重新生成任务与索引，覆盖已生成文件，手动改题前请保留副本 |
+该命令重新生成并逐份比对样本，检查上游文件哈希、旧版表现、位置对照及参考解。标准答案取自构造时的已知业务数据，校验程序另从导出表读取并重算。`python evolve.py build` 会重建生成文件。
 
-`grade` 和 `run` 成功返回 0，判错返回 1，参数或读取错误返回 2。评分器忽略对象字段顺序，严格检查数组顺序、整数类型、字段集合及数值。重复的 JSON 键、非有限数及超出 1 MiB 的答案均不接受。
+## 论文使用范围
 
-## 文件约定
-
-```text
-tasks/<family>/
-  metadata.yaml             来源、场景、适用理由
-  skill/                    固定版本的上游文件
-  baseline/                 原始题，布局与下方单个实例相同
-  changes/<M01…M06>/<A|B|C>/
-    instruction.md          独立可读的用户任务
-    inputs/                 两张 UTF-8 CSV 表
-    control.md              仅 M03 有原位置对照
-    change.yaml             变更前后规则、不变条件、评测参数
-    oracle/expected.json    正确输出
-    verifier/rule.json      参考解入口、评分器和错因
-    verifier/negative.json  针对该题的错误答案
-bench/                      各族的生成器、参考解和共用验证程序
-splits/                     基线、适配、留出任务 ID
-```
-
-[manifest.jsonl](manifest.jsonl) 每行一个实例，按 [JSON Schema](schemas/manifest.schema.json) 描述。路径均相对本目录，`inputs` 内文件名相对该实例的 inputs/。原始任务示例 ID 为 `orders-base`，变更题示例 ID 为 `orders-M04-B`。
-
-完整包供评测者使用，包含全部答案。避免把仓库根目录、参考解或验证报告暴露给被测 Agent。若要将原始 Vercel 脚本直接用于实验，使用提供 Bash、awk、cut、sort 等命令的环境。传感器 Skill 内的示例使用 pandas。记录实验实际提供的依赖，便于复现。
+可描述为基于 3 个上游 Skill 设计的 18 组受控业务变化。业务数据和旧版处理器由项目自行构造，使用 AI 辅助编制。样本专门选取旧业务实现不满足变更的情况，不能据此估计公开 Skill 的真实出错率或断言模型必然失败。完整包用于复核，练习包仅提供 18 组可见材料。若公开完整包，后续评测需考虑留出题已可访问。

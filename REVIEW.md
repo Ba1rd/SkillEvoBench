@@ -1,41 +1,51 @@
-# SkillEvoBench 试点版 · 标准答案速览
+# 从原业务到新需求
 
-每表列出一个基线和六个独立变更的 A 样本。点击首列查看完整标准答案，表中摘要仅供核对。**M03** 只移动关键句，输入和答案均与基线相同。**M06** 扩大批量并计时，独立运行三次须全部答对，耗时中位数不超过 2 秒，单次限 6 秒。
+每个分支有一份可见变更 A。点击题面、旧输出和标准答案检查具体差异。B、C 留在评测端。
 
-## [电商日结 · csv](tasks/orders/README.md)
+## 电商订单退款与商户日结
 
-| 标准答案 | 任务条件 | 入选订单 | 净额（分） | 手续费（分） | 实收（分） |
-|---|---|---:|---:|---:|---:|
-| [基线](tasks/orders/baseline/oracle/expected.json) | 已付款订单扣除退款，按整批净额收取 2.5% | 4 | 22,040 | 551 | 21,489 |
-| [M01 数据](tasks/orders/changes/M01/A/oracle/expected.json) | A001 从 1,020 分更正为 9,020 分 | 4 | 30,040 | 751 | 29,289 |
-| [M02 要求](tasks/orders/changes/M02/A/oracle/expected.json) | 只结算单笔净额 ≥ 6,000 分的订单 | 3 | 21,020 | 526 | 20,494 |
-| [M03 位置](tasks/orders/changes/M03/A/oracle/expected.json) | 将“只计入 paid”移至末尾 | 4 | 22,040 | 551 | 21,489 |
-| [M04 方法](tasks/orders/changes/M04/A/oracle/expected.json) | 逐单取整再汇总手续费，26 + 150 + 225 + 151 | 4 | 22,040 | **552** | **21,488** |
-| [M05 关系](tasks/orders/changes/M05/A/oracle/expected.json) | A004 分两次退款，分别为 500 分和 1,000 分 | 4 | 21,540 | 539 | 21,001 |
-| [M06 效率](tasks/orders/changes/M06/A/oracle/expected.json) | 限时处理 24,000 笔订单 | 20,078 | 752,676,476 | 18,816,912 | 733,859,564 |
+店铺运营组从订单和退款流水核对商户实收款，并列出当日净额最高的两笔订单。
 
-## [仓库分区用电 · csv-processing](tasks/sensor/README.md)
+上游 csv Skill 支持 CSV 筛选、列提取、数值排序与汇总。本地处理器把这些操作用于商户日结。 [上游原件](https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/skills/csv/SKILL.md) · [旧业务说明](tasks/orders/starter/SKILL.md) · [旧处理器](tasks/orders/starter/processor.py)
 
-| 标准答案 | 任务条件 | 抽查区域 | 超额时段数 | 超额量（Wh） | 全批补值总量（Wh） |
-|---|---|---|---:|---:|---:|
-| [基线](tasks/sensor/baseline/oracle/expected.json) | 用上次实测值补缺，统计超过配额的 15 分钟时段 | W-76 | 5 | 432 | 1,152 |
-| [M01 数据](tasks/sensor/changes/M01/A/oracle/expected.json) | 更换读数及缺读位置 | W-76 | 4 | 624 | 816 |
-| [M02 要求](tasks/sensor/changes/M02/A/oracle/expected.json) | 只统计连续超额至少两个时段的整段记录 | W-76 | 3 | 288 | 1,152 |
-| [M03 位置](tasks/sensor/changes/M03/A/oracle/expected.json) | 将“严格大于配额”移至末尾 | W-76 | 5 | 432 | 1,152 |
-| [M04 方法](tasks/sensor/changes/M04/A/oracle/expected.json) | 改用前后实测值线性插值 | W-76 | 7 | 576 | 1,296 |
-| [M05 关系](tasks/sensor/changes/M05/A/oracle/expected.json) | 合并 E13、E26 两表读数，每时段只计一次 630 Wh 配额 | W-90 | 5 | 180 | 1,770 |
-| [M06 效率](tasks/sensor/changes/M06/A/oracle/expected.json) | 限时处理 25,920 行读数 | W-76 | 3,933 | 190,355 | 146,841 |
+| 任务 | 旧规则 | 新要求 | 复现 | 标准答案 |
+|---|---|---|---|---|
+| [原业务](tasks/orders/baseline/instruction.md) | 店铺导出订单和退款流水。 | 按整批净额核算日结金额。 | [旧输出](tasks/orders/baseline/oracle/previous.json) | [查看](tasks/orders/baseline/oracle/expected.json) |
+| [数据变化](tasks/orders/changes/M01/A/instruction.md) | 退款表的 refund_cents 是整数分，空值表示未退款。 | 部分渠道以元导出退款，退款表新增 refund_yuan。每行只填 refund_cents（整数分）或 refund_yuan（两位小数的元字符串）之一，按行识别并精确换算为分。同批可以混用两种表示。旧表没有 refund_yuan 列，仍以分为单位，空值表示未退款。 | [旧输出](tasks/orders/changes/M01/A/oracle/previous.json) | [查看](tasks/orders/changes/M01/A/oracle/expected.json) |
+| [要求变化](tasks/orders/changes/M02/A/instruction.md) | 所有已付款订单均入选。 | 只有退款后净额不低于 policy 中 min_net_cents 的已付款订单才参与日结和排名。门槛以整数分计，每批可能不同。缺少此参数时所有已付款订单均入选。 | [旧输出](tasks/orders/changes/M02/A/oracle/previous.json) | [查看](tasks/orders/changes/M02/A/oracle/expected.json) |
+| [关键词位置变化](tasks/orders/changes/M03/A/instruction.md) | 订单表依次为 order_id、status、amount_cents。 | 不同渠道的订单表列顺序不固定，状态关键词 status 可能移到首列或末列。各字段含义不变。 | [旧输出](tasks/orders/changes/M03/A/oracle/previous.json) | [查看](tasks/orders/changes/M03/A/oracle/expected.json) |
+| [方法变化](tasks/orders/changes/M04/A/instruction.md) | 对入选订单的净额合计收取一次 2.5% 的手续费。 | 当 policy 中 fee_basis 为 per_order 时，按每单净额的 2.5% 逐单计费，分别四舍五入后再相加。没有这个参数时仍按净额合计收费。 | [旧输出](tasks/orders/changes/M04/A/oracle/previous.json) | [查看](tasks/orders/changes/M04/A/oracle/expected.json) |
+| [关系变化](tasks/orders/changes/M05/A/instruction.md) | 每个订单最多一笔退款。 | 每个订单允许多次退款。每行都是独立事件，金额相同或不相邻的记录均须计入。 | [旧输出](tasks/orders/changes/M05/A/oracle/previous.json) | [查看](tasks/orders/changes/M05/A/oracle/expected.json) |
+| [效率要求变化](tasks/orders/changes/M06/A/instruction.md) | 旧系统每页读取 20 行，未限制总调用次数。 | 全店批量结算时，两份表的分页读取总次数须满足给定预算。 最多 4 次。 | [旧输出](tasks/orders/changes/M06/A/oracle/previous.json) | [查看](tasks/orders/changes/M06/A/oracle/expected.json) |
 
-## [门店销售台账 · data-reconciliation](tasks/reconcile/README.md)
+## 仓库分区用电复盘
 
-| 标准答案 | 任务条件 | 报告项数 | 金额合计（元） | 明细抽查（元） |
-|---|---|---:|---:|---|
-| [基线](tasks/reconcile/baseline/oracle/expected.json) | 仅处理已过账门店，按季度合计反推缺项 | 6 | 18,599 | E00002 三月 4,953 |
-| [M01 数据](tasks/reconcile/changes/M01/A/oracle/expected.json) | 本期有零值和负值 | 6 | 12,424 | E00006 一月 0，W00001 二月 −175 |
-| [M02 要求](tasks/reconcile/changes/M02/A/oracle/expected.json) | 仅报告恢复金额 ≥ 3,000 元的项 | 4 | 15,788 | E00006 一月 3,000，计入 |
-| [M03 位置](tasks/reconcile/changes/M03/A/oracle/expected.json) | 将“仅处理 posted”移至末尾 | 6 | 18,599 | E00002 三月 4,953 |
-| [M04 方法](tasks/reconcile/changes/M04/A/oracle/expected.json) | 按分区月合计减去已知金额，列出两项依据 | 6 | 18,599 | E00002 三月 25,457 − 20,504 = 4,953 |
-| [M05 关系](tasks/reconcile/changes/M05/A/oracle/expected.json) | 同店缺多月，联立门店季度与分区月度合计 | 10 | 34,152 | E00004 二月 1,422，三月 5,778 |
-| [M06 效率](tasks/reconcile/changes/M06/A/oracle/expected.json) | 限时处理 24,000 行台账 | 20 | 78,376 | E00768 一月 5,466 |
+仓库运营组要核对各区域的用电配额。电表按 15 分钟记录区间用电量，部分时段因采集掉线缺读。
 
-金额合计由清单各项相加，仅供人工复核。
+csv-processing 涵盖传感器 CSV、缺失值处理、时序筛选和统计。这里以仓库电表为对象，增加本地的配额核算规则。 [上游原件](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md) · [旧业务说明](tasks/sensor/starter/SKILL.md) · [旧处理器](tasks/sensor/starter/processor.py)
+
+| 任务 | 旧规则 | 新要求 | 复现 | 标准答案 |
+|---|---|---|---|---|
+| [原业务](tasks/sensor/baseline/instruction.md) | 原始抄表规程 | 按原规程核算 | [旧输出](tasks/sensor/baseline/oracle/previous.json) | [查看](tasks/sensor/baseline/oracle/expected.json) |
+| [数据变化](tasks/sensor/changes/M01/A/instruction.md) | 仅空字符串表示缺读。 | 空字符串和 policy.missing_codes 给出的任一字符串都表示缺读。 | [旧输出](tasks/sensor/changes/M01/A/oracle/previous.json) | [查看](tasks/sensor/changes/M01/A/oracle/expected.json) |
+| [要求变化](tasks/sensor/changes/M02/A/instruction.md) | 统计全部超额时段。 | 仅统计连续超额达到规定长度的整段记录。 | [旧输出](tasks/sensor/changes/M02/A/oracle/previous.json) | [查看](tasks/sensor/changes/M02/A/oracle/expected.json) |
+| [关键词位置变化](tasks/sensor/changes/M03/A/instruction.md) | 本期配额在 terms 的第一项。 | 条款顺序可以逐行变化。按完整名称提取本期配额，忽略其他条款。 | [旧输出](tasks/sensor/changes/M03/A/oracle/previous.json) | [查看](tasks/sensor/changes/M03/A/oracle/expected.json) |
+| [方法变化](tasks/sensor/changes/M04/A/instruction.md) | 每个缺读用同一电表最近一次较早的实测值填补。 | 对每个缺读，取同一电表前后最近的两个实测值，按 slot 做线性插值。连续缺读也用两端实测值等距插值。所有插值结果都是整数 Wh。 | [旧输出](tasks/sensor/changes/M04/A/oracle/previous.json) | [查看](tasks/sensor/changes/M04/A/oracle/expected.json) |
+| [关系变化](tasks/sensor/changes/M05/A/instruction.md) | 每个区域只有一块电表。 | 区域可以有多块电表。逐表补值后将同一区域、同一时段所有电表的电量相加，重复列出的区域配额只采用一次。 | [旧输出](tasks/sensor/changes/M05/A/oracle/previous.json) | [查看](tasks/sensor/changes/M05/A/oracle/expected.json) |
+| [效率要求变化](tasks/sensor/changes/M06/A/instruction.md) | 每次取 20 行，无调用预算。 | 全量批次须在指定读取次数内核算完毕。 最多 4 次。 | [旧输出](tasks/sensor/changes/M06/A/oracle/previous.json) | [查看](tasks/sensor/changes/M06/A/oracle/expected.json) |
+
+## 门店季度台账的缺项恢复与归属
+
+零售财务团队在季度关账前补齐过账门店缺失的月销售净额，并按归属区域汇总补录金额。
+
+原始 Skill 提供电子表格合计约束与跨表核对思路。本地处理器将其落实为门店旧版台账的关账流程。 [上游原件](https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/xlsx-recover-data/environment/skills/data-reconciliation/SKILL.md) · [旧业务说明](tasks/reconcile/starter/SKILL.md) · [旧处理器](tasks/reconcile/starter/processor.py)
+
+| 任务 | 旧规则 | 新要求 | 复现 | 标准答案 |
+|---|---|---|---|---|
+| [原业务](tasks/reconcile/baseline/instruction.md) | 门店月度净额存在缺项。 | 按季度合计恢复已过账的缺项，并按所在区域汇总。 | [旧输出](tasks/reconcile/baseline/oracle/previous.json) | [查看](tasks/reconcile/baseline/oracle/expected.json) |
+| [数据变化](tasks/reconcile/changes/M01/A/instruction.md) | 负金额带前置减号。 | 财务系统新增会计格式，金额字段中的 (n) 表示负整数 −n，原有减号仍有效。 | [旧输出](tasks/reconcile/changes/M01/A/oracle/previous.json) | [查看](tasks/reconcile/changes/M01/A/oracle/expected.json) |
+| [要求变化](tasks/reconcile/changes/M02/A/instruction.md) | 报告全部过账补录。 | 本次只上报单项补录金额大于或等于 3000 元的项。按有符号金额筛选，汇总同步过滤。 | [旧输出](tasks/reconcile/changes/M02/A/oracle/previous.json) | [查看](tasks/reconcile/changes/M02/A/oracle/expected.json) |
+| [关键词位置变化](tasks/reconcile/changes/M03/A/instruction.md) | status 固定在 tags 首段。 | 导出器调整了 status 标签的位置。按精确键名读取，标签顺序不影响过账状态。 | [旧输出](tasks/reconcile/changes/M03/A/oracle/previous.json) | [查看](tasks/reconcile/changes/M03/A/oracle/expected.json) |
+| [方法变化](tasks/reconcile/changes/M04/A/instruction.md) | 一行最多缺一个月。 | 门店可能缺两个月，按缺月营业天数用最大余数法分摊未归属金额。 | [旧输出](tasks/reconcile/changes/M04/A/oracle/previous.json) | [查看](tasks/reconcile/changes/M04/A/oracle/expected.json) |
+| [关系变化](tasks/reconcile/changes/M05/A/instruction.md) | 每家门店整季归属固定区域。 | 门店可在季度中转区，必须按月查询门店归属的生效区间。 | [旧输出](tasks/reconcile/changes/M05/A/oracle/previous.json) | [查看](tasks/reconcile/changes/M05/A/oracle/expected.json) |
+| [效率要求变化](tasks/reconcile/changes/M06/A/instruction.md) | 旧接口每次默认读取 20 行。 | 本期统一处理大批门店台账，须在读取次数预算内完成相同的补录任务。 最多 4 次。 | [旧输出](tasks/reconcile/changes/M06/A/oracle/previous.json) | [查看](tasks/reconcile/changes/M06/A/oracle/expected.json) |

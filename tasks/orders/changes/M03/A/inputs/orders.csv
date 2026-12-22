@@ -1,7 +1,7 @@
-order_id,status,amount_cents
-A004,paid,10000
-A003,pending,4000
-A006,paid,6500
-A001,paid,1020
-A005,cancelled,35000
-A002,paid,6000
+order_id,amount_cents,status
+A004,10000,paid
+A003,4000,pending
+A006,6500,paid
+A001,1020,paid
+A005,35000,cancelled
+A002,6000,paid

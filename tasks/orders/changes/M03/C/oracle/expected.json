@@ -1,8 +1,8 @@
 {
   "order_count": 6,
-  "net_cents": 20962,
-  "fee_cents": 524,
-  "payout_cents": 20438,
+  "net_cents": 20480,
+  "fee_cents": 512,
+  "payout_cents": 19968,
   "top_ids": [
     "C033",
     "C022"

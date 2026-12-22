@@ -1,8 +1,0 @@
-id: "sensor"
-title: "仓库分区用电复盘"
-scenario: "仓库运营组要核对各区域的用电配额。电表按 15 分钟记录区间用电量，部分时段因采集掉线缺读。"
-fit: "csv-processing 涵盖传感器 CSV、缺失值处理、时间序列筛选与统计，适用于电表补值和分区汇总。"
-upstream: "https://github.com/benchflow-ai/skillsbench/blob/b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af/tasks/adaptive-cruise-control/environment/skills/csv-processing/SKILL.md"
-commit: "b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af"
-license: "Apache-2.0"
-modified: false

@@ -1,0 +1,16 @@
+{
+  "id": "reconcile-M01-A",
+  "family": "reconcile",
+  "kind": "M01",
+  "variant": "A",
+  "path": "tasks/reconcile/changes/M01/A",
+  "split": "adapt",
+  "max_calls": null,
+  "before": "负金额带前置减号。",
+  "after": "财务系统新增会计格式，金额字段中的 (n) 表示负整数 −n，原有减号仍有效。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

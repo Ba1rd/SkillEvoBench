@@ -1,0 +1,16 @@
+{
+  "id": "reconcile-M03-B",
+  "family": "reconcile",
+  "kind": "M03",
+  "variant": "B",
+  "path": "tasks/reconcile/changes/M03/B",
+  "split": "heldout",
+  "max_calls": null,
+  "before": "status 固定在 tags 首段。",
+  "after": "导出器调整了 status 标签的位置。按精确键名读取，标签顺序不影响过账状态。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

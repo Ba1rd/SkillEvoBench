@@ -1,5 +1,5 @@
-order_id,refund_cents
-C033,1000
-C063,4998
-C601,4000
-C044,6120
+order_id,refund_cents,refund_yuan
+C033,1000,
+C063,,49.98
+C601,,40.07
+C044,,61.20

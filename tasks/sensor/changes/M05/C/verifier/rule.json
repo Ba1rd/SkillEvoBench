@@ -1,6 +1,0 @@
-{
-  "reference": "bench/sensor.py:solve",
-  "test": "bench/grading.py:grade",
-  "negative": "negative.json",
-  "defect": "每个区域仅提取台账中的第一块电表"
-}

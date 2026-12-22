@@ -1,5 +1,5 @@
-order_id,refund_cents
-B017,300
-B011,950
-B015,5000
-B002,8900
+order_id,refund_cents,refund_yuan
+B017,300,
+B011,,9.50
+B015,,50.07
+B002,8900,

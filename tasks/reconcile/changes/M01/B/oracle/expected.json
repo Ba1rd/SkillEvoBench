@@ -1,49 +1,88 @@
 {
   "repairs": [
     {
-      "store": "N00001",
+      "store": "S0001",
+      "month": "mar",
+      "region": "西区",
+      "amount": 4150
+    },
+    {
+      "store": "S0002",
       "month": "feb",
+      "region": "东区",
+      "amount": 640
+    },
+    {
+      "store": "S0005",
+      "month": "feb",
+      "region": "西区",
+      "amount": 2556
+    },
+    {
+      "store": "S0006",
+      "month": "jan",
+      "region": "东区",
+      "amount": 1965
+    },
+    {
+      "store": "S0007",
+      "month": "mar",
+      "region": "北区",
       "amount": 0
     },
     {
-      "store": "N00003",
-      "month": "jan",
-      "amount": 4983
-    },
-    {
-      "store": "N00006",
-      "month": "mar",
-      "amount": 1305
-    },
-    {
-      "store": "S00002",
-      "month": "mar",
-      "amount": -184
-    },
-    {
-      "store": "S00004",
+      "store": "S0008",
       "month": "feb",
-      "amount": 4969
+      "region": "南区",
+      "amount": -17098
     },
     {
-      "store": "S00007",
+      "store": "S0009",
       "month": "jan",
-      "amount": 1545
+      "region": "西区",
+      "amount": 4150
     },
     {
-      "store": "W00001",
-      "month": "feb",
-      "amount": 1470
-    },
-    {
-      "store": "W00003",
-      "month": "jan",
-      "amount": -359
-    },
-    {
-      "store": "W00005",
+      "store": "S0010",
       "month": "mar",
-      "amount": 4988
+      "region": "东区",
+      "amount": 5240
+    },
+    {
+      "store": "S0013",
+      "month": "mar",
+      "region": "西区",
+      "amount": 4149
+    },
+    {
+      "store": "S0014",
+      "month": "feb",
+      "region": "东区",
+      "amount": 4151
+    },
+    {
+      "store": "S0015",
+      "month": "jan",
+      "region": "北区",
+      "amount": 0
+    },
+    {
+      "store": "S0016",
+      "month": "mar",
+      "region": "南区",
+      "amount": -15830
+    },
+    {
+      "store": "S0017",
+      "month": "feb",
+      "region": "西区",
+      "amount": 4150
     }
-  ]
+  ],
+  "by_region": {
+    "东区": 11996,
+    "西区": 19155,
+    "南区": -32928,
+    "北区": 0
+  }
 }

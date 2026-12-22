@@ -2,27 +2,27 @@
   "zones": [
     {
       "zone": "N-69",
-      "slots": 4243,
-      "excess_wh": 204222,
-      "imputed_wh": 205105
+      "slots": 167,
+      "excess_wh": 8317,
+      "imputed_wh": 6880
     },
     {
       "zone": "N-76",
-      "slots": 4250,
-      "excess_wh": 207274,
-      "imputed_wh": 192145
+      "slots": 180,
+      "excess_wh": 8864,
+      "imputed_wh": 10108
     },
     {
       "zone": "N-83",
-      "slots": 4200,
-      "excess_wh": 204382,
-      "imputed_wh": 179464
+      "slots": 172,
+      "excess_wh": 8899,
+      "imputed_wh": 6521
     },
     {
       "zone": "N-90",
-      "slots": 4240,
-      "excess_wh": 205184,
-      "imputed_wh": 169920
+      "slots": 197,
+      "excess_wh": 10011,
+      "imputed_wh": 9845
     }
   ]
 }

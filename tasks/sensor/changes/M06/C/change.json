@@ -1,0 +1,17 @@
+{
+  "id": "sensor-M06-C",
+  "family": "sensor",
+  "kind": "M06",
+  "variant": "C",
+  "path": "tasks/sensor/changes/M06/C",
+  "split": "heldout",
+  "max_calls": 13,
+  "before": "每次取 20 行，无调用预算。",
+  "after": "全量批次须在指定读取次数内核算完毕。",
+  "invariants": [
+    "15 分钟区间电量（Wh）",
+    "区域总电量严格大于本期配额才算超额",
+    "逐表补值后按区域及时段汇总",
+    "全部区域按编号升序输出"
+  ]
+}

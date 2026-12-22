@@ -8,21 +8,21 @@
     },
     {
       "zone": "N-76",
-      "slots": 4,
-      "excess_wh": 108,
+      "slots": 0,
+      "excess_wh": 0,
       "imputed_wh": 2400
     },
     {
       "zone": "N-83",
-      "slots": 6,
-      "excess_wh": 768,
-      "imputed_wh": 1368
+      "slots": 4,
+      "excess_wh": 528,
+      "imputed_wh": 1560
     },
     {
       "zone": "N-90",
       "slots": 4,
-      "excess_wh": 384,
-      "imputed_wh": 1104
+      "excess_wh": 264,
+      "imputed_wh": 1200
     }
   ]
 }

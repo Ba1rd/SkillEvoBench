@@ -1,0 +1,16 @@
+{
+  "id": "orders-M03-B",
+  "family": "orders",
+  "kind": "M03",
+  "variant": "B",
+  "path": "tasks/orders/changes/M03/B",
+  "split": "heldout",
+  "max_calls": null,
+  "before": "订单表依次为 order_id、status、amount_cents。",
+  "after": "不同渠道的订单表列顺序不固定，状态关键词 status 可能移到首列或末列。各字段含义不变。",
+  "invariants": [
+    "只处理 status 为 paid 的订单。全额退款仍保留已付款状态。",
+    "每单净额为订单金额减去该单全部退款，未发生退款按零退款计算。",
+    "按净额降序、同额按订单号字符串升序取前两笔，不足两笔全部列出。"
+  ]
+}

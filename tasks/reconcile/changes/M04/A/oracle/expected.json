@@ -1,46 +1,248 @@
 {
   "repairs": [
     {
-      "store": "E00002",
-      "month": "mar",
-      "amount": 4953,
-      "region_total": 25457,
-      "known_sum": 20504
-    },
-    {
-      "store": "E00004",
-      "month": "feb",
-      "amount": 1422,
-      "region_total": 15014,
-      "known_sum": 13592
-    },
-    {
-      "store": "E00006",
+      "store": "E0001",
       "month": "jan",
-      "amount": 3000,
-      "region_total": 11731,
-      "known_sum": 8731
+      "region": "北区",
+      "amount": 4128
     },
     {
-      "store": "W00001",
-      "month": "feb",
-      "amount": 3000,
-      "region_total": 16721,
-      "known_sum": 13721
-    },
-    {
-      "store": "W00003",
-      "month": "jan",
-      "amount": 4835,
-      "region_total": 16509,
-      "known_sum": 11674
-    },
-    {
-      "store": "W00005",
+      "store": "E0001",
       "month": "mar",
-      "amount": 1389,
-      "region_total": 14420,
-      "known_sum": 13031
+      "region": "北区",
+      "amount": 6192
+    },
+    {
+      "store": "E0002",
+      "month": "feb",
+      "region": "南区",
+      "amount": 2253
+    },
+    {
+      "store": "E0002",
+      "month": "mar",
+      "region": "南区",
+      "amount": 1220
+    },
+    {
+      "store": "E0003",
+      "month": "jan",
+      "region": "西区",
+      "amount": 1275
+    },
+    {
+      "store": "E0003",
+      "month": "feb",
+      "region": "西区",
+      "amount": 1956
+    },
+    {
+      "store": "E0004",
+      "month": "jan",
+      "region": "东区",
+      "amount": 1646
+    },
+    {
+      "store": "E0004",
+      "month": "mar",
+      "region": "东区",
+      "amount": 1645
+    },
+    {
+      "store": "E0005",
+      "month": "feb",
+      "region": "北区",
+      "amount": 6554
+    },
+    {
+      "store": "E0008",
+      "month": "feb",
+      "region": "东区",
+      "amount": 2999
+    },
+    {
+      "store": "E0009",
+      "month": "jan",
+      "region": "北区",
+      "amount": 5152
+    },
+    {
+      "store": "E0009",
+      "month": "feb",
+      "region": "北区",
+      "amount": 7728
+    },
+    {
+      "store": "E0010",
+      "month": "jan",
+      "region": "南区",
+      "amount": 2209
+    },
+    {
+      "store": "E0010",
+      "month": "mar",
+      "region": "南区",
+      "amount": 1196
+    },
+    {
+      "store": "E0011",
+      "month": "feb",
+      "region": "西区",
+      "amount": 1260
+    },
+    {
+      "store": "E0011",
+      "month": "mar",
+      "region": "西区",
+      "amount": 1933
+    },
+    {
+      "store": "E0012",
+      "month": "jan",
+      "region": "东区",
+      "amount": 1538
+    },
+    {
+      "store": "E0012",
+      "month": "feb",
+      "region": "东区",
+      "amount": 1537
+    }
+  ],
+  "by_region": {
+    "东区": 9365,
+    "西区": 6424,
+    "南区": 6878,
+    "北区": 29754
+  },
+  "allocation_steps": [
+    {
+      "store": "E0001",
+      "month": "jan",
+      "floor": 4128,
+      "remainder": 0,
+      "divisor": 40,
+      "extra": 0
+    },
+    {
+      "store": "E0001",
+      "month": "mar",
+      "floor": 6192,
+      "remainder": 0,
+      "divisor": 40,
+      "extra": 0
+    },
+    {
+      "store": "E0002",
+      "month": "feb",
+      "floor": 2252,
+      "remainder": 28,
+      "divisor": 37,
+      "extra": 1
+    },
+    {
+      "store": "E0002",
+      "month": "mar",
+      "floor": 1220,
+      "remainder": 9,
+      "divisor": 37,
+      "extra": 0
+    },
+    {
+      "store": "E0003",
+      "month": "jan",
+      "floor": 1275,
+      "remainder": 15,
+      "divisor": 38,
+      "extra": 0
+    },
+    {
+      "store": "E0003",
+      "month": "feb",
+      "floor": 1955,
+      "remainder": 23,
+      "divisor": 38,
+      "extra": 1
+    },
+    {
+      "store": "E0004",
+      "month": "jan",
+      "floor": 1645,
+      "remainder": 20,
+      "divisor": 40,
+      "extra": 1
+    },
+    {
+      "store": "E0004",
+      "month": "mar",
+      "floor": 1645,
+      "remainder": 20,
+      "divisor": 40,
+      "extra": 0
+    },
+    {
+      "store": "E0009",
+      "month": "jan",
+      "floor": 5152,
+      "remainder": 0,
+      "divisor": 40,
+      "extra": 0
+    },
+    {
+      "store": "E0009",
+      "month": "feb",
+      "floor": 7728,
+      "remainder": 0,
+      "divisor": 40,
+      "extra": 0
+    },
+    {
+      "store": "E0010",
+      "month": "jan",
+      "floor": 2208,
+      "remainder": 24,
+      "divisor": 37,
+      "extra": 1
+    },
+    {
+      "store": "E0010",
+      "month": "mar",
+      "floor": 1196,
+      "remainder": 13,
+      "divisor": 37,
+      "extra": 0
+    },
+    {
+      "store": "E0011",
+      "month": "feb",
+      "floor": 1260,
+      "remainder": 15,
+      "divisor": 38,
+      "extra": 0
+    },
+    {
+      "store": "E0011",
+      "month": "mar",
+      "floor": 1932,
+      "remainder": 23,
+      "divisor": 38,
+      "extra": 1
+    },
+    {
+      "store": "E0012",
+      "month": "jan",
+      "floor": 1537,
+      "remainder": 20,
+      "divisor": 40,
+      "extra": 1
+    },
+    {
+      "store": "E0012",
+      "month": "feb",
+      "floor": 1537,
+      "remainder": 20,
+      "divisor": 40,
+      "extra": 0
     }
   ]
 }

@@ -2,15 +2,15 @@
   "zones": [
     {
       "zone": "H-83",
-      "slots": 16,
-      "excess_wh": 1668,
-      "imputed_wh": 7074
+      "slots": 18,
+      "excess_wh": 1740,
+      "imputed_wh": 7218
     },
     {
       "zone": "H-90",
-      "slots": 21,
-      "excess_wh": 2208,
-      "imputed_wh": 9984
+      "slots": 24,
+      "excess_wh": 2664,
+      "imputed_wh": 10368
     }
   ]
 }

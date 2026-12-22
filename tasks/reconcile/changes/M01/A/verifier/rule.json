@@ -1,6 +1,0 @@
-{
-  "reference": "bench/reconcile.py:solve",
-  "test": "bench/grading.py:grade",
-  "negative": "negative.json",
-  "defect": "将已恢复的零值作为空值丢弃。"
-}

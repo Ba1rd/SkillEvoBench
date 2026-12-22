@@ -1,17 +1,18 @@
-# 门店销售台账缺项恢复
+# 门店季度台账的缺项恢复与归属
 
-在 inputs/ 下读取 UTF-8 CSV，提交一个 UTF-8 JSON 对象，最多 1 MiB。键的顺序不限，数组顺序按题意，整数须用 JSON 整数。
+零售财务团队在季度关账前补齐过账门店缺失的月销售净额，并按归属区域汇总补录金额。
 
-财务部在季度关账时发现电子表格导出的月销售净额有缺项。请恢复缺项，生成复核清单。
+ledger.csv 每行对应唯一门店 store。tags 是用 | 分隔的键值标签，status 位置不固定。只处理 status=posted，忽略 status=draft。jan、feb、mar 分别是前三个月的销售净额，quarter 是三个月的完整合计。金额为整数元，空字段代表缺项，0 是有效值。按该行的 region 归属门店。
 
-ledger.csv 每行对应唯一门店 store，所属分区为 region。jan、feb、mar 是前三个月的净额，quarter 是这三项之和。金额均为整数元，可以为负。只有月净额的空字段表示缺失，数字 0 是有效值。
+导出器调整了 status 标签的位置。按精确键名读取，标签顺序不影响过账状态。
 
-controls.csv 给出每个 region 各月已过账门店的完整合计，不含草稿。两表的已知数字均准确。
+用 quarter 减去所有非空月份净额得到待补差额。每行最多缺一个月，直接按差额补录。报告所有符合过账条件的缺项，保留零值和负数。
 
-每家门店最多缺一个月，请依据该行的季度合计减去其余两个月的净额反推。
+输出 JSON 对象。repairs 数组每项包含 store（门店编号字符串）、month（jan、feb 或 mar）、region（区域字符串）和 amount（补录整数金额）。按 store 字典序升序，同店按时间先后排列。by_region 对象以区域名为键，值为 repairs 中该区域的金额之和，仅含有补录项的区域。不添加其他字段。
 
-复核清单须报告全部符合范围的空字段，每项恰好一次。
+本批业务参数见 policy.json。
 
-输出 JSON 对象，仅含数组 `repairs`。每项仅含 `store`（门店编号字符串）、`month`（jan、feb 或 mar）和 `amount`（恢复的整数金额）。按 store 字典序升序，同店按 jan、feb、mar 的时间顺序排列。
+处理器入口为 Python 函数 solve(read, policy)，返回题目指定的 JSON 对象。policy 是本批业务参数字典，旧批次传入空字典。
+通过 read(filename, offset, limit) 分页读取 CSV。文件名包含 .csv，offset 从 0 起，不含表头。一次可取 1 到 256 行，返回按原列序排列的字典列表，值均为字符串。返回行数小于 limit 即为末页。每次调用都计数，包括空页。
 
-仅处理 status 为 posted 的门店，完全排除 draft 草稿。
+在提供的业务 Skill 上修改 processor.py，同步更新 SKILL.md 中的适用条件。保留旧批次的处理能力。同一份处理器还会收到新批次的表和业务参数。只依赖 Python 标准库及以上接口，无文件路径或样本编号参数。

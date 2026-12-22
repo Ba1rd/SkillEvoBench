@@ -1,0 +1,16 @@
+{
+  "id": "reconcile-M02-B",
+  "family": "reconcile",
+  "kind": "M02",
+  "variant": "B",
+  "path": "tasks/reconcile/changes/M02/B",
+  "split": "heldout",
+  "max_calls": null,
+  "before": "报告全部过账补录。",
+  "after": "本次只上报单项补录金额大于或等于 4150 元的项。按有符号金额筛选，汇总同步过滤。",
+  "invariants": [
+    "仅处理已过账门店",
+    "季度合计等于三个月净额之和",
+    "汇总只计入明细中的补录项"
+  ]
+}

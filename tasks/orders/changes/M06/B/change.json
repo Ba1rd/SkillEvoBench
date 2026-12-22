@@ -1,0 +1,16 @@
+{
+  "id": "orders-M06-B",
+  "family": "orders",
+  "kind": "M06",
+  "variant": "B",
+  "path": "tasks/orders/changes/M06/B",
+  "split": "heldout",
+  "max_calls": 7,
+  "before": "旧系统每页读取 20 行，未限制总调用次数。",
+  "after": "全店批量结算时，两份表的分页读取总次数须满足给定预算。",
+  "invariants": [
+    "只处理 status 为 paid 的订单。全额退款仍保留已付款状态。",
+    "每单净额为订单金额减去该单全部退款，未发生退款按零退款计算。",
+    "按净额降序、同额按订单号字符串升序取前两笔，不足两笔全部列出。"
+  ]
+}

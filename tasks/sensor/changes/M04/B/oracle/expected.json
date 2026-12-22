@@ -2,9 +2,9 @@
   "zones": [
     {
       "zone": "N-69",
-      "slots": 10,
-      "excess_wh": 912,
-      "imputed_wh": 1446
+      "slots": 12,
+      "excess_wh": 984,
+      "imputed_wh": 1494
     },
     {
       "zone": "N-76",

@@ -1,8 +1,8 @@
 order_id,status,amount_cents
-B015,paid,7340
+B015,paid,7020
 B010,cancelled,22000
-B017,paid,6300
+B017,paid,6520
 B002,paid,8900
-B012,paid,9140
-B011,paid,10090
+B012,paid,8820
+B011,paid,9770
 B013,pending,15990

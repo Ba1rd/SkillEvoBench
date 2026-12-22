@@ -1,0 +1,265 @@
+{
+  "value": {
+    "repairs": [
+      {
+        "store": "S0045",
+        "month": "jan",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0046",
+        "month": "mar",
+        "region": "东区",
+        "amount": 1875
+      },
+      {
+        "store": "S0059",
+        "month": "feb",
+        "region": "北区",
+        "amount": 0
+      },
+      {
+        "store": "S0066",
+        "month": "jan",
+        "region": "东区",
+        "amount": 3523
+      },
+      {
+        "store": "S0076",
+        "month": "mar",
+        "region": "南区",
+        "amount": -11216
+      },
+      {
+        "store": "S0092",
+        "month": "feb",
+        "region": "南区",
+        "amount": -11675
+      },
+      {
+        "store": "S0125",
+        "month": "feb",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0165",
+        "month": "jan",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0194",
+        "month": "feb",
+        "region": "东区",
+        "amount": 1922
+      },
+      {
+        "store": "S0209",
+        "month": "feb",
+        "region": "西区",
+        "amount": 3830
+      },
+      {
+        "store": "S0224",
+        "month": "feb",
+        "region": "南区",
+        "amount": 4101
+      },
+      {
+        "store": "S0236",
+        "month": "feb",
+        "region": "南区",
+        "amount": -11591
+      },
+      {
+        "store": "S0333",
+        "month": "jan",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0394",
+        "month": "mar",
+        "region": "东区",
+        "amount": 5026
+      },
+      {
+        "store": "S0414",
+        "month": "jan",
+        "region": "东区",
+        "amount": 4348
+      },
+      {
+        "store": "S0436",
+        "month": "mar",
+        "region": "南区",
+        "amount": -11903
+      },
+      {
+        "store": "S0469",
+        "month": "mar",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0499",
+        "month": "mar",
+        "region": "北区",
+        "amount": 0
+      },
+      {
+        "store": "S0509",
+        "month": "feb",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0564",
+        "month": "jan",
+        "region": "南区",
+        "amount": -11354
+      },
+      {
+        "store": "S0652",
+        "month": "mar",
+        "region": "南区",
+        "amount": -11231
+      },
+      {
+        "store": "S0654",
+        "month": "jan",
+        "region": "东区",
+        "amount": 6637
+      },
+      {
+        "store": "S0662",
+        "month": "feb",
+        "region": "东区",
+        "amount": 3472
+      },
+      {
+        "store": "S0668",
+        "month": "feb",
+        "region": "南区",
+        "amount": -11558
+      },
+      {
+        "store": "S0688",
+        "month": "mar",
+        "region": "南区",
+        "amount": 6615
+      },
+      {
+        "store": "S0710",
+        "month": "feb",
+        "region": "东区",
+        "amount": 1026
+      },
+      {
+        "store": "S0766",
+        "month": "mar",
+        "region": "东区",
+        "amount": 4212
+      },
+      {
+        "store": "S0804",
+        "month": "jan",
+        "region": "南区",
+        "amount": -11792
+      },
+      {
+        "store": "S0830",
+        "month": "feb",
+        "region": "东区",
+        "amount": 1908
+      },
+      {
+        "store": "S0837",
+        "month": "jan",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S0889",
+        "month": "mar",
+        "region": "西区",
+        "amount": 6270
+      },
+      {
+        "store": "S0913",
+        "month": "mar",
+        "region": "西区",
+        "amount": 6683
+      },
+      {
+        "store": "S0938",
+        "month": "feb",
+        "region": "东区",
+        "amount": 3233
+      },
+      {
+        "store": "S0988",
+        "month": "mar",
+        "region": "南区",
+        "amount": -11753
+      },
+      {
+        "store": "S1003",
+        "month": "mar",
+        "region": "北区",
+        "amount": 0
+      },
+      {
+        "store": "S1013",
+        "month": "feb",
+        "region": "西区",
+        "amount": 4150
+      },
+      {
+        "store": "S1022",
+        "month": "feb",
+        "region": "东区",
+        "amount": 2395
+      },
+      {
+        "store": "S1048",
+        "month": "mar",
+        "region": "南区",
+        "amount": 6305
+      },
+      {
+        "store": "S1052",
+        "month": "feb",
+        "region": "南区",
+        "amount": -11861
+      },
+      {
+        "store": "S1124",
+        "month": "feb",
+        "region": "南区",
+        "amount": -11414
+      },
+      {
+        "store": "S1136",
+        "month": "feb",
+        "region": "南区",
+        "amount": 5676
+      },
+      {
+        "store": "S1155",
+        "month": "jan",
+        "region": "北区",
+        "amount": 0
+      }
+    ],
+    "by_region": {
+      "北区": 0,
+      "南区": -104651,
+      "东区": 39577,
+      "西区": 49983
+    }
+  },
+  "calls": 58
+}

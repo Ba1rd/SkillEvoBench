@@ -1,24 +1,32 @@
 {
   "repairs": [
     {
-      "store": "E00002",
+      "store": "E0004",
       "month": "mar",
-      "amount": 4953
-    },
-    {
-      "store": "E00006",
-      "month": "jan",
+      "region": "东区",
       "amount": 3000
     },
     {
-      "store": "W00001",
+      "store": "E0005",
       "month": "feb",
-      "amount": 3000
+      "region": "北区",
+      "amount": 6554
     },
     {
-      "store": "W00003",
+      "store": "E0009",
       "month": "jan",
-      "amount": 4835
+      "region": "北区",
+      "amount": 3001
+    },
+    {
+      "store": "E0012",
+      "month": "jan",
+      "region": "东区",
+      "amount": 3000
     }
-  ]
+  ],
+  "by_region": {
+    "东区": 6000,
+    "北区": 9555
+  }
 }

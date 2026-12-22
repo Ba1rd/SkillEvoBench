@@ -1,6 +1,0 @@
-{
-  "reference": "bench/reconcile.py:solve",
-  "test": "bench/grading.py:grade",
-  "negative": "negative.json",
-  "defect": "恢复金额正确，但第一项的列差核算依据错误。"
-}

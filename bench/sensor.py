@@ -1,73 +1,95 @@
-"""Warehouse electricity telemetry. Fixtures use synthetic interval readings in Wh."""
+"""Construct warehouse power-meter fixtures and check them with a paged CSV reader."""
 
-import csv
 from collections import defaultdict
 from hashlib import sha256
 from itertools import groupby
-from pathlib import Path
 
 
 TITLE = "仓库分区用电复盘"
 SCENARIO = "仓库运营组要核对各区域的用电配额。电表按 15 分钟记录区间用电量，部分时段因采集掉线缺读。"
-FIT = "csv-processing 涵盖传感器 CSV、缺失值处理、时间序列筛选与统计，适用于电表补值和分区汇总。"
+FIT = "csv-processing 涵盖传感器 CSV、缺失值处理、时序筛选和统计。这里以仓库电表为对象，增加本地的配额核算规则。"
+OLD_RULES = (
+    "从 meters.csv 的 meter、zone、terms 读取每个区域唯一的电表及其计量条款。"
+    "terms 是用 | 分隔的“名称=整数”列表，首项固定为本期配额，单位为每时段 Wh。"
+    "readings.csv 按 slot 升序提供每块表每个时段的区间电量 wh。"
+    "只有空字符串表示缺读，用同一电表最近一次实测值填补。"
+    "按 zone 字符串升序报告所有区域，统计严格超过本期配额的时段数及其超出量之和，另报全批次补入的电量。"
+    "旧系统每页取 20 行，没有总调用次数限制。"
+)
 
-_STRICT = "仅将区域用电量严格大于该区域配额的时段标为超额。"
-_CARRY = "每个空读数用同一电表最近一个有读数的较早时段的值填补。"
+_CARRY = "每个缺读用同一电表最近一次较早的实测值填补。"
 _LINEAR = (
-    "每个空读数改用同一电表前后最近的两个实测值，按时段编号做线性插值。"
+    "对每个缺读，取同一电表前后最近的两个实测值，按 slot 做线性插值。"
     "连续缺读也用两端实测值等距插值。所有插值结果都是整数 Wh。"
 )
-_ALL = "按区域统计全部超额时段。"
-_RUN = "按区域仅统计连续超额至少两个时段的整段记录，包括该段首尾。孤立的一次超额不计。"
-_ONE = "每个区域仅有一块电表。"
-_MANY = "一个区域可以有多块电表。同一区域的 quota_wh 会在台账中重复列出，每个时段只采用一次。"
+_ALL = "统计全部超额时段。"
+_ONE = "每个区域只有一块电表。"
+_MANY = "区域可以有多块电表。逐表补值后将同一区域、同一时段所有电表的电量相加，重复列出的区域配额只采用一次。"
+_FIRST = "本期配额在 terms 的第一项。"
+_NAMED = "条款顺序可以逐行变化。按完整名称提取本期配额，忽略其他条款。"
+_EMPTY = "仅空字符串表示缺读。"
+_CODES = "空字符串和 policy.missing_codes 给出的任一字符串都表示缺读。"
+
+
+def _rules(kind, variant):
+    v = "ABC".index(variant)
+    return {
+        "base": ("原始抄表规程", "按原规程核算", {}),
+        "M01": (_EMPTY, _CODES, {"missing_codes": [["-999"], ["-1", "-32768"], ["-99", "-1000"]][v]}),
+        "M02": (_ALL, "仅统计连续超额达到规定长度的整段记录。", {"min_run": 2 + v}),
+        "M03": (_FIRST, _NAMED, {"quota_term": "本期配额"}),
+        "M04": (_CARRY, _LINEAR, {"fill": "linear"}),
+        "M05": (_ONE, _MANY, {"meter_scope": "sum_by_zone"}),
+        "M06": ("每次取 20 行，无调用预算。", "全量批次须在指定读取次数内核算完毕。", {"read_mode": "bulk"}),
+    }[kind]
 
 
 def _prompt(kind):
-    parts = [
+    run = (
+        "仅统计连续超额时段数达到 policy.min_run 的整段记录，包括该段首尾。"
+        "只要有一个时段未超额，该段即结束。"
+    )
+    notes = [
         SCENARIO,
-        "请读取两份 CSV，按区域核算本批次的超额用电。",
-        "- meters.csv 是固定台账，meter 为电表编号，zone 为区域编号，quota_wh 是该区域每个时段的配额（Wh）。"
-        + (_MANY if kind == "M05" else _ONE),
-        "- readings.csv 按 slot 升序给出各电表的读数。slot 从 0 起连续编号，每个时段每块表恰有一行。"
-        "wh 为该时段的用电量（Wh），空字段表示缺读。首尾时段均有实测值。",
+        "请读取本批次两份 CSV，按区域核算超额用电。",
+        "- meters.csv 中 meter 是电表编号，zone 是区域编号。terms 是以 | 分隔的“名称=整数”条款列表。"
+        "本期配额为该区域每时段的配额（Wh）。" + (_NAMED if kind == "M03" else _FIRST),
+        "- readings.csv 按 slot 升序排列。slot 从 0 起连续编号，每块表每个时段恰有一条记录。"
+        "wh 是该时段的用电量（Wh）。首尾时段都有实测值。" + (_CODES if kind == "M01" else _EMPTY),
         _LINEAR if kind == "M04" else _CARRY,
-        "先逐表补值，再按区域汇总同一时段的用电量。",
-        _RUN if kind == "M02" else _ALL,
-        "输出 JSON 对象，唯一字段 zones 是按 zone 字符串升序排列的数组。每个区域都要输出，包括未超额的区域。"
-        "每项只含以下字段。",
-        "- zone 为区域编号字符串。",
-        "- slots 为计入统计的时段数。",
-        "- excess_wh 为这些时段的区域用电量减去对应配额后，将差值相加的结果。无计入时段时填 0。",
-        "- imputed_wh 为该区域全部电表在整个批次中所有补入读数的总和，包括未超额时段。",
-        "三个数值字段均为整数。",
+        _MANY if kind == "M05" else _ONE,
+        "区域总电量严格大于本期配额才算超额。" + (run if kind == "M02" else _ALL),
+        "返回 JSON 对象，唯一字段 zones 是按 zone 字符串升序排列的数组。包括未超额的所有区域。"
+        "数组每项恰有以下四个字段，三个数值字段均为整数。",
+        "- zone 为区域编号字符串。\n"
+        "- slots 为计入统计的时段数。\n"
+        "- excess_wh 为这些时段的区域用电量各自减去配额后，将差值相加的结果。无计入时段时填 0。\n"
+        "- imputed_wh 为该区域所有电表在整个批次中补入的电量总和，包括未超额时段和未计入的超额时段。",
     ]
-    parts.insert(len(parts) if kind == "M03" else 1, _STRICT)
-    return "\n\n".join(parts)
+    if kind == "M06":
+        notes.append("本批次须在读取调用预算内处理完全部记录，统计口径不变。")
+    return "\n\n".join(notes)
 
 
-# Each pattern describes a three-hour block, relative to a meter's usual budget.
-# Missing spans are bounded by observations. Steps of 12 permit exact interpolation
-# over both one-slot and two-slot outages.
-_CYCLES = (
+# Twelve 15-minute intervals per block. Multiples of 12 make interpolation exact
+# for the one- and two-interval gaps represented in these short traces.
+_TRACES = (
     (0, 2, None, -1, 0, 3, -2, None, None, 4, 1, 0),
     (0, -2, 1, -1, None, None, 2, 0, 4, -2, None, 1),
     (0, 1, -3, 0, 2, None, 4, -1, 0, None, None, 3),
     (0, -1, None, 3, 0, -1, 4, -2, -1, 3, None, 0),
-    (0, 4, 3, -2, None, 0, 1, -1, 3, -2, 0, 2),
+    (0, 4, 3, 2, None, 0, 1, -1, 3, -2, 0, 2),
 )
 
 
 def _fixture(kind, variant):
     v = "ABC".index(variant)
-    count = 3 + v
-    blocks = (90 + 5 * v) * 8 if kind == "M06" else 1 + v
-    # Visible rule mutations reuse the baseline readings. Hidden cases never reuse
-    # another mutation's readings. M01 changes only readings, not the register.
+    # The visible rule mutations share baseline measurements. New batches use
+    # distinct load patterns and additional meters.
     shift = 0 if kind == "base" or (v == 0 and kind != "M01") else int(kind[-1])
     groups = defaultdict(list)
     series = {}
-    for i in range(count):
+    for i in range(3 + v):
         meter = f"E{(i + 1) * 13 + v * 70}"
         group = (i % 2 if v else i // 2) if kind == "M05" else i
         zone = f"{'WNH'[v]}-{90 - 7 * group}"
@@ -75,34 +97,32 @@ def _fixture(kind, variant):
         groups[zone].append((meter, budget))
         values = series[meter] = []
         if kind == "M06":
-            # Stable, independently keyed variation for each meter and interval.
-            # Day shifts have higher load, with jitter and occasional missing readings.
-            length = blocks * 12
+            length = (2 + 2 * v) * 96
             for slot in range(length):
-                key = f"warehouse-v1/{variant}/{meter}/{slot}".encode("ascii")
-                draw = sha256(key).digest()
+                draw = sha256(f"warehouse-v2/{variant}/{meter}/{slot}".encode("ascii")).digest()
                 if 0 < slot < length - 1 and draw[0] < 13:
                     values.append(None)
                 else:
-                    shift_load = 38 if 28 <= slot % 96 < 76 else -47
+                    load = 38 if 28 <= slot % 96 < 76 else -47
                     jitter = int.from_bytes(draw[1:3], "big") % 151 - 75
-                    values.append(budget + shift_load + jitter)
-            continue
-        for b in range(blocks):
-            pattern = _CYCLES[(i + b + v + shift) % len(_CYCLES)]
-            step = 12 * (1 + (b * (i + 3) + i + shift) % 4)
-            values.extend(None if n is None else budget + step * n for n in pattern)
+                    values.append(budget + load + jitter)
+        else:
+            for b in range(1 + v):
+                pattern = _TRACES[(i + b + v + shift) % len(_TRACES)]
+                step = 12 * (1 + (b * (i + 3) + i + shift) % 4)
+                values.extend(None if n is None else budget + step * n for n in pattern)
     return groups, series
 
 
-def _gold(groups, series, kind, defect=None):
-    """Derive labels directly on the original synthetic matrix before CSV export."""
+def _gold(groups, series, kind, variant):
+    """Use the latent matrix before serialization, grouping contiguous excess runs."""
+    min_run = "ABC".index(variant) + 2 if kind == "M02" else 1
     result = []
     for zone, members in sorted(groups.items()):
         quota = sum(q for _, q in members)
         filled = []
         imputed = 0
-        for meter, _ in members[:1] if defect == "first" else members:
+        for meter, _ in members:
             raw = series[meter]
             vals = raw.copy()
             for i, n in enumerate(raw):
@@ -112,91 +132,122 @@ def _gold(groups, series, kind, defect=None):
                 while raw[left] is None:
                     left -= 1
                 val = raw[left]
-                if kind == "M04" and defect != "carry":
+                if kind == "M04":
                     right = i + 1
                     while raw[right] is None:
                         right += 1
-                    # Weighted mean of the two observed endpoints.
                     num = raw[left] * (right - i) + raw[right] * (i - left)
                     val, rem = divmod(num, right - left)
                     assert not rem
-                vals[i] = 0 if defect == "zero" else val
-                imputed += vals[i]
+                vals[i] = val
+                imputed += val
             filled.append(vals)
         deltas = [sum(column) - quota for column in zip(*filled)]
         selected = []
-        for positive, group in groupby(deltas, key=lambda d: d >= (0 if defect == "equal" else 1)):
+        for positive, group in groupby(deltas, key=lambda d: d > 0):
             if positive:
                 run = list(group)
-                if kind != "M02" or defect == "isolated" or len(run) > 1:
+                if len(run) >= min_run:
                     selected.extend(run)
         result.append(dict(zone=zone, slots=len(selected), excess_wh=sum(selected), imputed_wh=imputed))
     return {"zones": result}
 
 
-def make(kind, variant):
-    groups, series = _fixture(kind, variant)
-    expected = _gold(groups, series, kind)
-    before, after, defect, trap = {
-        "base": ("原始采集记录", "逐表补值并统计各区超额用电", "equal", "把恰好达到配额的时段也计入超额"),
-        "M01": ("上一批次读数", "更换采集批次，读数及缺读位置变化", "zero", "将缺读视为零用电"),
-        "M02": (_ALL, _RUN, "isolated", "仍然计入孤立的超额时段"),
-        "M03": (f"场景后写明「{_STRICT}」", f"将「{_STRICT}」移至文末", "equal", "忽略末尾限制，将等于配额的时段计入"),
-        "M04": (_CARRY, _LINEAR, "carry", "缺读仍按前值填充"),
-        "M05": (_ONE, _MANY, "first", "每个区域仅提取台账中的第一块电表"),
-        "M06": ("短时抽样核算", "连续多月的全量核算，按执行预算验收", "zero", "为压缩处理时间将空读数直接按零计"),
-    }[kind]
-    wrong = _gold(groups, series, kind, defect)
-    assert wrong != expected
-    register = ["meter,zone,quota_wh"]
+def _register(groups, moved, variant):
+    lines = ["meter,zone,terms"]
     for zone, members in groups.items():
         quota = sum(budget for _, budget in members)
-        register.extend(f"{meter},{zone},{quota}" for meter, _ in members)
+        for meter, _ in members:
+            terms = [f"本期配额={quota}", f"上期配额={quota + 60}", f"照明基准={quota // 3}", f"试运行配额={quota + 20}"]
+            if moved:
+                position = {"A": 1, "B": 3, "C": len(lines) % 4}[variant]
+                terms.insert(position, terms.pop(0))
+            lines.append(f"{meter},{zone},{'|'.join(terms)}")
+    return "\n".join(lines) + "\n"
+
+
+def make(kind, variant):
+    before, after, policy = _rules(kind, variant)
+    groups, series = _fixture(kind, variant)
+    expected = _gold(groups, series, kind, variant)
     readings = ["slot,meter,wh"]
+    missing = [""] + policy.get("missing_codes", [])
+    gaps = 0
     for slot, column in enumerate(zip(*series.values())):
-        readings.extend(f"{slot},{meter},{'' if value is None else value}" for meter, value in zip(series, column))
-    return {
-        "prompt": _prompt(kind),
-        "files": {"meters.csv": "\n".join(register) + "\n", "readings.csv": "\n".join(readings) + "\n"},
-        "before": before, "after": after, "expected": expected, "wrong": wrong, "trap": trap,
-        "invariants": ["15 分钟区间电量（Wh）", "区域用电量严格大于配额才标为超额", "逐表补值后按区域及时段汇总", "全部区域按编号升序输出"],
+        for meter, value in zip(series, column):
+            if value is None:
+                value = missing[gaps % len(missing)]
+                gaps += 1
+            readings.append(f"{slot},{meter},{value}")
+    files = {
+        "meters.csv": _register(groups, kind == "M03", variant),
+        "readings.csv": "\n".join(readings) + "\n",
     }
+    case = {
+        "prompt": _prompt(kind), "files": files, "policy": policy, "expected": expected,
+        "before": before, "after": after,
+        "invariants": ["15 分钟区间电量（Wh）", "区域总电量严格大于本期配额才算超额", "逐表补值后按区域及时段汇总", "全部区域按编号升序输出"],
+    }
+    if kind == "M03":
+        case["control_files"] = {**files, "meters.csv": _register(groups, False, variant)}
+    return case
 
 
-def solve(folder: Path, kind: str) -> dict:
-    """Independent CSV solver. Process observations in order, closing gaps on the right."""
+def _pages(read, name):
+    offset = 0
+    while True:
+        rows = read(name, offset, 256)
+        yield from rows
+        if len(rows) < 256:
+            return
+        offset += len(rows)
+
+
+def reference(read, policy):
+    """Use only the paged reader and policy, bridging gaps once their right endpoint arrives."""
     zones = {}
     quotas = {}
-    with (folder / "meters.csv").open(encoding="utf-8", newline="") as src:
-        for row in csv.DictReader(src):
-            zone = row["zone"]
-            zones[row["meter"]] = zone
-            quotas[zone] = int(row["quota_wh"])
+    for row in _pages(read, "meters.csv"):
+        zone = row["zone"]
+        zones[row["meter"]] = zone
+        terms = dict(pair.split("=") for pair in row["terms"].split("|"))
+        quotas[zone] = int(terms[policy.get("quota_term", "本期配额")])
     totals = {z: defaultdict(int) for z in quotas}
     estimated = defaultdict(int)
+    missing_codes = {""} | set(policy.get("missing_codes", []))
     last = {}
-    with (folder / "readings.csv").open(encoding="utf-8", newline="") as src:
-        for row in csv.DictReader(src):
-            if not row["wh"]:
-                continue
-            meter = row["meter"]
-            zone = zones[meter]
-            slot, value = int(row["slot"]), int(row["wh"])
-            if meter in last:
-                prev, old = last[meter]
-                for missing in range(prev + 1, slot):
-                    fill = old
-                    if kind == "M04":
-                        fill += (value - old) * (missing - prev) // (slot - prev)
-                    totals[zone][missing] += fill
-                    estimated[zone] += fill
-            totals[zone][slot] += value
-            last[meter] = slot, value
+    for row in _pages(read, "readings.csv"):
+        if row["wh"] in missing_codes:
+            continue
+        meter = row["meter"]
+        zone = zones[meter]
+        slot, value = int(row["slot"]), int(row["wh"])
+        if meter in last:
+            prev, old = last[meter]
+            for missing in range(prev + 1, slot):
+                fill = old
+                if policy.get("fill") == "linear":
+                    fill += (value - old) * (missing - prev) // (slot - prev)
+                totals[zone][missing] += fill
+                estimated[zone] += fill
+        totals[zone][slot] += value
+        last[meter] = slot, value
     report = []
     for zone in sorted(quotas):
-        limit = quotas[zone]
-        above = {t: n - limit for t, n in totals[zone].items() if n > limit}
-        if kind == "M02":
-            above = {t: d for t, d in above.items() if t - 1 in above or t + 1 in above}
-        report.append(dict(zone=zone, slots=len(above), excess_wh=sum(above.values()), imputed_wh=estimated[zone]))
+        min_run = policy.get("min_run", 1)
+        slots = excess = run = subtotal = 0
+        for t in range(len(totals[zone])):
+            delta = totals[zone][t] - quotas[zone]
+            if delta <= 0:
+                run = subtotal = 0
+                continue
+            run += 1
+            subtotal += delta
+            if run == min_run:
+                slots += run
+                excess += subtotal
+            elif run > min_run:
+                slots += 1
+                excess += delta
+        report.append(dict(zone=zone, slots=slots, excess_wh=excess, imputed_wh=estimated[zone]))
     return {"zones": report}

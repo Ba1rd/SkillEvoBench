@@ -1,6 +1,0 @@
-{
-  "reference": "bench/sensor.py:solve",
-  "test": "bench/grading.py:grade",
-  "negative": "negative.json",
-  "defect": "为压缩处理时间将空读数直接按零计"
-}

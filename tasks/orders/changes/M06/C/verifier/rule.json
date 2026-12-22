@@ -1,6 +1,0 @@
-{
-  "reference": "bench/orders.py:solve",
-  "test": "bench/grading.py:grade",
-  "negative": "negative.json",
-  "defect": "只处理首批 1000 条订单。"
-}

@@ -1,8 +1,0 @@
-id: "orders"
-title: "电商订单退款与商户日结"
-scenario: "运营人员从店铺导出订单和退款流水，核对日结款并列出净额最高的两笔订单。"
-fit: "csv Skill 提供按列筛选、字段提取、数值排序和汇总能力。此处还需按订单号匹配两份 CSV。"
-upstream: "https://github.com/vercel-labs/bash-tool/blob/70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9/examples/skills-tool/skills/csv/SKILL.md"
-commit: "70ba5ad4d01be465e76acb5b6bd0c6221a2af1b9"
-license: "MIT"
-modified: false

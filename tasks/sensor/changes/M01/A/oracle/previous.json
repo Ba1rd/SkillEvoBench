@@ -1,0 +1,25 @@
+{
+  "value": {
+    "zones": [
+      {
+        "zone": "W-76",
+        "slots": 3,
+        "excess_wh": 480,
+        "imputed_wh": 312
+      },
+      {
+        "zone": "W-83",
+        "slots": 4,
+        "excess_wh": 360,
+        "imputed_wh": 660
+      },
+      {
+        "zone": "W-90",
+        "slots": 4,
+        "excess_wh": 192,
+        "imputed_wh": -999
+      }
+    ]
+  },
+  "calls": 3
+}

@@ -1,0 +1,31 @@
+{
+  "value": {
+    "zones": [
+      {
+        "zone": "N-69",
+        "slots": 167,
+        "excess_wh": 8317,
+        "imputed_wh": 6880
+      },
+      {
+        "zone": "N-76",
+        "slots": 180,
+        "excess_wh": 8864,
+        "imputed_wh": 10108
+      },
+      {
+        "zone": "N-83",
+        "slots": 172,
+        "excess_wh": 8899,
+        "imputed_wh": 6521
+      },
+      {
+        "zone": "N-90",
+        "slots": 197,
+        "excess_wh": 10011,
+        "imputed_wh": 9845
+      }
+    ]
+  },
+  "calls": 78
+}
