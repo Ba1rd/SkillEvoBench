@@ -1,9 +1,0 @@
-ticket,desk,wait,unit,state
-Q120-0,Q120-p,7,min,served
-Q120-1,Q120-q,6,min,served
-Q120-2,Q120-p,24,min,cancelled
-Q120-3,Q120-r,13,min,served
-Q120-4,Q120-q,8,min,served
-Q120-5,Q120-p,0,min,served
-Q120-6,Q120-r,8,min,cancelled
-Q120-7,Q120-p,9,min,served

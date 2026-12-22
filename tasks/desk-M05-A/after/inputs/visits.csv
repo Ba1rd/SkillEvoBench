@@ -1,5 +1,0 @@
-ticket,desk,wait,unit,state
-Q500-0,Q500-p,8,min,served
-Q500-1,Q500-q,5,min,served
-Q500-2,Q500-p,24,min,cancelled
-Q500-3,Q500-r,13,min,served

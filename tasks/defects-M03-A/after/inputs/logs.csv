@@ -1,4 +1,0 @@
-id,lot,station,source,reason
-D300-0000,T300-0,F,line,暗屏;复测LCD暗屏
-D300-0001,T300-1,Q,return,裂痕;无声
-D300-0002,T300-0,F,demo,无声

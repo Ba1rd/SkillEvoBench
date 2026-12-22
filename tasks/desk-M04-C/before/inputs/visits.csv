@@ -1,9 +1,0 @@
-ticket,desk,wait,unit,state
-Q420-0,Q420-p,10,min,served
-Q420-1,Q420-q,8,min,served
-Q420-2,Q420-p,24,min,cancelled
-Q420-3,Q420-r,13,min,served
-Q420-4,Q420-q,11,min,served
-Q420-5,Q420-p,0,min,served
-Q420-6,Q420-r,8,min,cancelled
-Q420-7,Q420-p,9,min,served

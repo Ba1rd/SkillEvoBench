@@ -1,4 +1,0 @@
-id,type,amount,unit,months,share_pct,status
-K100-0,care,12000,fen,12,25,active
-K100-1,cloud,8000,fen,4,50,active
-K100-2,cloud,60000,fen,6,10,draft

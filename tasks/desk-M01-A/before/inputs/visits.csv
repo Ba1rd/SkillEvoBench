@@ -1,5 +1,0 @@
-ticket,desk,wait,unit,state
-Q100-0,Q100-p,3,min,served
-Q100-1,Q100-q,2,min,served
-Q100-2,Q100-p,24,min,cancelled
-Q100-3,Q100-r,13,min,served

@@ -1,4 +1,0 @@
-{
-  "trap": "首条记录把百分点当成小数比例，增益放大了 100 倍。",
-  "reference": "builders.factory.reference"
-}

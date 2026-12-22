@@ -1,9 +1,0 @@
-ticket,desk,wait,unit,state
-Q520-0,Q520-p,12,min,served
-Q520-1,Q520-q,9,min,served
-Q520-2,Q520-p,24,min,cancelled
-Q520-3,Q520-r,13,min,served
-Q520-4,Q520-q,12,min,served
-Q520-5,Q520-p,0,min,served
-Q520-6,Q520-r,8,min,cancelled
-Q520-7,Q520-p,9,min,served

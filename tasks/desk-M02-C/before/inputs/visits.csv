@@ -1,9 +1,0 @@
-ticket,desk,wait,unit,state
-Q220-0,Q220-p,7,min,served
-Q220-1,Q220-q,5,min,served
-Q220-2,Q220-p,24,min,cancelled
-Q220-3,Q220-r,13,min,served
-Q220-4,Q220-q,9,min,served
-Q220-5,Q220-p,0,min,served
-Q220-6,Q220-r,8,min,cancelled
-Q220-7,Q220-p,9,min,served

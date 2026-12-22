@@ -1,8 +1,0 @@
-id,type,amount,unit,months,share_pct,status
-K120-0,care,360,yuan,12,25,active
-K120-1,cloud,80,yuan,4,50,active
-K120-2,cloud,600,yuan,6,10,draft
-K120-3,care,300,yuan,3,40,active
-K120-4,care,160,yuan,4,25,active
-K120-5,care,30,yuan,1,100,active
-K120-6,care,60,yuan,3,0,active
