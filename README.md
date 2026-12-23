@@ -1,10 +1,32 @@
 # SkillEvoBench v0.9
 
-本版只包含两套题：`original/`（96 题）与 `changed/`（96 题），共 16 个真实上游 Skill、96 对场景。每个 Skill 覆盖数据、要求、关键词位置、方法、关系和效率要求。没有训练、学习、验证或留出批次。
+本版只包含两套题：`tasks-original/`（96 题）与 `tasks-changed/`（96 题），共 16 个真实上游 Skill、96 对场景。每个 Skill 覆盖数据、要求、关键词位置、方法、关系和效率要求。没有训练、学习、验证或留出批次。
 
 每题从 `instruction.md` 开始，沿 `packet/job.json` 找到当前生效规程和输入。变化集的 16 道要求变化题有明确通知，其余 80 题须从当前规程、数据格式、关联表或截止时间读取证据。发现依据全部可见；不要求猜测未知规则。旧规程可以查阅，旧答案不交付。关键词位置题保留原本的文字次序变化。
 
-`skills/`、`licenses/`、`support/` 与 `sources.lock.json` 保存固定版本的上游 Skill、附带资源和许可。原件只读。`private/` 和 `REVIEW.md` 含标准答案与审查信息，只供评测端使用，不得随题提供给模型。单次交付只包含当前一题及其对应 Skill、许可和支持文件。
+## 目录说明
+
+| 文件夹 | 用途 |
+|---|---|
+| [tasks-original/](tasks-original/) | 原始集：变化前要求下的 96 道题，每个子文件夹是一道题。 |
+| [tasks-changed/](tasks-changed/) | 变化集：变化后要求下的 96 道题，与原始集按相同题号配对。 |
+| [skills/](skills/) | 16 个固定版本的上游 Skill，按 Skill 名称分文件夹，保留 `SKILL.md` 及附带脚本、参考资料等资源；原件只读。 |
+| [licenses/](licenses/) | 上游 Skill 及资源对应的许可文件，使用或分发时须保留。 |
+| [support/](support/) | Skill 配套的公共说明；`data/` 和 `finance/` 分别保存数据分析、金融模块的连接器说明。 |
+| [private/](private/) | 评测端专用资料：`pairs.jsonl` 记录题目配对、来源和文件路径；`oracle/` 按题号及原始／变化版本保存标准答案、典型错误答案和验收条件。不得提供给作答模型。 |
+
+两套题采用相同结构，例如 `tasks-changed/recon-M02/`：
+
+| 题目内的目录或文件 | 用途 |
+|---|---|
+| `instruction.md` | 题目入口，说明本次任务与交付要求。 |
+| `packet/` | 作业清单；`job.json` 指定当前生效规程、输入文件和截止时间。 |
+| `docs/` | 业务规程，可能同时保留当前生效与已失效的历史版本；以作业清单为准。 |
+| `inputs/` | 解题所需的 CSV、JSON、XLSX 等输入数据。 |
+
+根目录的 [REVIEW.md](REVIEW.md) 提供逐题题面与标准答案链接，仅供研究及评测端使用。[sources.lock.json](sources.lock.json) 记录上游仓库、固定提交、许可和文件摘要；[release.lock.json](release.lock.json) 记录本版文件路径及校验摘要；[CONNECTORS.md](CONNECTORS.md) 是保留的上游客服模块连接器说明。
+
+单次交付只包含当前一题及其对应 Skill、许可和支持文件，不提供 `private/` 或 `REVIEW.md`。
 
 ## 来源与标准答案
 
