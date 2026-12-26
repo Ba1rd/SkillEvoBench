@@ -1,0 +1,49 @@
+{
+  "cutoff": "2026-05-01",
+  "entries": [
+    {
+      "entity": "S1",
+      "pool": "R",
+      "side": "GL",
+      "fen": 3071,
+      "batch": "A",
+      "state": "posted",
+      "service": "2026-01-07",
+      "booked": "2026-01-10",
+      "id": "R0001"
+    },
+    {
+      "entity": "HQ",
+      "pool": "C",
+      "side": "BANK",
+      "fen": 1536,
+      "batch": "A",
+      "state": "posted",
+      "service": "2026-01-08",
+      "booked": "2026-01-10",
+      "id": "R0002"
+    }
+  ],
+  "mandates": [
+    {
+      "entity": "S1",
+      "pool": "R",
+      "start": "2026-01-01",
+      "end": "2026-05-31",
+      "revision": 1,
+      "approved": "2026-01-01",
+      "targets": [
+        {
+          "entity": "HQ",
+          "pool": "C",
+          "weight": 1
+        },
+        {
+          "entity": "HQ",
+          "pool": "A",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

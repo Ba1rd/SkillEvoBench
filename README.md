@@ -1,37 +1,24 @@
-# SkillEvoBench v0.9
+# SkillEvoBench v0.10.0-pilot.1　银行对账
 
-本版只包含两套题：`tasks-original/`（96 题）与 `tasks-changed/`（96 题），共 16 个真实上游 Skill、96 对场景。每个 Skill 覆盖数据、要求、关键词位置、方法、关系和效率要求。没有训练、学习、验证或留出批次。
+本地试点含 1 个真实 Skill、6 对任务、12 道题面。每对题在两版中使用相同的编号。共 74 对执行用例，每侧 74 份标准答案。每道题只有第一份输入可见。一个程序要处理整道题的全部输入。
 
-每题从 `instruction.md` 开始，沿 `packet/job.json` 找到当前生效规程和输入。变化集的 16 道要求变化题有明确通知，其余 80 题须从当前规程、数据格式、关联表或截止时间读取证据。发现依据全部可见；不要求猜测未知规则。旧规程可以查阅，旧答案不交付。关键词位置题保留原本的文字次序变化。
+| 变化 | 作业 | 对照 | 用例对数 | 业务输出改变的对数 |
+|---|---|---|---:|---:|
+| recon-M01 · 数据 | 多银行流水还原与未平账龄 | [原题](tasks-original/recon-M01/instruction.md) · [变化题](tasks-changed/recon-M01/instruction.md) | 12 | 0 |
+| recon-M02 · 要求 | 多批次银行对账与逾期跟进 | [原题](tasks-original/recon-M02/instruction.md) · [变化题](tasks-changed/recon-M02/instruction.md) | 12 | 8 |
+| recon-M03 · 关键词位置 | 银行未达账的分笔核销、冲回与升级 | [原题](tasks-original/recon-M03/instruction.md) · [变化题](tasks-changed/recon-M03/instruction.md) | 12 | 0 |
+| recon-M04 · 方法 | 清分入账合并核销与歧义复核 | [原题](tasks-original/recon-M04/instruction.md) · [变化题](tasks-changed/recon-M04/instruction.md) | 15 | 7 |
+| recon-M05 · 关系 | 跨法人代收清算 | [原题](tasks-original/recon-M05/instruction.md) · [变化题](tasks-changed/recon-M05/instruction.md) | 13 | 12 |
+| recon-M06 · 效率要求 | 限额调取分行清算档案 | [原题](tasks-original/recon-M06/instruction.md) · [变化题](tasks-changed/recon-M06/instruction.md) | 10 | 0 |
 
-## 目录说明
+## 交付与判分
 
-| 文件夹 | 用途 |
-|---|---|
-| [tasks-original/](tasks-original/) | 原始集：变化前要求下的 96 道题，每个子文件夹是一道题。 |
-| [tasks-changed/](tasks-changed/) | 变化集：变化后要求下的 96 道题，与原始集按相同题号配对。 |
-| [skills/](skills/) | 16 个固定版本的上游 Skill，按 Skill 名称分文件夹，保留 `SKILL.md` 及附带脚本、参考资料等资源；原件只读。 |
-| [licenses/](licenses/) | 上游 Skill 及资源对应的许可文件，使用或分发时须保留。 |
-| [support/](support/) | Skill 配套的公共说明；`data/` 和 `finance/` 分别保存数据分析、金融模块的连接器说明。 |
-| [private/](private/) | 评测端专用资料：`pairs.jsonl` 记录题目配对、来源和文件路径；`oracle/` 按题号及原始／变化版本保存标准答案、典型错误答案和验收条件。不得提供给作答模型。 |
+作答时只取一侧一道题的 instruction.md、example.json 和只读的 [原始 Skill](skills/reconciliation/SKILL.md)。随包保留上游许可与连接器说明。禁止发送本页、配对信息、评测端目录、另一侧题面和任何标准答案。M03 两侧仅移动同层条款，提示正文保持一致。其余变化题提供生效通知。
 
-两套题采用相同结构，例如 `tasks-changed/recon-M02/`：
+每份程序在独立环境处理各项输入，全部满足规程才通过该题。部分用例通过数供定位错误。M06 另检查每次调档费用、所有目标分行的覆盖情况及包号合法性，重复调用重复收费。它衡量档案访问成本，和模型的推理耗时分开记录。不能以某一份特定选包清单作为正确条件。
 
-| 题目内的目录或文件 | 用途 |
-|---|---|
-| `instruction.md` | 题目入口，说明本次任务与交付要求。 |
-| `packet/` | 作业清单；`job.json` 指定当前生效规程、输入文件和截止时间。 |
-| `docs/` | 业务规程，可能同时保留当前生效与已失效的历史版本；以作业清单为准。 |
-| `inputs/` | 解题所需的 CSV、JSON、XLSX 等输入数据。 |
+[评测端核对表](private/REVIEW.md)记录规则、不变项、标准答案和独立复算方法。六道题各自成对，不串行传递答案。较早版本中的单次输出成绩不能与本版直接相减。
 
-根目录的 [REVIEW.md](REVIEW.md) 提供逐题题面与标准答案链接，仅供研究及评测端使用。[sources.lock.json](sources.lock.json) 记录上游仓库、固定提交、许可和文件摘要；[release.lock.json](release.lock.json) 记录本版文件路径及校验摘要；[CONNECTORS.md](CONNECTORS.md) 是保留的上游客服模块连接器说明。
+## 来源与使用范围
 
-单次交付只包含当前一题及其对应 Skill、许可和支持文件，不提供 `private/` 或 `REVIEW.md`。
-
-## 来源与标准答案
-
-本版从冻结的 v0.7 配对素材构建，只采用其中标记为 B 的输入；不再按旧版训练、验证或留出批次划分。选题不以模型是否答错为条件。题目多数是在原场景上合成的需求变化；只有来源记录明确标为历史改编的，才称为历史变更。标准答案与典型错误答案沿用冻结素材。
-
-合法使用依据是锁定文件的 MIT / Apache-2.0 许可；发布时必须保留各原件的许可、版权及适用的 NOTICE，不将上游作品宣称为自有。任务派生、输入合成、包装变更与模型生成物分别标注。此处是许可与来源核查，不构成对所有法域的法律保证。
-
-题目配对与标准答案索引见 [REVIEW](REVIEW.md)。
+原始 Skill 取自 Anthropic knowledge-work-plugins 的 finance/skills/reconciliation，见 [锁定的上游路径、提交与摘要](sources.lock.json) 和 [Apache 2.0 许可](licenses/finance-LICENSE)。上游提供银行对账、未平账龄与升级指引。此处的企业规程、格式、模拟数据、资源价格和需求变动均为合成扩展。所有测试仅做离线计算。上游 Skill 原件未修改。

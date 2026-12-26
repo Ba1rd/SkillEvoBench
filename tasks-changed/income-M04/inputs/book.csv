@@ -1,9 +1,0 @@
-id,month,account,amount,unit,status
-L410-0,2,A,150,yuan,posted
-L410-1,2,B,80,yuan,posted
-L410-2,2,D,10,yuan,posted
-L410-3,2,E,20,yuan,posted
-L410-4,1,A,60,yuan,posted
-L410-5,1,B,30,yuan,posted
-L410-6,1,D,5,yuan,posted
-L410-7,2,A,90,yuan,draft

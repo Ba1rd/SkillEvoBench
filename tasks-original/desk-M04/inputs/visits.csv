@@ -1,7 +1,0 @@
-ticket,desk,wait,unit,state
-Q410-0,Q410-p,8,min,served
-Q410-1,Q410-q,6,min,served
-Q410-2,Q410-p,24,min,cancelled
-Q410-3,Q410-r,13,min,served
-Q410-4,Q410-q,9,min,served
-Q410-5,Q410-p,0,min,served

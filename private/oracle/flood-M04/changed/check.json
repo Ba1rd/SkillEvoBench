@@ -1,4 +1,0 @@
-{
-  "trap": "漏看入选条件，连没有达标日的站点也一并提交。",
-  "reference": "builders.flood.reference"
-}

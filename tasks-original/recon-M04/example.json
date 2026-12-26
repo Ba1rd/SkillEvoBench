@@ -1,0 +1,45 @@
+{
+  "banks": [
+    {
+      "id": "B22",
+      "account": "A01",
+      "merchant": "M27",
+      "day": "2024-03-03",
+      "net_cents": 5000
+    },
+    {
+      "id": "B11",
+      "account": "A01",
+      "merchant": "M27",
+      "day": "2024-03-01",
+      "net_cents": 5000
+    }
+  ],
+  "receipts": [
+    {
+      "id": "R8",
+      "account": "A01",
+      "merchant": "M27",
+      "day": "2024-03-01",
+      "gross_cents": 5000
+    },
+    {
+      "id": "R3",
+      "account": "A01",
+      "merchant": "M27",
+      "day": "2024-02-29",
+      "gross_cents": 2000
+    },
+    {
+      "id": "R5",
+      "account": "A01",
+      "merchant": "M27",
+      "day": "2024-02-29",
+      "gross_cents": 3000
+    }
+  ],
+  "window_days": 2,
+  "fixed_cents": 0,
+  "bps": 0,
+  "cap_cents": 0
+}
