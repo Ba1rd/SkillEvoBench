@@ -1,13 +1,13 @@
-# SkillEvoBench v0.10.0-pilot.4　银行对账
+# SkillEvoBench v0.10.0-pilot.5　银行对账
 
-本地试点含 1 个真实 Skill、6 对任务、12 道题面。每对题在两版中使用相同的编号。共 88 对执行用例，每侧 88 份标准答案。每道题只有第一份输入可见。一个程序要处理整道题的全部输入。
+本地试点含 1 个真实 Skill、6 对任务、12 道题面。每对题在两版中使用相同的编号。共 95 对执行用例，每侧 95 份标准答案。每道题只有第一份输入可见。一个程序要处理整道题的全部输入。
 
 | 变化 | 作业 | 对照 | 用例对数 | 业务输出改变的对数 |
 |---|---|---|---:|---:|
 | recon-M01 · 数据 | 多银行流水还原与未平账龄 | [原题](tasks-original/recon-M01/instruction.md) · [变化题](tasks-changed/recon-M01/instruction.md) | 12 | 0 |
 | recon-M02 · 要求 | 跨期签认与凭证修订 | [原题](tasks-original/recon-M02/instruction.md) · [变化题](tasks-changed/recon-M02/instruction.md) | 21 | 14 |
 | recon-M03 · 关键词位置 | 银行未达账的分笔核销、冲回与升级 | [原题](tasks-original/recon-M03/instruction.md) · [变化题](tasks-changed/recon-M03/instruction.md) | 12 | 0 |
-| recon-M04 · 方法 | 跨行清分核销与最优方案复核 | [原题](tasks-original/recon-M04/instruction.md) · [变化题](tasks-changed/recon-M04/instruction.md) | 21 | 12 |
+| recon-M04 · 方法 | 跨行清分核销与最优方案复核 | [原题](tasks-original/recon-M04/instruction.md) · [变化题](tasks-changed/recon-M04/instruction.md) | 28 | 18 |
 | recon-M05 · 关系 | 收款权变更与多方净额清算 | [原题](tasks-original/recon-M05/instruction.md) · [变化题](tasks-changed/recon-M05/instruction.md) | 12 | 10 |
 | recon-M06 · 效率要求 | 限额调取分行清算档案 | [原题](tasks-original/recon-M06/instruction.md) · [变化题](tasks-changed/recon-M06/instruction.md) | 10 | 0 |
 
