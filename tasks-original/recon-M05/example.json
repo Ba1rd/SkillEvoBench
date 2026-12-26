@@ -60,14 +60,44 @@
       ]
     }
   ],
-  "mandates": [
-    {
-      "order": "P001",
-      "receiver": "Z"
-    },
-    {
-      "order": "P002",
-      "receiver": "Z"
-    }
-  ]
+  "mandates": {
+    "cutoff": "2026-04-15",
+    "files": [
+      {
+        "kind": "void",
+        "key": [
+          "QD",
+          "001"
+        ],
+        "seq": 13,
+        "received": "2026-04-10",
+        "start": "2026-04-01",
+        "end": "2026-05-01",
+        "ref": [
+          "WH",
+          "001"
+        ],
+        "items": [
+          "P001"
+        ]
+      },
+      {
+        "kind": "grant",
+        "key": [
+          "WH",
+          "001"
+        ],
+        "seq": 10,
+        "received": "2026-04-10",
+        "start": "2026-04-01",
+        "end": "2026-05-01",
+        "to": "B",
+        "via": [],
+        "field": "id",
+        "values": [
+          "P001"
+        ]
+      }
+    ]
+  }
 }

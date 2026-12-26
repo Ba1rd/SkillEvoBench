@@ -64,16 +64,46 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -137,16 +167,97 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "all",
+              "values": []
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-16",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "001"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -323,20 +434,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -429,20 +583,258 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "A"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "002"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "005"
+              ],
+              "seq": 49,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "005"
+              ],
+              "items": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "005"
+              ],
+              "seq": 46,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "004"
+              ],
+              "items": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "003"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "003"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -685,28 +1077,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-07",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -826,28 +1253,390 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "C"
-          },
-          {
-            "order": "P002",
-            "receiver": "B"
-          },
-          {
-            "order": "P003",
-            "receiver": "C"
-          },
-          {
-            "order": "P004",
-            "receiver": "A"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-20",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "005"
+              ],
+              "seq": 49,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "005"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "add",
+              "key": [
+                "NB",
+                "006"
+              ],
+              "seq": 61,
+              "received": "2026-04-11",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "006"
+              ],
+              "items": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "add",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-11",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-07",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "add",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-11",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "006"
+              ],
+              "seq": 58,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "006"
+              ],
+              "items": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "007"
+              ],
+              "seq": 70,
+              "received": "2026-04-20",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "006"
+              ],
+              "items": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "007"
+              ],
+              "seq": 67,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "007"
+              ],
+              "items": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "007"
+              ],
+              "seq": 64,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "006"
+              ],
+              "items": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "005"
+              ],
+              "seq": 52,
+              "received": "2026-04-20",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "006"
+              ],
+              "seq": 55,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "005"
+              ],
+              "seq": 46,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "003"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -1105,28 +1894,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-05",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -1245,28 +2069,167 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-05",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-19",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-19",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "003"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -1540,32 +2503,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          },
-          {
-            "order": "P006",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-09",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -1708,32 +2702,439 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "D"
-          },
-          {
-            "order": "P004",
-            "receiver": "A"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          },
-          {
-            "order": "P006",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-09",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "008"
+              ],
+              "seq": 73,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "NB",
+                "007"
+              ],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "006"
+              ],
+              "seq": 58,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "007"
+              ],
+              "seq": 64,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "007"
+              ],
+              "seq": 70,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [
+                "QD",
+                "007"
+              ],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "005"
+              ],
+              "seq": 49,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [
+                "QD",
+                "004"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "008"
+              ],
+              "seq": 76,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "006"
+              ],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "005"
+              ],
+              "seq": 46,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "003"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "007"
+              ],
+              "seq": 67,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "007"
+              ],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [
+                "QD",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "003"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "006"
+              ],
+              "seq": 55,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "D",
+              "via": [
+                "NB",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "WH",
+                "004"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "005"
+              ],
+              "seq": 52,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "006"
+              ],
+              "seq": 61,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P004"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-15",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -2006,28 +3407,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-09",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -2147,28 +3583,112 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "B"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-09",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "all",
+              "values": []
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "payer",
+              "values": [
+                "A"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -2426,28 +3946,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -2566,28 +4121,131 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "B"
-          },
-          {
-            "order": "P003",
-            "receiver": "A"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-15",
+              "start": "2026-04-03",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-05",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-03",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-15",
+              "start": "2026-04-05",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -2901,40 +4559,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          },
-          {
-            "order": "P006",
-            "receiver": "Z"
-          },
-          {
-            "order": "P007",
-            "receiver": "Z"
-          },
-          {
-            "order": "P008",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -3109,40 +4790,443 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "A"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "A"
-          },
-          {
-            "order": "P006",
-            "receiver": "Z"
-          },
-          {
-            "order": "P007",
-            "receiver": "D"
-          },
-          {
-            "order": "P008",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "006"
+              ],
+              "seq": 61,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P007"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "006"
+              ],
+              "seq": 58,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P003",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [
+                "QD",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "005"
+              ],
+              "seq": 46,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "003"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "006"
+              ],
+              "seq": 55,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "NB",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P003",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "007"
+              ],
+              "seq": 70,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "QD",
+                "007"
+              ],
+              "field": "id",
+              "values": [
+                "P007"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "005"
+              ],
+              "seq": 52,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [
+                "QD",
+                "004"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "005"
+              ],
+              "seq": 49,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "008"
+              ],
+              "seq": 73,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "D",
+              "via": [
+                "NB",
+                "007"
+              ],
+              "field": "id",
+              "values": [
+                "P007"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "008"
+              ],
+              "seq": 76,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "006"
+              ],
+              "field": "id",
+              "values": [
+                "P007"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "003"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "007"
+              ],
+              "seq": 67,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "007"
+              ],
+              "field": "id",
+              "values": [
+                "P007"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "WH",
+                "004"
+              ],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "007"
+              ],
+              "seq": 64,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P007"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -3438,24 +5522,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-02",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -3566,24 +5689,185 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "C"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "003"
+              ],
+              "items": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "002"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-02",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "bundle",
+              "values": [
+                "A"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -3799,20 +6083,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -3899,20 +6226,283 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "B"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "003"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-20",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "005"
+              ],
+              "seq": 46,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "005"
+              ],
+              "seq": 49,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "005"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "add",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-11",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "add",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-11",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "005"
+              ],
+              "seq": 52,
+              "received": "2026-04-20",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -4136,28 +6726,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-09",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -4282,28 +6907,219 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "A"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-15",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-19",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-19",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "003"
+              ],
+              "items": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-09",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-19",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "002"
+              ],
+              "items": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -4846,92 +7662,63 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "Z"
-          },
-          {
-            "order": "P002",
-            "receiver": "Z"
-          },
-          {
-            "order": "P003",
-            "receiver": "Z"
-          },
-          {
-            "order": "P004",
-            "receiver": "Z"
-          },
-          {
-            "order": "P005",
-            "receiver": "Z"
-          },
-          {
-            "order": "P006",
-            "receiver": "Z"
-          },
-          {
-            "order": "P007",
-            "receiver": "Z"
-          },
-          {
-            "order": "P008",
-            "receiver": "Z"
-          },
-          {
-            "order": "P009",
-            "receiver": "Z"
-          },
-          {
-            "order": "P010",
-            "receiver": "Z"
-          },
-          {
-            "order": "P011",
-            "receiver": "Z"
-          },
-          {
-            "order": "P012",
-            "receiver": "Z"
-          },
-          {
-            "order": "P013",
-            "receiver": "Z"
-          },
-          {
-            "order": "P014",
-            "receiver": "Z"
-          },
-          {
-            "order": "P015",
-            "receiver": "Z"
-          },
-          {
-            "order": "P016",
-            "receiver": "Z"
-          },
-          {
-            "order": "P017",
-            "receiver": "Z"
-          },
-          {
-            "order": "P018",
-            "receiver": "Z"
-          },
-          {
-            "order": "P019",
-            "receiver": "Z"
-          },
-          {
-            "order": "P020",
-            "receiver": "Z"
-          },
-          {
-            "order": "P021",
-            "receiver": "Z"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            }
+          ]
+        }
       },
       "after": {
         "accounts": [
@@ -5327,92 +8114,1673 @@
             ]
           }
         ],
-        "mandates": [
-          {
-            "order": "P001",
-            "receiver": "B"
-          },
-          {
-            "order": "P002",
-            "receiver": "C"
-          },
-          {
-            "order": "P003",
-            "receiver": "D"
-          },
-          {
-            "order": "P004",
-            "receiver": "A"
-          },
-          {
-            "order": "P005",
-            "receiver": "C"
-          },
-          {
-            "order": "P006",
-            "receiver": "F"
-          },
-          {
-            "order": "P007",
-            "receiver": "G"
-          },
-          {
-            "order": "P008",
-            "receiver": "A"
-          },
-          {
-            "order": "P009",
-            "receiver": "E"
-          },
-          {
-            "order": "P010",
-            "receiver": "D"
-          },
-          {
-            "order": "P011",
-            "receiver": "G"
-          },
-          {
-            "order": "P012",
-            "receiver": "B"
-          },
-          {
-            "order": "P013",
-            "receiver": "H"
-          },
-          {
-            "order": "P014",
-            "receiver": "H"
-          },
-          {
-            "order": "P015",
-            "receiver": "G"
-          },
-          {
-            "order": "P016",
-            "receiver": "H"
-          },
-          {
-            "order": "P017",
-            "receiver": "D"
-          },
-          {
-            "order": "P018",
-            "receiver": "E"
-          },
-          {
-            "order": "P019",
-            "receiver": "Z"
-          },
-          {
-            "order": "P020",
-            "receiver": "F"
-          },
-          {
-            "order": "P021",
-            "receiver": "A"
-          }
-        ]
+        "mandates": {
+          "cutoff": "2026-04-18",
+          "files": [
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "022"
+              ],
+              "seq": 202,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "014"
+              ],
+              "seq": 127,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "013"
+              ],
+              "items": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "027"
+              ],
+              "seq": 247,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "027"
+              ],
+              "items": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "006"
+              ],
+              "seq": 61,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "016"
+              ],
+              "seq": 148,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "015"
+              ],
+              "field": "id",
+              "values": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "011"
+              ],
+              "seq": 103,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "009"
+              ],
+              "field": "id",
+              "values": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "018"
+              ],
+              "seq": 169,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "007"
+              ],
+              "seq": 70,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "007"
+              ],
+              "items": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "027"
+              ],
+              "seq": 250,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "027"
+              ],
+              "items": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "002"
+              ],
+              "seq": 22,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "013"
+              ],
+              "seq": 118,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "NB",
+                "012"
+              ],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "005"
+              ],
+              "seq": 46,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "019"
+              ],
+              "seq": 178,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "G",
+              "via": [
+                "QD",
+                "019"
+              ],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "023"
+              ],
+              "seq": 208,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "022"
+              ],
+              "field": "id",
+              "values": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "014"
+              ],
+              "seq": 130,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "014"
+              ],
+              "items": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "017"
+              ],
+              "seq": 160,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "017"
+              ],
+              "items": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "020"
+              ],
+              "seq": 187,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "020"
+              ],
+              "items": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "025"
+              ],
+              "seq": 229,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "016"
+              ],
+              "seq": 151,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "016"
+              ],
+              "items": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "026"
+              ],
+              "seq": 241,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "025"
+              ],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "WH",
+                "010"
+              ],
+              "seq": 91,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "009"
+              ],
+              "items": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "004"
+              ],
+              "seq": 37,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "003"
+              ],
+              "items": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "010"
+              ],
+              "seq": 97,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "010"
+              ],
+              "items": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "015"
+              ],
+              "seq": 136,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "012"
+              ],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "005"
+              ],
+              "seq": 49,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "024"
+              ],
+              "seq": 220,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "024"
+              ],
+              "items": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "006"
+              ],
+              "seq": 58,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "C",
+              "via": [
+                "WH",
+                "006"
+              ],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "001"
+              ],
+              "seq": 13,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "001"
+              ],
+              "items": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "026"
+              ],
+              "seq": 238,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "H",
+              "via": [
+                "WH",
+                "026"
+              ],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "006"
+              ],
+              "seq": 55,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "NB",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "003"
+              ],
+              "seq": 28,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "008"
+              ],
+              "seq": 73,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "007"
+              ],
+              "items": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "023"
+              ],
+              "seq": 211,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "022"
+              ],
+              "items": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "012"
+              ],
+              "seq": 112,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "012"
+              ],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "004"
+              ],
+              "seq": 40,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "004"
+              ],
+              "items": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "WH",
+                "007"
+              ],
+              "seq": 64,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "006"
+              ],
+              "items": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "020"
+              ],
+              "seq": 184,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "019"
+              ],
+              "items": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "008"
+              ],
+              "seq": 79,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "010"
+              ],
+              "seq": 94,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "010"
+              ],
+              "items": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "002"
+              ],
+              "seq": 25,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [
+                "QD",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "028"
+              ],
+              "seq": 256,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "026"
+              ],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "015"
+              ],
+              "seq": 139,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "019"
+              ],
+              "seq": 172,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "018"
+              ],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "014"
+              ],
+              "seq": 133,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "014"
+              ],
+              "items": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "024"
+              ],
+              "seq": 217,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "023"
+              ],
+              "items": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "020"
+              ],
+              "seq": 181,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "018"
+              ],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "025"
+              ],
+              "seq": 226,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "009"
+              ],
+              "seq": 85,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "D",
+              "via": [
+                "WH",
+                "009"
+              ],
+              "field": "id",
+              "values": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "001"
+              ],
+              "seq": 16,
+              "received": "2026-04-10",
+              "start": "2026-03-01",
+              "end": "2026-04-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "017"
+              ],
+              "seq": 157,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "017"
+              ],
+              "items": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "011"
+              ],
+              "seq": 106,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "018"
+              ],
+              "seq": 166,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "022"
+              ],
+              "seq": 199,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "QD",
+                "003"
+              ],
+              "seq": 31,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "002"
+              ],
+              "items": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "003"
+              ],
+              "seq": 34,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "003"
+              ],
+              "items": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "013"
+              ],
+              "seq": 121,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "011"
+              ],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "WH",
+                "027"
+              ],
+              "seq": 244,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "026"
+              ],
+              "items": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "025"
+              ],
+              "seq": 232,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "025"
+              ],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "009"
+              ],
+              "seq": 82,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "012"
+              ],
+              "seq": 115,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [
+                "QD",
+                "012"
+              ],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "016"
+              ],
+              "seq": 145,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "F",
+              "via": [
+                "NB",
+                "015"
+              ],
+              "field": "id",
+              "values": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "004"
+              ],
+              "seq": 43,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "002"
+              ],
+              "field": "id",
+              "values": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "015"
+              ],
+              "seq": 142,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "021"
+              ],
+              "seq": 193,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "021"
+              ],
+              "items": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "022"
+              ],
+              "seq": 205,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "E",
+              "via": [
+                "QD",
+                "022"
+              ],
+              "field": "id",
+              "values": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "024"
+              ],
+              "seq": 223,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "022"
+              ],
+              "field": "id",
+              "values": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "017"
+              ],
+              "seq": 154,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "016"
+              ],
+              "items": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "009"
+              ],
+              "seq": 88,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "008"
+              ],
+              "field": "id",
+              "values": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "002"
+              ],
+              "seq": 19,
+              "received": "2026-04-18",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001",
+                "P012"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "NB",
+                "023"
+              ],
+              "seq": 214,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "QD",
+                "023"
+              ],
+              "items": [
+                "P009",
+                "P018"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "019"
+              ],
+              "seq": 175,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "WH",
+                "019"
+              ],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "012"
+              ],
+              "seq": 109,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "011"
+              ],
+              "seq": 100,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "010"
+              ],
+              "items": [
+                "P003",
+                "P010",
+                "P017"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "001"
+              ],
+              "seq": 10,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "B",
+              "via": [],
+              "field": "id",
+              "values": [
+                "P001"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "QD",
+                "008"
+              ],
+              "seq": 76,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "WH",
+                "006"
+              ],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "018"
+              ],
+              "seq": 163,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "NB",
+                "015"
+              ],
+              "field": "id",
+              "values": [
+                "P006",
+                "P020"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "021"
+              ],
+              "seq": 190,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "020"
+              ],
+              "items": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "021"
+              ],
+              "seq": 196,
+              "received": "2026-04-30",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "019"
+              ],
+              "field": "id",
+              "values": [
+                "P007",
+                "P011",
+                "P015"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "WH",
+                "026"
+              ],
+              "seq": 235,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "A",
+              "via": [
+                "NB",
+                "025"
+              ],
+              "field": "id",
+              "values": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "drop",
+              "key": [
+                "NB",
+                "013"
+              ],
+              "seq": 124,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "013"
+              ],
+              "items": [
+                "P004",
+                "P008",
+                "P021"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "WH",
+                "028"
+              ],
+              "seq": 253,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "NB",
+                "027"
+              ],
+              "items": [
+                "P013",
+                "P014",
+                "P016"
+              ]
+            },
+            {
+              "kind": "void",
+              "key": [
+                "QD",
+                "007"
+              ],
+              "seq": 67,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "ref": [
+                "WH",
+                "007"
+              ],
+              "items": [
+                "P002",
+                "P005"
+              ]
+            },
+            {
+              "kind": "grant",
+              "key": [
+                "NB",
+                "005"
+              ],
+              "seq": 52,
+              "received": "2026-04-10",
+              "start": "2026-04-01",
+              "end": "2026-05-01",
+              "to": "Z",
+              "via": [
+                "QD",
+                "005"
+              ],
+              "field": "id",
+              "values": [
+                "P002",
+                "P005"
+              ]
+            }
+          ]
+        }
       },
       "old": {
         "normal": {
@@ -6103,6 +10471,363 @@
               0
             ],
             "draw": 18,
+            "changed": 0
+          }
+        ],
+        "worst": "S01"
+      }
+    },
+    {
+      "index": 1,
+      "name": "撤销通知即使被撤销也永久有效",
+      "wrong": {
+        "normal": {
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "draw": 0,
+          "paid": {
+            "P001": 0,
+            "P002": 0,
+            "P003": 0
+          }
+        },
+        "open": [
+          {
+            "order": "P001",
+            "gap": -900
+          },
+          {
+            "order": "P003",
+            "gap": -600
+          }
+        ],
+        "stress": [
+          {
+            "id": "S01",
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "draw": 0,
+            "changed": 0
+          },
+          {
+            "id": "S02",
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "draw": 0,
+            "changed": 0
+          },
+          {
+            "id": "S03",
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "draw": 0,
+            "changed": 0
+          }
+        ],
+        "worst": "S01"
+      }
+    },
+    {
+      "index": 2,
+      "name": "丢失范围增补附件",
+      "wrong": {
+        "normal": {
+          "levels": [
+            49,
+            0,
+            0
+          ],
+          "draw": 49,
+          "paid": {
+            "P005": 0,
+            "P002": 40,
+            "P001": 9,
+            "P003": 0,
+            "P004": 0
+          }
+        },
+        "open": [
+          {
+            "order": "P001",
+            "gap": -25
+          },
+          {
+            "order": "P002",
+            "gap": 40
+          },
+          {
+            "order": "P003",
+            "gap": -27
+          },
+          {
+            "order": "P004",
+            "gap": -48
+          }
+        ],
+        "stress": [
+          {
+            "id": "S01",
+            "levels": [
+              49,
+              0,
+              0
+            ],
+            "draw": 49,
+            "changed": 0
+          },
+          {
+            "id": "S02",
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "draw": 0,
+            "changed": 2
+          },
+          {
+            "id": "S03",
+            "levels": [
+              49,
+              0,
+              0
+            ],
+            "draw": 49,
+            "changed": 0
+          }
+        ],
+        "worst": "S02"
+      }
+    },
+    {
+      "index": 4,
+      "name": "同一范围仍看收件先后，不执行签发顺位修订",
+      "wrong": {
+        "normal": {
+          "levels": [
+            0,
+            7,
+            1
+          ],
+          "draw": 8,
+          "paid": {
+            "P005": 7,
+            "P006": 0,
+            "P003": 0,
+            "P004": 0,
+            "P002": 1,
+            "P001": 0
+          }
+        },
+        "open": [
+          {
+            "order": "P001",
+            "gap": -9
+          },
+          {
+            "order": "P002",
+            "gap": 1
+          },
+          {
+            "order": "P003",
+            "gap": -6
+          },
+          {
+            "order": "P004",
+            "gap": -5
+          },
+          {
+            "order": "P005",
+            "gap": 7
+          },
+          {
+            "order": "P006",
+            "gap": -2
+          }
+        ],
+        "stress": [
+          {
+            "id": "S01",
+            "levels": [
+              0,
+              7,
+              0
+            ],
+            "draw": 7,
+            "changed": 1
+          },
+          {
+            "id": "S02",
+            "levels": [
+              0,
+              7,
+              1
+            ],
+            "draw": 8,
+            "changed": 0
+          },
+          {
+            "id": "S03",
+            "levels": [
+              0,
+              0,
+              1
+            ],
+            "draw": 1,
+            "changed": 1
+          }
+        ],
+        "worst": "S03"
+      }
+    },
+    {
+      "index": 6,
+      "name": "把截止日当天收件排除在外",
+      "wrong": {
+        "normal": {
+          "levels": [
+            18,
+            19,
+            5
+          ],
+          "draw": 42,
+          "paid": {
+            "P001": 15,
+            "P004": 18,
+            "P002": 3,
+            "P003": 1,
+            "P005": 5
+          }
+        },
+        "open": [
+          {
+            "order": "P002",
+            "gap": 3
+          },
+          {
+            "order": "P003",
+            "gap": -11
+          },
+          {
+            "order": "P005",
+            "gap": 5
+          }
+        ],
+        "stress": [
+          {
+            "id": "S01",
+            "levels": [
+              0,
+              19,
+              5
+            ],
+            "draw": 24,
+            "changed": 2
+          },
+          {
+            "id": "S02",
+            "levels": [
+              18,
+              19,
+              0
+            ],
+            "draw": 37,
+            "changed": 1
+          },
+          {
+            "id": "S03",
+            "levels": [
+              18,
+              0,
+              5
+            ],
+            "draw": 23,
+            "changed": 2
+          }
+        ],
+        "worst": "S01"
+      }
+    },
+    {
+      "index": 10,
+      "name": "补交原件无论何时收到都采纳",
+      "wrong": {
+        "normal": {
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "draw": 1,
+          "paid": {
+            "P005": 0,
+            "P004": 1,
+            "P003": 0,
+            "P002": 0,
+            "P001": 0
+          }
+        },
+        "open": [
+          {
+            "order": "P001",
+            "gap": -999999999
+          },
+          {
+            "order": "P003",
+            "gap": -666666666
+          }
+        ],
+        "stress": [
+          {
+            "id": "S01",
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "draw": 0,
+            "changed": 1
+          },
+          {
+            "id": "S02",
+            "levels": [
+              1,
+              0,
+              0
+            ],
+            "draw": 1,
+            "changed": 0
+          },
+          {
+            "id": "S03",
+            "levels": [
+              1,
+              0,
+              0
+            ],
+            "draw": 1,
+            "changed": 0
+          },
+          {
+            "id": "S04",
+            "levels": [
+              1,
+              0,
+              0
+            ],
+            "draw": 1,
             "changed": 0
           }
         ],
