@@ -1,0 +1,96 @@
+{
+  "cutoff": "2026-05-31",
+  "accounts": [
+    {
+      "account": "CN07",
+      "source": "N",
+      "local": "004"
+    },
+    {
+      "account": "CN07",
+      "source": "GL",
+      "local": "07"
+    },
+    {
+      "account": "CN12",
+      "source": "S",
+      "local": "004"
+    },
+    {
+      "account": "CN12",
+      "source": "GL",
+      "local": "12"
+    }
+  ],
+  "pages": [
+    {
+      "source": "S",
+      "local": "004",
+      "opening": 78000,
+      "movements": [
+        {
+          "no": "07",
+          "v": "1",
+          "ref": "001",
+          "state": "posted",
+          "date": "31/05/2026",
+          "total": 77745
+        }
+      ]
+    },
+    {
+      "source": "N",
+      "local": "004",
+      "columns": [
+        "state",
+        "utc",
+        "no",
+        "v",
+        "amount",
+        "ref",
+        "dc"
+      ],
+      "rows": [
+        [
+          "posted",
+          "2026-05-27T16:00:00Z",
+          "07",
+          "1",
+          "1.200,00",
+          "001",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "journals": [
+    {
+      "local": "07",
+      "day": "2026-04-29",
+      "lines": [
+        {
+          "no": "01",
+          "v": "1",
+          "ref": "001",
+          "state": "posted",
+          "debit": "1,201.30",
+          "credit": ""
+        }
+      ]
+    },
+    {
+      "local": "12",
+      "day": "2026-05-29",
+      "lines": [
+        {
+          "no": "01",
+          "v": "1",
+          "ref": "001",
+          "state": "posted",
+          "debit": "",
+          "credit": "2.50"
+        }
+      ]
+    }
+  ]
+}

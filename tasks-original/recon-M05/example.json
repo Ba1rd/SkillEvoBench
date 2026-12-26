@@ -1,0 +1,103 @@
+{
+  "accounts": [
+    {
+      "id": "A",
+      "cash": 90,
+      "cap": 100
+    },
+    {
+      "id": "B",
+      "cash": 0,
+      "cap": 60
+    },
+    {
+      "id": "Z",
+      "cash": 0,
+      "cap": 0
+    }
+  ],
+  "orders": [
+    {
+      "id": "P002",
+      "payer": "B",
+      "face": 70,
+      "tier": 2,
+      "bundle": "",
+      "due": "2026-04-05"
+    },
+    {
+      "id": "P001",
+      "payer": "A",
+      "face": 80,
+      "tier": 1,
+      "bundle": "",
+      "due": "2026-04-06"
+    }
+  ],
+  "bank": [
+    {
+      "order": "P001",
+      "state": "pending",
+      "fen": 7
+    },
+    {
+      "order": "P001",
+      "state": "posted",
+      "fen": 80
+    }
+  ],
+  "shocks": [
+    {
+      "id": "S02",
+      "frozen": [
+        "B"
+      ]
+    },
+    {
+      "id": "S01",
+      "frozen": [
+        "A"
+      ]
+    }
+  ],
+  "mandates": {
+    "cutoff": "2026-04-15",
+    "files": [
+      {
+        "kind": "void",
+        "key": [
+          "QD",
+          "001"
+        ],
+        "seq": 13,
+        "received": "2026-04-10",
+        "start": "2026-04-01",
+        "end": "2026-05-01",
+        "ref": [
+          "WH",
+          "001"
+        ],
+        "items": [
+          "P001"
+        ]
+      },
+      {
+        "kind": "grant",
+        "key": [
+          "WH",
+          "001"
+        ],
+        "seq": 10,
+        "received": "2026-04-10",
+        "start": "2026-04-01",
+        "end": "2026-05-01",
+        "to": "B",
+        "via": [],
+        "field": "id",
+        "values": [
+          "P001"
+        ]
+      }
+    ]
+  }
+}

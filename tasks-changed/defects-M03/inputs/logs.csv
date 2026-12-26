@@ -1,7 +1,0 @@
-id,lot,station,source,reason
-D321-0000,T321-0,F,line,暗屏;复测LCD暗屏
-D321-0005,T321-1,F,line,裂痕;未知;LCD暗屏
-D321-0004,T321-0,F,return,LCD暗屏;无声;暗屏
-D321-0001,T321-1,Q,return,裂痕;无声
-D321-0003,T321-1,Q,line,外壳裂痕;暗屏;裂痕
-D321-0002,T321-0,F,demo,无声
