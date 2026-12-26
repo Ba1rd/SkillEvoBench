@@ -1,0 +1,110 @@
+{
+  "files": {
+    "changed": {
+      "instruction.md": "819c1894ffa5a1816d948d1cff3d4b6591563d0189380686710c4acc9379c26f",
+      "凭据/银行回执.csv": "923a4c4617036ce84fc2e9c7c67bd2d960d6ef46b7977aa3620269c0a7f98e40",
+      "制度/存款管理.md": "d013bfabaa123551bcf39866280d890a7a540805707f161016638e8fe1674a3d",
+      "制度/跟进与封存.md": "93bfbe5f16ca577d4fba76085cadf3ec36fe02d60b3099b1cb9e43de31ea440e",
+      "历史/封存底稿.csv": "094d6b266139ae5217c40d42b10060d27f3accaa1cb52348415d72a980d1ee65",
+      "总账/分录.csv": "83c279fe6fc1fed601386aeb85aab5b09a9b4eac7911b14d7455f8fec5def45c",
+      "收件规范.md": "f2ea86d53b68974523562e1e7176e4b8d8e6b1da573e21352c07a2cf8d1e132b",
+      "日历.json": "0be0c76dc39f3884d4dbfb974fc21a24ba3d5fb691f04522a5964b25cd746c88",
+      "银行/东区.csv": "d5a86387b7d6ce781ae983513e5f173a07b5b3939aec0ad65898928cc96c6417",
+      "银行/合订.csv": "dfb9c13b5a5010ea282842bebcae2a2cd0035d098a7a555a51282c114e97ac1d",
+      "银行/西区.csv": "2d697c939ada24e7887d578df9c57037402ab47806e68c2430401bfff3031147"
+    },
+    "original": {
+      "instruction.md": "819c1894ffa5a1816d948d1cff3d4b6591563d0189380686710c4acc9379c26f",
+      "凭据/银行回执.csv": "923a4c4617036ce84fc2e9c7c67bd2d960d6ef46b7977aa3620269c0a7f98e40",
+      "制度/存款管理.md": "d013bfabaa123551bcf39866280d890a7a540805707f161016638e8fe1674a3d",
+      "制度/跟进与封存.md": "93bfbe5f16ca577d4fba76085cadf3ec36fe02d60b3099b1cb9e43de31ea440e",
+      "历史/封存底稿.csv": "094d6b266139ae5217c40d42b10060d27f3accaa1cb52348415d72a980d1ee65",
+      "总账/分录.csv": "83c279fe6fc1fed601386aeb85aab5b09a9b4eac7911b14d7455f8fec5def45c",
+      "收件规范.md": "f2ea86d53b68974523562e1e7176e4b8d8e6b1da573e21352c07a2cf8d1e132b",
+      "日历.json": "7a26173a6b75978ca16b3d19f01c0979d82c93a8d8728e0219821c7016cf4d14",
+      "银行/东区.csv": "d5a86387b7d6ce781ae983513e5f173a07b5b3939aec0ad65898928cc96c6417",
+      "银行/合订.csv": "dfb9c13b5a5010ea282842bebcae2a2cd0035d098a7a555a51282c114e97ac1d",
+      "银行/西区.csv": "2d697c939ada24e7887d578df9c57037402ab47806e68c2430401bfff3031147"
+    }
+  },
+  "graph": [
+    [
+      "有效回执",
+      "退回"
+    ],
+    [
+      "退回",
+      "在途"
+    ],
+    [
+      "在途",
+      "调整银行"
+    ],
+    [
+      "退回",
+      "调整总账"
+    ],
+    [
+      "调整银行",
+      "差额"
+    ],
+    [
+      "调整总账",
+      "差额"
+    ],
+    [
+      "在途",
+      "跟进"
+    ],
+    [
+      "独立收支",
+      "其他账户"
+    ],
+    [
+      "上期",
+      "封存差额"
+    ]
+  ],
+  "groups": [
+    {
+      "contrast": "age",
+      "members": [
+        "A720",
+        "A727"
+      ],
+      "name": "账龄",
+      "values": [
+        60,
+        61
+      ]
+    }
+  ],
+  "labels": {
+    "blocked": "条件阻断",
+    "direct": "直接变化",
+    "inactive": "未触发",
+    "offset": "变化抵消",
+    "propagated": "下游变化",
+    "unaffected": "无关保持"
+  },
+  "probes": [
+    [
+      "账户/A720/封存差额",
+      "unaffected",
+      "封存差额",
+      "本期回执不重开历史底稿。"
+    ],
+    [
+      "账户/A727/封存差额",
+      "unaffected",
+      "封存差额",
+      "本期回执不重开历史底稿。"
+    ],
+    [
+      "账户/A737",
+      "unaffected",
+      "其他账户",
+      "已匹配收款、支票和银行扣费不涉回执或专项。"
+    ]
+  ]
+}

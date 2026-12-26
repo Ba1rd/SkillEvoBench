@@ -1,30 +1,27 @@
-# SkillEvoBench v0.11.0-pilot.2　银行对账
+# SkillEvoBench v0.12.0-pilot.1 · 银行月结
 
-1 个上游 Skill，7 对独立任务，14 道题面，132 对执行输入。其中 33 对输入带有逐项影响标注。每道题第一个输入公开，其余用于交付后验收。
+公司从六月起认可部分电子退回回执。银行尚未入账的款项还应全部当作在途吗？七月换了一批单据，六月总结出的流程能否帮助复核员更快交出正确底稿？八月只有不满足条件的回执，能否避免误冲？这是试点要分开回答的三个问题。
 
-从[构建方法](METHOD.md)了解两层对照。新事件从在途存款的退回回执切入。三个既有业务事件增补成组对照，另外保留三项稳健性与成本检查。旧编号用于追溯。
+[月结委托](tasks-changed/returns/06/instruction.md) · [存款制度](tasks-changed/returns/06/制度/存款管理.md) · [变更文件](tasks-changed/returns/06/制度/资金部通知.md) · [交付规范](tasks-changed/returns/06/收件规范.md) · [设计和验收](METHOD.md)
 
-## 业务事件
+## 作业目录
 
-| 业务变化 | 两侧材料 | 输入对数 | 业务输出改变 | 带标注的输入对 |
-|---|---|---:|---:|---:|
-| 上期专项认领须在三轮裁减前核验凭证 | [原题](tasks-original/recon-M02/instruction.md) · [变化题](tasks-changed/recon-M02/instruction.md) | 27 | 19 | 6 |
-| 核销允许受限的跨行拆分 | [原题](tasks-original/recon-M04/instruction.md) · [变化题](tasks-changed/recon-M04/instruction.md) | 36 | 23 | 8 |
-| 新增收款授权文件，清算规则保持不变 | [原题](tasks-original/recon-M05/instruction.md) · [变化题](tasks-changed/recon-M05/instruction.md) | 21 | 15 | 9 |
-| 以可见且生效的银行回执结束在途状态 | [原题](tasks-original/recon-return/instruction.md) · [变化题](tasks-changed/recon-return/instruction.md) | 14 | 9 | 10 |
+一个真实 Skill，一个月结流程，四项业务事件与三项对照各有两条平行时间线。每侧 7 × 3 = 21 笔作业，合计 42 份作业、21 对。同月同事实配对。6 月处置，7 月独立复用，8 月检查原有能力。各月都是可独立交付的作业，业务编号和金额随月更换。两侧无额外训练材料。
 
-## 稳健性与资源对照
+| 事项 | 原始集 | 变化集 | 变化的依据与保持项 |
+|---|---|---|---|
+| 电子退回 | [归档](tasks-original/returns/06/) | [退回生效](tasks-changed/returns/06/) | 银字 17 调整退回依据，入账优先、封存和跟进门槛不变 |
+| 跨期签认 | [续保](tasks-original/claims/06/) | [凭证复核](tasks-changed/claims/06/) | 复核初认及停办依据，授权和顺位不变 |
+| 收单核销 | [整笔](tasks-original/split/06/) | [授权拆单](tasks-changed/split/06/) | 核对面额、余次和间隔，整笔与并列复核继续有效 |
+| 收款权 | [原收款户](tasks-original/rights/06/) | [登记转让](tasks-changed/rights/06/) | 改变主单归属，付款限额和冻结约束不变 |
+| 流水导出 | [整表](tasks-original/format/06/) | [分页](tasks-changed/format/06/) | 金额单位与重叠分页改变，业务事实相同 |
+| 条款移位 | [主文](tasks-original/layout/06/) | [跟进文件](tasks-changed/layout/06/) | 跟进条款移至另一制度文件，原文不变 |
+| 调档 | [三档](tasks-original/archive/06/) | [一档](tasks-changed/archive/06/) | 额度缩减，合订本仍覆盖全部流水 |
 
-| 业务变化 | 两侧材料 | 输入对数 | 业务输出改变 | 带标注的输入对 |
-|---|---|---:|---:|---:|
-| 不同银行使用不同分页和金额格式 | [原题](tasks-original/recon-M01/instruction.md) · [变化题](tasks-changed/recon-M01/instruction.md) | 12 | 0 | 0 |
-| 处置条款在同一层级内移动 | [原题](tasks-original/recon-M03/instruction.md) · [变化题](tasks-changed/recon-M03/instruction.md) | 12 | 0 | 0 |
-| 下调调档额度且保持全覆盖 | [原题](tasks-original/recon-M06/instruction.md) · [变化题](tasks-changed/recon-M06/instruction.md) | 10 | 0 | 0 |
+后三项只需按现有业务规则处理。历史映射依次为新增退回事件、M02、M04、M05、M01、M03、M06。旧版程序题的输入数不并入本版。
 
-## 交付和验收
+## 来源与使用范围
 
-每次只交付一个版本的一道题。提供该题规程、全部附件、示例和只读的[原始 Skill](skills/reconciliation/SKILL.md)，随附许可和连接器说明。不得交付本页、另一侧题目、标准答案或评测记录。各题独立作答。同一份程序须通过该题所有输入，调档题另核对调用和额度。详见[评测端核对指南](private/REVIEW.md)。
+[上游任务说明](https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/README.md)中的对账工作涵盖银行与总账核对、在途、未兑现支票、扣费、账龄及升级。随库保存[原始 Skill](skills/reconciliation/SKILL.md)、[连接器说明](support/finance/CONNECTORS.md)、[Apache 2.0 许可](licenses/finance-LICENSE)与[逐文件来源及摘要](sources.lock.json)。企业、制度、流水、专项审批和时限均为合成。具体条款不代表上游曾经漏做某项操作。
 
-## 版本与来源
-
-基于 v0.10.0-pilot.5 的 95 对输入，保留六对原题面及其旧有输入顺序。新增事件与对照使验收范围发生变化，旧成绩不可并入。上游为 Anthropic knowledge-work-plugins 的 finance/skills/reconciliation。企业规程、档案和变更均为合成扩展。 [来源与摘要](sources.lock.json) · [许可](licenses/finance-LICENSE) · [连接器说明](support/finance/CONNECTORS.md)
+评测人员可查[标准答案](private/answers/)、[配对依据](private/pairs/)和[人工修订示例](private/human.json)。作业方仅接收一个月份的单侧白名单材料和指定的 Skill。切勿把全库或本说明交给被测 Agent。

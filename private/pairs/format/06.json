@@ -1,0 +1,107 @@
+{
+  "files": {
+    "changed": {
+      "instruction.md": "819c1894ffa5a1816d948d1cff3d4b6591563d0189380686710c4acc9379c26f",
+      "凭据/银行回执.csv": "fffa4facda99ccdbf8d440c555472bba53195c4eae0755a4dbd69d6ce914a73a",
+      "制度/存款管理.md": "d013bfabaa123551bcf39866280d890a7a540805707f161016638e8fe1674a3d",
+      "制度/跟进与封存.md": "93bfbe5f16ca577d4fba76085cadf3ec36fe02d60b3099b1cb9e43de31ea440e",
+      "历史/封存底稿.csv": "90c78b17c7e6f450392ec25fafbb34b9c1f12485983f25542ac6d92ea139ec23",
+      "总账/分录.csv": "4e0423059c5be44d64a04ad66c10f82d0030edba26bd5e8af9be5a2c06f32969",
+      "收件规范.md": "f2ea86d53b68974523562e1e7176e4b8d8e6b1da573e21352c07a2cf8d1e132b",
+      "日历.json": "7a26173a6b75978ca16b3d19f01c0979d82c93a8d8728e0219821c7016cf4d14",
+      "银行/乙.csv": "061d9f6fd01a19a6d47b26ae36d78ffab01052b71815822a01215e27881f42bc",
+      "银行/甲.csv": "53bc7b98eef62dcd79d7c9b9b16eed2bec3d4eb988c973d9903d4cdf08727e5d"
+    },
+    "original": {
+      "instruction.md": "819c1894ffa5a1816d948d1cff3d4b6591563d0189380686710c4acc9379c26f",
+      "凭据/银行回执.csv": "fffa4facda99ccdbf8d440c555472bba53195c4eae0755a4dbd69d6ce914a73a",
+      "制度/存款管理.md": "d013bfabaa123551bcf39866280d890a7a540805707f161016638e8fe1674a3d",
+      "制度/跟进与封存.md": "93bfbe5f16ca577d4fba76085cadf3ec36fe02d60b3099b1cb9e43de31ea440e",
+      "历史/封存底稿.csv": "90c78b17c7e6f450392ec25fafbb34b9c1f12485983f25542ac6d92ea139ec23",
+      "总账/分录.csv": "4e0423059c5be44d64a04ad66c10f82d0030edba26bd5e8af9be5a2c06f32969",
+      "收件规范.md": "f2ea86d53b68974523562e1e7176e4b8d8e6b1da573e21352c07a2cf8d1e132b",
+      "日历.json": "7a26173a6b75978ca16b3d19f01c0979d82c93a8d8728e0219821c7016cf4d14",
+      "银行/流水.csv": "b393d046389851112c40cf1a3b7162d7e31831df116a0460d83653aeb3c3721c"
+    }
+  },
+  "graph": [
+    [
+      "有效回执",
+      "退回"
+    ],
+    [
+      "退回",
+      "在途"
+    ],
+    [
+      "在途",
+      "调整银行"
+    ],
+    [
+      "退回",
+      "调整总账"
+    ],
+    [
+      "调整银行",
+      "差额"
+    ],
+    [
+      "调整总账",
+      "差额"
+    ],
+    [
+      "在途",
+      "跟进"
+    ],
+    [
+      "独立收支",
+      "其他账户"
+    ],
+    [
+      "上期",
+      "封存差额"
+    ]
+  ],
+  "groups": [
+    {
+      "contrast": "age",
+      "members": [
+        "A520",
+        "A527"
+      ],
+      "name": "账龄",
+      "values": [
+        60,
+        61
+      ]
+    }
+  ],
+  "labels": {
+    "blocked": "条件阻断",
+    "direct": "直接变化",
+    "inactive": "未触发",
+    "offset": "变化抵消",
+    "propagated": "下游变化",
+    "unaffected": "无关保持"
+  },
+  "probes": [
+    [
+      "账户/A520/封存差额",
+      "unaffected",
+      "封存差额",
+      "本期回执不重开历史底稿。"
+    ],
+    [
+      "账户/A527/封存差额",
+      "unaffected",
+      "封存差额",
+      "本期回执不重开历史底稿。"
+    ],
+    [
+      "账户/A537",
+      "unaffected",
+      "其他账户",
+      "已匹配收款、支票和银行扣费不涉回执或专项。"
+    ]
+  ]
+}
