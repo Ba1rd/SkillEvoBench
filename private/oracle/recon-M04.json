@@ -1,22 +1,22 @@
 {
   "cases": [
     {
-      "name": "先入账的款项也能用早期收款核销",
+      "name": "跨日两行共同入账",
       "before": {
         "banks": [
           {
             "id": "B22",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-03",
-            "net_cents": 5000
+            "day": "2024-03-01",
+            "net_cents": 400
           },
           {
             "id": "B11",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
+            "day": "2024-02-29",
+            "net_cents": 900
           }
         ],
         "receipts": [
@@ -24,25 +24,24 @@
             "id": "R8",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 2000
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
           },
           {
             "id": "R5",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-29",
-            "gross_cents": 3000
+            "gross_cents": 300,
+            "cuts": []
           }
         ],
-        "window_days": 2,
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
         "fixed_cents": 0,
         "bps": 0,
         "cap_cents": 0
@@ -53,15 +52,15 @@
             "id": "B22",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-03",
-            "net_cents": 5000
+            "day": "2024-03-01",
+            "net_cents": 400
           },
           {
             "id": "B11",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
+            "day": "2024-02-29",
+            "net_cents": 900
           }
         ],
         "receipts": [
@@ -69,126 +68,148 @@
             "id": "R8",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 2000
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
           },
           {
             "id": "R5",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-29",
-            "gross_cents": 3000
+            "gross_cents": 300,
+            "cuts": []
           }
         ],
-        "window_days": 2,
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
         "fixed_cents": 0,
         "bps": 0,
         "cap_cents": 0
       },
       "old": {
-        "matches": [
-          {
-            "bank_id": "B11",
-            "receipt_ids": [
-              "R8"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
+        "plans": 1,
+        "hits": [
+          [
+            "B11",
+            0
+          ],
+          [
+            "B22",
+            0
+          ]
         ],
+        "review": [],
+        "matches": [],
         "open_banks": [
+          "B11",
           "B22"
         ],
         "open_receipts": [
-          "R3",
-          "R5"
+          "R5",
+          "R8"
         ],
-        "review": [],
-        "net_cents": 5000
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
       },
       "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B11",
+            1
+          ],
+          [
+            "B22",
+            1
+          ]
+        ],
+        "review": [],
         "matches": [
-          {
-            "bank_id": "B11",
-            "receipt_ids": [
-              "R3",
-              "R5"
+          [
+            "B11",
+            [
+              [
+                "R5",
+                300
+              ],
+              [
+                "R8",
+                600
+              ]
             ],
-            "fee_cents": 0,
-            "lag_days": 2
-          },
-          {
-            "bank_id": "B22",
-            "receipt_ids": [
-              "R8"
+            0
+          ],
+          [
+            "B22",
+            [
+              [
+                "R8",
+                400
+              ]
             ],
-            "fee_cents": 0,
-            "lag_days": 2
-          }
+            0
+          ]
         ],
         "open_banks": [],
         "open_receipts": [],
-        "review": [],
-        "net_cents": 10000
+        "net_cents": 1300,
+        "peak_days": 2,
+        "cent_days": 1400,
+        "splits": 1
       }
     },
     {
-      "name": "一笔大额挤占两笔小额",
+      "name": "同户同额但分配不同",
       "before": {
         "banks": [
           {
-            "id": "B301",
+            "id": "B2",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-29",
-            "net_cents": 13000
+            "net_cents": 1000
           },
           {
-            "id": "B302",
+            "id": "B10",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 4000
-          },
-          {
-            "id": "B303",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
+            "day": "2024-02-29",
+            "net_cents": 1000
           }
         ],
         "receipts": [
           {
-            "id": "R9",
+            "id": "R2",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
+            "day": "2024-02-28",
+            "gross_cents": 1100,
+            "cuts": [
+              300,
+              200
+            ]
           },
           {
-            "id": "R8",
+            "id": "R10",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R12",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
+            "day": "2024-02-28",
+            "gross_cents": 900,
+            "cuts": [
+              100,
+              200
+            ]
           }
         ],
-        "window_days": 2,
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
         "fixed_cents": 0,
         "bps": 0,
         "cap_cents": 0
@@ -196,656 +217,156 @@
       "after": {
         "banks": [
           {
-            "id": "B301",
+            "id": "B2",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-29",
-            "net_cents": 13000
+            "net_cents": 1000
           },
           {
-            "id": "B302",
+            "id": "B10",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 4000
-          },
-          {
-            "id": "B303",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
+            "day": "2024-02-29",
+            "net_cents": 1000
           }
         ],
         "receipts": [
           {
-            "id": "R9",
+            "id": "R2",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
+            "day": "2024-02-28",
+            "gross_cents": 1100,
+            "cuts": [
+              300,
+              200
+            ]
           },
           {
-            "id": "R8",
+            "id": "R10",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R12",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
+            "day": "2024-02-28",
+            "gross_cents": 900,
+            "cuts": [
+              100,
+              200
+            ]
           }
         ],
-        "window_days": 2,
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
         "fixed_cents": 0,
         "bps": 0,
         "cap_cents": 0
       },
       "old": {
-        "matches": [
-          {
-            "bank_id": "B301",
-            "receipt_ids": [
-              "R12",
-              "R8",
-              "R9"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
+        "plans": 1,
+        "hits": [
+          [
+            "B10",
+            0
+          ],
+          [
+            "B2",
+            0
+          ]
         ],
-        "open_banks": [
-          "B302",
-          "B303"
-        ],
-        "open_receipts": [],
         "review": [],
-        "net_cents": 13000
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B302",
-            "receipt_ids": [
-              "R12"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B303",
-            "receipt_ids": [
-              "R8"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          }
-        ],
+        "matches": [],
         "open_banks": [
-          "B301"
+          "B10",
+          "B2"
         ],
         "open_receipts": [
-          "R9"
-        ],
-        "review": [
-          "B302"
-        ],
-        "net_cents": 9000
-      }
-    },
-    {
-      "name": "一笔可选时优先实收金额",
-      "before": {
-        "banks": [
-          {
-            "id": "B01",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 4100
-          },
-          {
-            "id": "B02",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 9300
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4100
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 5200
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B01",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 4100
-          },
-          {
-            "id": "B02",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 9300
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4100
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 5200
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B01",
-            "receipt_ids": [
-              "R1"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [
-          "B02"
-        ],
-        "open_receipts": [
+          "R10",
           "R2"
         ],
-        "review": [],
-        "net_cents": 4100
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
       },
       "new": {
-        "matches": [
-          {
-            "bank_id": "B02",
-            "receipt_ids": [
-              "R1",
-              "R2"
-            ],
-            "fee_cents": 0,
-            "lag_days": 2
-          }
+        "plans": 4,
+        "hits": [
+          [
+            "B10",
+            4
+          ],
+          [
+            "B2",
+            4
+          ]
         ],
-        "open_banks": [
-          "B01"
-        ],
-        "open_receipts": [],
-        "review": [],
-        "net_cents": 9300
-      }
-    },
-    {
-      "name": "三笔当日款优于单笔旧款",
-      "before": {
-        "banks": [
-          {
-            "id": "B04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 7300
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R0",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 7300
-          },
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 2100
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 1900
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 3300
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 7300
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R0",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 7300
-          },
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 2100
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 1900
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 3300
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "R1",
-              "R2",
-              "R3"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R0"
-        ],
-        "review": [],
-        "net_cents": 7300
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "R1",
-              "R2",
-              "R3"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R0"
-        ],
-        "review": [],
-        "net_cents": 7300
-      }
-    },
-    {
-      "name": "时滞相同时减少占用",
-      "before": {
-        "banks": [
-          {
-            "id": "B04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 7300
-          }
-        ],
-        "receipts": [
-          {
-            "id": "RA",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3000
-          },
-          {
-            "id": "RB",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4300
-          },
-          {
-            "id": "RZ",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 7300
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 7300
-          }
-        ],
-        "receipts": [
-          {
-            "id": "RA",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3000
-          },
-          {
-            "id": "RB",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4300
-          },
-          {
-            "id": "RZ",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 7300
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "RZ"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "RA",
-          "RB"
-        ],
-        "review": [],
-        "net_cents": 7300
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "RZ"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "RA",
-          "RB"
-        ],
-        "review": [],
-        "net_cents": 7300
-      }
-    },
-    {
-      "name": "未核销行也可能需复核",
-      "before": {
-        "banks": [
-          {
-            "id": "B2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          },
-          {
-            "id": "B10",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          },
-          {
-            "id": "B1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 5000
-          },
-          {
-            "id": "B3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 4400
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 4400
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          },
-          {
-            "id": "B10",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          },
-          {
-            "id": "B1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 5000
-          },
-          {
-            "id": "B3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 4400
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 4400
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B10",
-            "receipt_ids": [
-              "R1"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B3",
-            "receipt_ids": [
-              "R2"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [
-          "B1",
-          "B2"
-        ],
-        "open_receipts": [],
-        "review": [],
-        "net_cents": 9400
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B10",
-            "receipt_ids": [
-              "R1"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B3",
-            "receipt_ids": [
-              "R2"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [
-          "B1",
-          "B2"
-        ],
-        "open_receipts": [],
         "review": [
           "B10",
           "B2"
         ],
-        "net_cents": 9400
+        "matches": [
+          [
+            "B10",
+            [
+              [
+                "R10",
+                100
+              ],
+              [
+                "R2",
+                900
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R10",
+                800
+              ],
+              [
+                "R2",
+                200
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [],
+        "net_cents": 2000,
+        "peak_days": 1,
+        "cent_days": 2000,
+        "splits": 2
       }
     },
     {
-      "name": "整组合计恰为半分并另有封顶费用",
+      "name": "两笔小额优先于一笔大额",
       "before": {
         "banks": [
           {
-            "id": "B72",
+            "id": "B9",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 1290
+            "day": "2024-03-02",
+            "net_cents": 1100
           },
           {
-            "id": "B70",
+            "id": "B8",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 45900
+            "day": "2024-03-02",
+            "net_cents": 600
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 400
           }
         ],
         "receipts": [
@@ -853,32 +374,1579 @@
             "id": "R7",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 46000
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
           },
           {
-            "id": "R4",
+            "id": "R8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 100,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 1100
+          },
+          {
+            "id": "B8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 600
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 400
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
+          },
+          {
+            "id": "R8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 100,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B8",
+            0
+          ],
+          [
+            "B9",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B9",
+            [
+              [
+                "R7",
+                1000
+              ],
+              [
+                "R8",
+                100
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B1",
+          "B8"
+        ],
+        "open_receipts": [],
+        "net_cents": 1100,
+        "peak_days": 1,
+        "cent_days": 1100,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            1
+          ],
+          [
+            "B8",
+            1
+          ],
+          [
+            "B9",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R7",
+                400
+              ]
+            ],
+            0
+          ],
+          [
+            "B8",
+            [
+              [
+                "R7",
+                600
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B9"
+        ],
+        "open_receipts": [
+          "R8"
+        ],
+        "net_cents": 1000,
+        "peak_days": 1,
+        "cent_days": 1000,
+        "splits": 1
+      }
+    },
+    {
+      "name": "同样核销两行时优先实收",
+      "before": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 400
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 600
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 950
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 500
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 350,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 400
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 600
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 950
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 350,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            1
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R1",
+                400
+              ]
+            ],
+            0
+          ],
+          [
+            "B3",
+            [
+              [
+                "R1",
+                600
+              ],
+              [
+                "R2",
+                350
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B2"
+        ],
+        "open_receipts": [],
+        "net_cents": 1350,
+        "peak_days": 2,
+        "cent_days": 2700,
+        "splits": 1
+      }
+    },
+    {
+      "name": "跨商户竞争唯一拆分额度",
+      "before": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-03-01",
+            "net_cents": 500
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 1,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-03-01",
+            "net_cents": 500
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 1,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            0
+          ],
+          [
+            "B4",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 2,
+        "hits": [
+          [
+            "B1",
+            1
+          ],
+          [
+            "B2",
+            1
+          ],
+          [
+            "B3",
+            1
+          ],
+          [
+            "B4",
+            1
+          ]
+        ],
+        "review": [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R1",
+                500
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R1",
+                500
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B3",
+          "B4"
+        ],
+        "open_receipts": [
+          "R2"
+        ],
+        "net_cents": 1000,
+        "peak_days": 1,
+        "cent_days": 1000,
+        "splits": 1
+      }
+    },
+    {
+      "name": "全批最大时滞已由另一账户决定",
+      "before": {
+        "banks": [
+          {
+            "id": "A",
+            "account": "X",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "net_cents": 4000
+          },
+          {
+            "id": "B",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "net_cents": 1000
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R0",
+            "account": "X",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 4000,
+            "cuts": []
+          },
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": []
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 10,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "gross_cents": 990,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "A",
+            "account": "X",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "net_cents": 4000
+          },
+          {
+            "id": "B",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "net_cents": 1000
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R0",
+            "account": "X",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 4000,
+            "cuts": []
+          },
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": []
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 10,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "gross_cents": 990,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "A",
+            [
+              [
+                "R0",
+                4000
+              ]
+            ],
+            0
+          ],
+          [
+            "B",
+            [
+              [
+                "R2",
+                10
+              ],
+              [
+                "R3",
+                990
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R1"
+        ],
+        "net_cents": 5000,
+        "peak_days": 3,
+        "cent_days": 12030,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "A",
+            [
+              [
+                "R0",
+                4000
+              ]
+            ],
+            0
+          ],
+          [
+            "B",
+            [
+              [
+                "R2",
+                10
+              ],
+              [
+                "R3",
+                990
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R1"
+        ],
+        "net_cents": 5000,
+        "peak_days": 3,
+        "cent_days": 12030,
+        "splits": 0
+      }
+    },
+    {
+      "name": "整体最长时滞先于金额积数",
+      "before": {
+        "banks": [
+          {
+            "id": "B",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "net_cents": 1000
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": []
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 10,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "gross_cents": 990,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "net_cents": 1000
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": []
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 10,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-03",
+            "gross_cents": 990,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B",
+            [
+              [
+                "R1",
+                1000
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R2",
+          "R3"
+        ],
+        "net_cents": 1000,
+        "peak_days": 2,
+        "cent_days": 2000,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B",
+            [
+              [
+                "R1",
+                1000
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R2",
+          "R3"
+        ],
+        "net_cents": 1000,
+        "peak_days": 2,
+        "cent_days": 2000,
+        "splits": 0
+      }
+    },
+    {
+      "name": "少拆分先于少占用",
+      "before": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 600
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 900
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1500,
+            "cuts": [
+              600
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 600,
+            "cuts": []
           },
           {
             "id": "R3",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-29",
-            "gross_cents": 500
+            "gross_cents": 300,
+            "cuts": []
           },
           {
-            "id": "R9",
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 600,
+            "cuts": []
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 900,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 600
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 900
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1500,
+            "cuts": [
+              600
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 600,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 300,
+            "cuts": []
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 600,
+            "cuts": []
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 900,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 2,
+        "hits": [
+          [
+            "B1",
+            2
+          ],
+          [
+            "B2",
+            2
+          ]
+        ],
+        "review": [
+          "B1"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R2",
+                600
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R5",
+                900
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "net_cents": 1500,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 2,
+        "hits": [
+          [
+            "B1",
+            2
+          ],
+          [
+            "B2",
+            2
+          ]
+        ],
+        "review": [
+          "B1"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R2",
+                600
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R5",
+                900
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "net_cents": 1500,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "name": "三行不能串成链",
+      "before": {
+        "banks": [
+          {
+            "id": "B1",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 300
+            "net_cents": 300
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 800
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 400
           }
         ],
-        "window_days": 2,
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 500,
+            "cuts": [
+              100
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 300
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 800
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 400
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 500,
+            "cuts": [
+              100
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "name": "同对合并四笔越限",
+      "before": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 351
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 545
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 600,
+            "cuts": [
+              250
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 101,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 91,
+            "cuts": []
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 104,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 351
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 545
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 600,
+            "cuts": [
+              250
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 101,
+            "cuts": []
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 91,
+            "cuts": []
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 104,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "name": "两行各自半分进位与封顶",
+      "before": {
+        "banks": [
+          {
+            "id": "B7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1290
+          },
+          {
+            "id": "B8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 45900
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 47000,
+            "cuts": [
+              1300
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "gross_cents": 300,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
         "fixed_cents": 3,
         "bps": 50,
         "cap_cents": 100
@@ -886,1841 +1954,2816 @@
       "after": {
         "banks": [
           {
-            "id": "B72",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 1290
-          },
-          {
-            "id": "B70",
+            "id": "B7",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-03-01",
+            "net_cents": 1290
+          },
+          {
+            "id": "B8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
             "net_cents": 45900
           }
         ],
         "receipts": [
           {
-            "id": "R7",
+            "id": "R1",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-29",
-            "gross_cents": 46000
+            "gross_cents": 47000,
+            "cuts": [
+              1300
+            ]
           },
           {
-            "id": "R4",
+            "id": "R2",
             "account": "A01",
             "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 500
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 500
-          },
-          {
-            "id": "R9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 300
+            "day": "2024-03-02",
+            "gross_cents": 300,
+            "cuts": []
           }
         ],
-        "window_days": 2,
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
         "fixed_cents": 3,
         "bps": 50,
         "cap_cents": 100
       },
       "old": {
-        "matches": [
-          {
-            "bank_id": "B70",
-            "receipt_ids": [
-              "R7"
-            ],
-            "fee_cents": 100,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B72",
-            "receipt_ids": [
-              "R3",
-              "R4",
-              "R9"
-            ],
-            "fee_cents": 10,
-            "lag_days": 2
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [],
-        "review": [],
-        "net_cents": 47190
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B70",
-            "receipt_ids": [
-              "R7"
-            ],
-            "fee_cents": 100,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B72",
-            "receipt_ids": [
-              "R3",
-              "R4",
-              "R9"
-            ],
-            "fee_cents": 10,
-            "lag_days": 2
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [],
-        "review": [],
-        "net_cents": 47190
-      }
-    },
-    {
-      "name": "跨闰日的边界与同额串户",
-      "before": {
-        "banks": [
-          {
-            "id": "B62",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 9800
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-27",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R3",
-            "account": "A02",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R4",
-            "account": "A01",
-            "merchant": "M28",
-            "day": "2024-02-29",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R6",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 3300
-          },
-          {
-            "id": "R5",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 6500
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B62",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 9800
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-27",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R3",
-            "account": "A02",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R4",
-            "account": "A01",
-            "merchant": "M28",
-            "day": "2024-02-29",
-            "gross_cents": 9800
-          },
-          {
-            "id": "R6",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 3300
-          },
-          {
-            "id": "R5",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 6500
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B62",
-            "receipt_ids": [
-              "R5",
-              "R6"
-            ],
-            "fee_cents": 0,
-            "lag_days": 2
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R1",
-          "R2",
-          "R3",
-          "R4"
+        "plans": 1,
+        "hits": [
+          [
+            "B7",
+            0
+          ],
+          [
+            "B8",
+            0
+          ]
         ],
         "review": [],
-        "net_cents": 9800
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B62",
-            "receipt_ids": [
-              "R5",
-              "R6"
-            ],
-            "fee_cents": 0,
-            "lag_days": 2
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R1",
-          "R2",
-          "R3",
-          "R4"
-        ],
-        "review": [],
-        "net_cents": 9800
-      }
-    },
-    {
-      "name": "不得合并第四笔或容忍一分误差",
-      "before": {
-        "banks": [
-          {
-            "id": "B38",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 9800
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1300
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 2100
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
-          },
-          {
-            "id": "R4",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 2400
-          },
-          {
-            "id": "R5",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 9799
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B38",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 9800
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1300
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 2100
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
-          },
-          {
-            "id": "R4",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 2400
-          },
-          {
-            "id": "R5",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 9799
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
         "matches": [],
-        "open_banks": [
-          "B38"
-        ],
-        "open_receipts": [
-          "R1",
-          "R2",
-          "R3",
-          "R4",
-          "R5"
-        ],
-        "review": [],
-        "net_cents": 0
-      },
-      "new": {
-        "matches": [],
-        "open_banks": [
-          "B38"
-        ],
-        "open_receipts": [
-          "R1",
-          "R2",
-          "R3",
-          "R4",
-          "R5"
-        ],
-        "review": [],
-        "net_cents": 0
-      }
-    },
-    {
-      "name": "不同毛额舍入后净额相同",
-      "before": {
-        "banks": [
-          {
-            "id": "B9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 1039
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1049
-          },
-          {
-            "id": "R10",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1050
-          }
-        ],
-        "window_days": 0,
-        "fixed_cents": 0,
-        "bps": 100,
-        "cap_cents": 90
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 1039
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1049
-          },
-          {
-            "id": "R10",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1050
-          }
-        ],
-        "window_days": 0,
-        "fixed_cents": 0,
-        "bps": 100,
-        "cap_cents": 90
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B9",
-            "receipt_ids": [
-              "R10"
-            ],
-            "fee_cents": 11,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R2"
-        ],
-        "review": [
-          "B9"
-        ],
-        "net_cents": 1039
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B9",
-            "receipt_ids": [
-              "R10"
-            ],
-            "fee_cents": 11,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R2"
-        ],
-        "review": [
-          "B9"
-        ],
-        "net_cents": 1039
-      }
-    },
-    {
-      "name": "局部并列在全批中消失",
-      "before": {
-        "banks": [
-          {
-            "id": "B12",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 1100
-          },
-          {
-            "id": "B11",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          }
-        ],
-        "receipts": [
-          {
-            "id": "RA",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1100
-          },
-          {
-            "id": "RB",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3900
-          },
-          {
-            "id": "RC",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1900
-          },
-          {
-            "id": "RD",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3100
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B12",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 1100
-          },
-          {
-            "id": "B11",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          }
-        ],
-        "receipts": [
-          {
-            "id": "RA",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1100
-          },
-          {
-            "id": "RB",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3900
-          },
-          {
-            "id": "RC",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 1900
-          },
-          {
-            "id": "RD",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3100
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B11",
-            "receipt_ids": [
-              "RA",
-              "RB"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [
-          "B12"
-        ],
-        "open_receipts": [
-          "RC",
-          "RD"
-        ],
-        "review": [
-          "B11"
-        ],
-        "net_cents": 5000
-      },
-      "new": {
-        "matches": [
-          {
-            "bank_id": "B11",
-            "receipt_ids": [
-              "RC",
-              "RD"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B12",
-            "receipt_ids": [
-              "RA"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "RB"
-        ],
-        "review": [],
-        "net_cents": 6100
-      }
-    },
-    {
-      "name": "跨日交错且总时滞须逐笔计入",
-      "before": {
-        "banks": [
-          {
-            "id": "B9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 9000
-          },
-          {
-            "id": "B2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          },
-          {
-            "id": "B7",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-03",
-            "net_cents": 8000
-          },
-          {
-            "id": "B3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 6000
-          },
-          {
-            "id": "B1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 4000
-          },
-          {
-            "id": "B6",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-03",
-            "net_cents": 5000
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R7",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 2000
-          },
-          {
-            "id": "R5",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 3000
-          },
-          {
-            "id": "R9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R6",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 1000
-          },
-          {
-            "id": "R4",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
-          },
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3000
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 4000
-          },
-          {
-            "id": "R8",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 2000
-          },
-          {
-            "id": "R0",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-03",
-            "gross_cents": 6000
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 9000
-          },
-          {
-            "id": "B2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 5000
-          },
-          {
-            "id": "B7",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-03",
-            "net_cents": 8000
-          },
-          {
-            "id": "B3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "net_cents": 6000
-          },
-          {
-            "id": "B1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "net_cents": 4000
-          },
-          {
-            "id": "B6",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-03",
-            "net_cents": 5000
-          }
-        ],
-        "receipts": [
-          {
-            "id": "R7",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 2000
-          },
-          {
-            "id": "R5",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 3000
-          },
-          {
-            "id": "R9",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R6",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 1000
-          },
-          {
-            "id": "R4",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 4000
-          },
-          {
-            "id": "R1",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 5000
-          },
-          {
-            "id": "R2",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 3000
-          },
-          {
-            "id": "R3",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-02",
-            "gross_cents": 4000
-          },
-          {
-            "id": "R8",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-01",
-            "gross_cents": 2000
-          },
-          {
-            "id": "R0",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-03-03",
-            "gross_cents": 6000
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [
-          {
-            "bank_id": "B1",
-            "receipt_ids": [
-              "R3"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B2",
-            "receipt_ids": [
-              "R1"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B3",
-            "receipt_ids": [
-              "R4",
-              "R8"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B6",
-            "receipt_ids": [
-              "R2",
-              "R7"
-            ],
-            "fee_cents": 0,
-            "lag_days": 3
-          }
-        ],
         "open_banks": [
           "B7",
-          "B9"
+          "B8"
         ],
         "open_receipts": [
-          "R0",
-          "R5",
-          "R6",
-          "R9"
+          "R1",
+          "R2"
         ],
-        "review": [],
-        "net_cents": 20000
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
       },
       "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B7",
+            1
+          ],
+          [
+            "B8",
+            1
+          ]
+        ],
+        "review": [],
         "matches": [
-          {
-            "bank_id": "B2",
-            "receipt_ids": [
-              "R9"
+          [
+            "B7",
+            [
+              [
+                "R1",
+                1300
+              ]
             ],
-            "fee_cents": 0,
-            "lag_days": 2
+            10
+          ],
+          [
+            "B8",
+            [
+              [
+                "R1",
+                45700
+              ],
+              [
+                "R2",
+                300
+              ]
+            ],
+            100
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [],
+        "net_cents": 47190,
+        "peak_days": 2,
+        "cent_days": 92700,
+        "splits": 1
+      }
+    },
+    {
+      "name": "跨闰日的时窗与账户限制",
+      "before": {
+        "banks": [
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 700
           },
           {
-            "bank_id": "B3",
-            "receipt_ids": [
-              "R2",
-              "R5"
-            ],
-            "fee_cents": 0,
-            "lag_days": 2
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 300
           },
           {
-            "bank_id": "B6",
-            "receipt_ids": [
-              "R1"
-            ],
-            "fee_cents": 0,
-            "lag_days": 2
-          },
-          {
-            "bank_id": "B7",
-            "receipt_ids": [
-              "R0",
-              "R7"
-            ],
-            "fee_cents": 0,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B9",
-            "receipt_ids": [
-              "R3",
-              "R4",
-              "R6"
-            ],
-            "fee_cents": 0,
-            "lag_days": 4
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 300
           }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-27",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R4",
+            "account": "AX",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 2,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 700
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "net_cents": 300
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 300
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-27",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R4",
+            "account": "AX",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M28",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              300
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 2,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            1
+          ],
+          [
+            "B3",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B2",
+            [
+              [
+                "R1",
+                300
+              ]
+            ],
+            0
+          ],
+          [
+            "B3",
+            [
+              [
+                "R1",
+                700
+              ]
+            ],
+            0
+          ]
         ],
         "open_banks": [
           "B1"
         ],
         "open_receipts": [
-          "R8"
+          "R2",
+          "R3",
+          "R4",
+          "R5"
         ],
-        "review": [],
-        "net_cents": 33000
+        "net_cents": 1000,
+        "peak_days": 2,
+        "cent_days": 1700,
+        "splits": 1
       }
     },
     {
-      "name": "尚未收到银行批次",
-      "before": {
-        "banks": [],
-        "receipts": [
-          {
-            "id": "R15",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 9700
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [],
-        "receipts": [
-          {
-            "id": "R15",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "gross_cents": 9700
-          }
-        ],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [],
-        "open_banks": [],
-        "open_receipts": [
-          "R15"
-        ],
-        "review": [],
-        "net_cents": 0
-      },
-      "new": {
-        "matches": [],
-        "open_banks": [],
-        "open_receipts": [
-          "R15"
-        ],
-        "review": [],
-        "net_cents": 0
-      }
-    },
-    {
-      "name": "总账尚未入账",
+      "name": "同一配对的复核仅看本行",
       "before": {
         "banks": [
           {
-            "id": "B88",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 7200
-          }
-        ],
-        "receipts": [],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "after": {
-        "banks": [
-          {
-            "id": "B88",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-29",
-            "net_cents": 7200
-          }
-        ],
-        "receipts": [],
-        "window_days": 2,
-        "fixed_cents": 0,
-        "bps": 0,
-        "cap_cents": 0
-      },
-      "old": {
-        "matches": [],
-        "open_banks": [
-          "B88"
-        ],
-        "open_receipts": [],
-        "review": [],
-        "net_cents": 0
-      },
-      "new": {
-        "matches": [],
-        "open_banks": [
-          "B88"
-        ],
-        "open_receipts": [],
-        "review": [],
-        "net_cents": 0
-      }
-    },
-    {
-      "name": "七笔等额汇款与十四笔同日等额收款",
-      "before": {
-        "banks": [
-          {
-            "id": "B07",
+            "id": "B2",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "net_cents": 2380
+            "net_cents": 800
           },
           {
-            "id": "B06",
+            "id": "B10",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B05",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B03",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B02",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B01",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
+            "net_cents": 200
           }
         ],
         "receipts": [
           {
-            "id": "R14",
+            "id": "R1",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 1200
+            "gross_cents": 700,
+            "cuts": [
+              200
+            ]
           },
           {
-            "id": "R13",
+            "id": "R2",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R12",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R11",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
+            "gross_cents": 300,
+            "cuts": []
           },
           {
             "id": "R10",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R09",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R08",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R07",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R06",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R05",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R03",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R02",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R01",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
+            "gross_cents": 300,
+            "cuts": []
           }
         ],
-        "window_days": 0,
-        "fixed_cents": 2,
-        "bps": 75,
-        "cap_cents": 99
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
       },
       "after": {
         "banks": [
           {
-            "id": "B07",
+            "id": "B2",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "net_cents": 2380
+            "net_cents": 800
           },
           {
-            "id": "B06",
+            "id": "B10",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B05",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B03",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B02",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
-          },
-          {
-            "id": "B01",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "net_cents": 2380
+            "net_cents": 200
           }
         ],
         "receipts": [
           {
-            "id": "R14",
+            "id": "R1",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 1200
+            "gross_cents": 700,
+            "cuts": [
+              200
+            ]
           },
           {
-            "id": "R13",
+            "id": "R2",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R12",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R11",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
+            "gross_cents": 300,
+            "cuts": []
           },
           {
             "id": "R10",
             "account": "A01",
             "merchant": "M27",
             "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R09",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R08",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R07",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R06",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R05",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R04",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R03",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R02",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
-          },
-          {
-            "id": "R01",
-            "account": "A01",
-            "merchant": "M27",
-            "day": "2024-02-28",
-            "gross_cents": 1200
+            "gross_cents": 300,
+            "cuts": []
           }
         ],
-        "window_days": 0,
-        "fixed_cents": 2,
-        "bps": 75,
-        "cap_cents": 99
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
       },
       "old": {
-        "matches": [
-          {
-            "bank_id": "B01",
-            "receipt_ids": [
-              "R01",
-              "R02"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B02",
-            "receipt_ids": [
-              "R03",
-              "R04"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B03",
-            "receipt_ids": [
-              "R05",
-              "R06"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "R07",
-              "R08"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B05",
-            "receipt_ids": [
-              "R09",
-              "R10"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B06",
-            "receipt_ids": [
-              "R11",
-              "R12"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B07",
-            "receipt_ids": [
-              "R13",
-              "R14"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          }
+        "plans": 1,
+        "hits": [
+          [
+            "B10",
+            0
+          ],
+          [
+            "B2",
+            0
+          ]
         ],
-        "open_banks": [],
-        "open_receipts": [],
-        "review": [
-          "B01",
-          "B02",
-          "B03",
-          "B04",
-          "B05",
-          "B06"
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B10",
+          "B2"
         ],
-        "net_cents": 16660
+        "open_receipts": [
+          "R1",
+          "R10",
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
       },
       "new": {
+        "plans": 2,
+        "hits": [
+          [
+            "B10",
+            2
+          ],
+          [
+            "B2",
+            2
+          ]
+        ],
+        "review": [
+          "B2"
+        ],
         "matches": [
-          {
-            "bank_id": "B01",
-            "receipt_ids": [
-              "R01",
-              "R02"
+          [
+            "B10",
+            [
+              [
+                "R1",
+                200
+              ]
             ],
-            "fee_cents": 20,
-            "lag_days": 0
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R1",
+                500
+              ],
+              [
+                "R10",
+                300
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R2"
+        ],
+        "net_cents": 1000,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 1
+      }
+    },
+    {
+      "name": "不可用的拆分面额",
+      "before": {
+        "banks": [
+          {
+            "id": "B8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 350
           },
           {
-            "bank_id": "B02",
-            "receipt_ids": [
-              "R03",
-              "R04"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B03",
-            "receipt_ids": [
-              "R05",
-              "R06"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "R07",
-              "R08"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B05",
-            "receipt_ids": [
-              "R09",
-              "R10"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B06",
-            "receipt_ids": [
-              "R11",
-              "R12"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B07",
-            "receipt_ids": [
-              "R13",
-              "R14"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
+            "id": "B9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 650
           }
+        ],
+        "receipts": [
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": [
+              100,
+              300
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 350
+          },
+          {
+            "id": "B9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 650
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1000,
+            "cuts": [
+              100,
+              300
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B8",
+            0
+          ],
+          [
+            "B9",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B8",
+          "B9"
+        ],
+        "open_receipts": [
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B8",
+            0
+          ],
+          [
+            "B9",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B8",
+          "B9"
+        ],
+        "open_receipts": [
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "name": "入账先到总账尚空",
+      "before": {
+        "banks": [
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 800
+          }
+        ],
+        "receipts": [],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 800
+          }
+        ],
+        "receipts": [],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B4",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B4"
+        ],
+        "open_receipts": [],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B4",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B4"
+        ],
+        "open_receipts": [],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "name": "银行记录尚未到达",
+      "before": {
+        "banks": [],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 2000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 2000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [],
+        "review": [],
+        "matches": [],
+        "open_banks": [],
+        "open_receipts": [
+          "R7"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [],
+        "review": [],
+        "matches": [],
+        "open_banks": [],
+        "open_receipts": [
+          "R7"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "name": "同额倒序与未入选行的复核",
+      "before": {
+        "banks": [
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B10",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B0",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 500
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B10",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 500
+          },
+          {
+            "id": "B0",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 500
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B0",
+            0
+          ],
+          [
+            "B1",
+            0
+          ],
+          [
+            "B10",
+            0
+          ],
+          [
+            "B2",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B0",
+          "B1",
+          "B10",
+          "B2"
+        ],
+        "open_receipts": [
+          "R7"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 3,
+        "hits": [
+          [
+            "B0",
+            0
+          ],
+          [
+            "B1",
+            2
+          ],
+          [
+            "B10",
+            2
+          ],
+          [
+            "B2",
+            2
+          ]
+        ],
+        "review": [
+          "B1",
+          "B10",
+          "B2"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R7",
+                500
+              ]
+            ],
+            0
+          ],
+          [
+            "B10",
+            [
+              [
+                "R7",
+                500
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B0",
+          "B2"
+        ],
+        "open_receipts": [],
+        "net_cents": 1000,
+        "peak_days": 1,
+        "cent_days": 1000,
+        "splits": 1
+      }
+    },
+    {
+      "name": "分配时滞和拆分限额共同约束",
+      "before": {
+        "banks": [
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 800
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 1300
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 500
+          },
+          {
+            "id": "B6",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 400
+          },
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1000
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 700
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1100,
+            "cuts": [
+              300,
+              400
+            ]
+          },
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 300,
+            "cuts": []
+          },
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1200,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 800,
+            "cuts": []
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "gross_cents": 300,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 800
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "net_cents": 1300
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 500
+          },
+          {
+            "id": "B6",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 400
+          },
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1000
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 700
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 1100,
+            "cuts": [
+              300,
+              400
+            ]
+          },
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 300,
+            "cuts": []
+          },
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 1200,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "gross_cents": 800,
+            "cuts": []
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              400
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-02",
+            "gross_cents": 300,
+            "cuts": []
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            1
+          ],
+          [
+            "B4",
+            0
+          ],
+          [
+            "B5",
+            1
+          ],
+          [
+            "B6",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B3",
+            [
+              [
+                "R2",
+                300
+              ],
+              [
+                "R4",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B5",
+            [
+              [
+                "R5",
+                800
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B4",
+          "B6"
+        ],
+        "open_receipts": [
+          "R1",
+          "R3",
+          "R7"
+        ],
+        "net_cents": 2100,
+        "peak_days": 2,
+        "cent_days": 2800,
+        "splits": 0
+      },
+      "new": {
+        "plans": 3,
+        "hits": [
+          [
+            "B1",
+            3
+          ],
+          [
+            "B2",
+            3
+          ],
+          [
+            "B3",
+            3
+          ],
+          [
+            "B4",
+            3
+          ],
+          [
+            "B5",
+            3
+          ],
+          [
+            "B6",
+            3
+          ]
+        ],
+        "review": [
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R7",
+                500
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R3",
+                700
+              ]
+            ],
+            0
+          ],
+          [
+            "B3",
+            [
+              [
+                "R2",
+                300
+              ],
+              [
+                "R4",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B4",
+            [
+              [
+                "R1",
+                300
+              ],
+              [
+                "R7",
+                700
+              ]
+            ],
+            0
+          ],
+          [
+            "B5",
+            [
+              [
+                "R5",
+                800
+              ]
+            ],
+            0
+          ],
+          [
+            "B6",
+            [
+              [
+                "R3",
+                400
+              ]
+            ],
+            0
+          ]
         ],
         "open_banks": [],
         "open_receipts": [],
-        "review": [
-          "B01",
-          "B02",
-          "B03",
-          "B04",
-          "B05",
-          "B06",
-          "B07"
+        "net_cents": 4700,
+        "peak_days": 2,
+        "cent_days": 5000,
+        "splits": 2
+      }
+    },
+    {
+      "name": "六行入账共享九笔等额收款",
+      "before": {
+        "banks": [
+          {
+            "id": "B6",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          }
         ],
-        "net_cents": 16660
+        "receipts": [
+          {
+            "id": "R9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R6",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 3,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B6",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          },
+          {
+            "id": "B1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 1500
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R6",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R2",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          },
+          {
+            "id": "R1",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1000,
+            "cuts": [
+              500
+            ]
+          }
+        ],
+        "split_limit": 3,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B2",
+            0
+          ],
+          [
+            "B3",
+            0
+          ],
+          [
+            "B4",
+            0
+          ],
+          [
+            "B5",
+            0
+          ],
+          [
+            "B6",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 5443200,
+        "hits": [
+          [
+            "B1",
+            5443200
+          ],
+          [
+            "B2",
+            5443200
+          ],
+          [
+            "B3",
+            5443200
+          ],
+          [
+            "B4",
+            5443200
+          ],
+          [
+            "B5",
+            5443200
+          ],
+          [
+            "B6",
+            5443200
+          ]
+        ],
+        "review": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R1",
+                500
+              ],
+              [
+                "R2",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R1",
+                500
+              ],
+              [
+                "R3",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B3",
+            [
+              [
+                "R4",
+                500
+              ],
+              [
+                "R5",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B4",
+            [
+              [
+                "R4",
+                500
+              ],
+              [
+                "R6",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B5",
+            [
+              [
+                "R7",
+                500
+              ],
+              [
+                "R8",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B6",
+            [
+              [
+                "R7",
+                500
+              ],
+              [
+                "R9",
+                1000
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [],
+        "net_cents": 9000,
+        "peak_days": 1,
+        "cent_days": 9000,
+        "splits": 3
+      }
+    },
+    {
+      "name": "仅限同日配对",
+      "before": {
+        "banks": [
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 450
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 750
+          },
+          {
+            "id": "B9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 450
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1200,
+            "cuts": [
+              450
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 0,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "net_cents": 450
+          },
+          {
+            "id": "B3",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 750
+          },
+          {
+            "id": "B9",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 450
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-29",
+            "gross_cents": 1200,
+            "cuts": [
+              450
+            ]
+          }
+        ],
+        "split_limit": 2,
+        "window_days": 3,
+        "pair_days": 0,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B3",
+            0
+          ],
+          [
+            "B5",
+            0
+          ],
+          [
+            "B9",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B3",
+          "B5",
+          "B9"
+        ],
+        "open_receipts": [
+          "R7"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B3",
+            1
+          ],
+          [
+            "B5",
+            0
+          ],
+          [
+            "B9",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B3",
+            [
+              [
+                "R7",
+                750
+              ]
+            ],
+            0
+          ],
+          [
+            "B9",
+            [
+              [
+                "R7",
+                450
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B5"
+        ],
+        "open_receipts": [],
+        "net_cents": 1200,
+        "peak_days": 1,
+        "cent_days": 1200,
+        "splits": 1
+      }
+    },
+    {
+      "name": "拆分额度用尽时只能整笔核销",
+      "before": {
+        "banks": [
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 400
+          },
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 550
+          },
+          {
+            "id": "B7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 950
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 950,
+            "cuts": [
+              400
+            ]
+          }
+        ],
+        "split_limit": 0,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "after": {
+        "banks": [
+          {
+            "id": "B4",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 400
+          },
+          {
+            "id": "B5",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 550
+          },
+          {
+            "id": "B7",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-03-01",
+            "net_cents": 950
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R8",
+            "account": "A01",
+            "merchant": "M27",
+            "day": "2024-02-28",
+            "gross_cents": 950,
+            "cuts": [
+              400
+            ]
+          }
+        ],
+        "split_limit": 0,
+        "window_days": 3,
+        "pair_days": 1,
+        "fixed_cents": 0,
+        "bps": 0,
+        "cap_cents": 0
+      },
+      "old": {
+        "plans": 1,
+        "hits": [
+          [
+            "B4",
+            0
+          ],
+          [
+            "B5",
+            0
+          ],
+          [
+            "B7",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B7",
+            [
+              [
+                "R8",
+                950
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B4",
+          "B5"
+        ],
+        "open_receipts": [],
+        "net_cents": 950,
+        "peak_days": 2,
+        "cent_days": 1900,
+        "splits": 0
+      },
+      "new": {
+        "plans": 1,
+        "hits": [
+          [
+            "B4",
+            0
+          ],
+          [
+            "B5",
+            0
+          ],
+          [
+            "B7",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B7",
+            [
+              [
+                "R8",
+                950
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B4",
+          "B5"
+        ],
+        "open_receipts": [],
+        "net_cents": 950,
+        "peak_days": 2,
+        "cent_days": 1900,
+        "splits": 0
       }
     }
   ],
   "negatives": [
     {
-      "name": "按旧规程逐笔锁定局部最优",
-      "index": 10,
-      "wrong": {
-        "matches": [
-          {
-            "bank_id": "B11",
-            "receipt_ids": [
-              "RA",
-              "RB"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
-        "open_banks": [
-          "B12"
-        ],
-        "open_receipts": [
-          "RC",
-          "RD"
-        ],
-        "review": [
-          "B11"
-        ],
-        "net_cents": 5000
-      }
-    },
-    {
-      "name": "先追求净额再考虑核销笔数",
       "index": 1,
+      "name": "忽略获准拆分的收款",
       "wrong": {
-        "matches": [
-          {
-            "bank_id": "B301",
-            "receipt_ids": [
-              "R12",
-              "R8",
-              "R9"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
+        "plans": 1,
+        "hits": [
+          [
+            "B10",
+            0
+          ],
+          [
+            "B2",
+            0
+          ]
         ],
-        "open_banks": [
-          "B302",
-          "B303"
-        ],
-        "open_receipts": [],
         "review": [],
-        "net_cents": 13000
-      }
-    },
-    {
-      "name": "优先时滞而牺牲净额",
-      "index": 2,
-      "wrong": {
-        "matches": [
-          {
-            "bank_id": "B01",
-            "receipt_ids": [
-              "R1"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
-        ],
+        "matches": [],
         "open_banks": [
-          "B02"
+          "B10",
+          "B2"
         ],
         "open_receipts": [
+          "R10",
           "R2"
         ],
-        "review": [],
-        "net_cents": 4100
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
       }
     },
     {
-      "name": "优先少用收款而牺牲时滞",
-      "index": 3,
+      "index": 2,
+      "name": "追求实收而放弃核销行数",
       "wrong": {
-        "matches": [
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "R0"
-            ],
-            "fee_cents": 0,
-            "lag_days": 2
-          }
-        ],
-        "open_banks": [],
-        "open_receipts": [
-          "R1",
-          "R2",
-          "R3"
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            0
+          ],
+          [
+            "B8",
+            0
+          ],
+          [
+            "B9",
+            1
+          ]
         ],
         "review": [],
-        "net_cents": 7300
-      }
-    },
-    {
-      "name": "忽略最终未匹配行的歧义",
-      "index": 5,
-      "wrong": {
         "matches": [
-          {
-            "bank_id": "B10",
-            "receipt_ids": [
-              "R1"
+          [
+            "B9",
+            [
+              [
+                "R7",
+                1000
+              ],
+              [
+                "R8",
+                100
+              ]
             ],
-            "fee_cents": 0,
-            "lag_days": 1
-          },
-          {
-            "bank_id": "B3",
-            "receipt_ids": [
-              "R2"
-            ],
-            "fee_cents": 0,
-            "lag_days": 0
-          }
+            0
+          ]
         ],
         "open_banks": [
           "B1",
-          "B2"
+          "B8"
         ],
         "open_receipts": [],
-        "review": [
-          "B10"
-        ],
-        "net_cents": 9400
+        "net_cents": 1100,
+        "peak_days": 1,
+        "cent_days": 1100,
+        "splits": 0
       }
     },
     {
-      "name": "手续费半分直接舍弃",
-      "index": 6,
+      "index": 4,
+      "name": "两个商户分别用完同一额度",
       "wrong": {
-        "matches": [
-          {
-            "bank_id": "B70",
-            "receipt_ids": [
-              "R7"
-            ],
-            "fee_cents": 100,
-            "lag_days": 1
-          }
-        ],
-        "open_banks": [
-          "B72"
-        ],
-        "open_receipts": [
-          "R3",
-          "R4",
-          "R9"
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            1
+          ],
+          [
+            "B2",
+            1
+          ],
+          [
+            "B3",
+            1
+          ],
+          [
+            "B4",
+            1
+          ]
         ],
         "review": [],
-        "net_cents": 45900
-      }
-    },
-    {
-      "name": "只保留一条最优路径而丢掉复核项",
-      "index": 14,
-      "wrong": {
         "matches": [
-          {
-            "bank_id": "B01",
-            "receipt_ids": [
-              "R01",
-              "R02"
+          [
+            "B1",
+            [
+              [
+                "R1",
+                500
+              ]
             ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B02",
-            "receipt_ids": [
-              "R03",
-              "R04"
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R1",
+                500
+              ]
             ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B03",
-            "receipt_ids": [
-              "R05",
-              "R06"
+            0
+          ],
+          [
+            "B3",
+            [
+              [
+                "R2",
+                500
+              ]
             ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B04",
-            "receipt_ids": [
-              "R07",
-              "R08"
+            0
+          ],
+          [
+            "B4",
+            [
+              [
+                "R2",
+                500
+              ]
             ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B05",
-            "receipt_ids": [
-              "R09",
-              "R10"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B06",
-            "receipt_ids": [
-              "R11",
-              "R12"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          },
-          {
-            "bank_id": "B07",
-            "receipt_ids": [
-              "R13",
-              "R14"
-            ],
-            "fee_cents": 20,
-            "lag_days": 0
-          }
+            0
+          ]
         ],
         "open_banks": [],
         "open_receipts": [],
+        "net_cents": 2000,
+        "peak_days": 1,
+        "cent_days": 2000,
+        "splits": 2
+      }
+    },
+    {
+      "index": 6,
+      "name": "优先金额积数而牺牲最长时滞",
+      "wrong": {
+        "plans": 1,
+        "hits": [
+          [
+            "B",
+            1
+          ]
+        ],
         "review": [],
-        "net_cents": 16660
+        "matches": [
+          [
+            "B",
+            [
+              [
+                "R2",
+                10
+              ],
+              [
+                "R3",
+                990
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R1"
+        ],
+        "net_cents": 1000,
+        "peak_days": 3,
+        "cent_days": 30,
+        "splits": 0
+      }
+    },
+    {
+      "index": 10,
+      "name": "手续费半分舍弃",
+      "wrong": {
+        "plans": 1,
+        "hits": [
+          [
+            "B7",
+            0
+          ],
+          [
+            "B8",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [],
+        "open_banks": [
+          "B7",
+          "B8"
+        ],
+        "open_receipts": [
+          "R1",
+          "R2"
+        ],
+        "net_cents": 0,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 0
+      }
+    },
+    {
+      "index": 12,
+      "name": "搭档行不确定就整对复核",
+      "wrong": {
+        "plans": 2,
+        "hits": [
+          [
+            "B10",
+            2
+          ],
+          [
+            "B2",
+            2
+          ]
+        ],
+        "review": [
+          "B10",
+          "B2"
+        ],
+        "matches": [
+          [
+            "B10",
+            [
+              [
+                "R1",
+                200
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R1",
+                500
+              ],
+              [
+                "R10",
+                300
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [
+          "R2"
+        ],
+        "net_cents": 1000,
+        "peak_days": 0,
+        "cent_days": 0,
+        "splits": 1
+      }
+    },
+    {
+      "index": 16,
+      "name": "等分时交换方向重复计数",
+      "wrong": {
+        "plans": 6,
+        "hits": [
+          [
+            "B0",
+            0
+          ],
+          [
+            "B1",
+            4
+          ],
+          [
+            "B10",
+            4
+          ],
+          [
+            "B2",
+            4
+          ]
+        ],
+        "review": [
+          "B1",
+          "B10",
+          "B2"
+        ],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R7",
+                500
+              ]
+            ],
+            0
+          ],
+          [
+            "B10",
+            [
+              [
+                "R7",
+                500
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B0",
+          "B2"
+        ],
+        "open_receipts": [],
+        "net_cents": 1000,
+        "peak_days": 1,
+        "cent_days": 1000,
+        "splits": 1
+      }
+    },
+    {
+      "index": 18,
+      "name": "保留单份方案丢失并列解",
+      "wrong": {
+        "plans": 1,
+        "hits": [
+          [
+            "B1",
+            1
+          ],
+          [
+            "B2",
+            1
+          ],
+          [
+            "B3",
+            1
+          ],
+          [
+            "B4",
+            1
+          ],
+          [
+            "B5",
+            1
+          ],
+          [
+            "B6",
+            1
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B1",
+            [
+              [
+                "R1",
+                500
+              ],
+              [
+                "R2",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B2",
+            [
+              [
+                "R1",
+                500
+              ],
+              [
+                "R3",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B3",
+            [
+              [
+                "R4",
+                500
+              ],
+              [
+                "R5",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B4",
+            [
+              [
+                "R4",
+                500
+              ],
+              [
+                "R6",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B5",
+            [
+              [
+                "R7",
+                500
+              ],
+              [
+                "R8",
+                1000
+              ]
+            ],
+            0
+          ],
+          [
+            "B6",
+            [
+              [
+                "R7",
+                500
+              ],
+              [
+                "R9",
+                1000
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [],
+        "open_receipts": [],
+        "net_cents": 9000,
+        "peak_days": 1,
+        "cent_days": 9000,
+        "splits": 3
+      }
+    },
+    {
+      "index": 19,
+      "name": "忽略配对日期限制",
+      "wrong": {
+        "plans": 1,
+        "hits": [
+          [
+            "B3",
+            1
+          ],
+          [
+            "B5",
+            1
+          ],
+          [
+            "B9",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B3",
+            [
+              [
+                "R7",
+                750
+              ]
+            ],
+            0
+          ],
+          [
+            "B5",
+            [
+              [
+                "R7",
+                450
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B9"
+        ],
+        "open_receipts": [],
+        "net_cents": 1200,
+        "peak_days": 1,
+        "cent_days": 750,
+        "splits": 1
+      }
+    },
+    {
+      "index": 20,
+      "name": "额度为零仍允许拆分",
+      "wrong": {
+        "plans": 1,
+        "hits": [
+          [
+            "B4",
+            1
+          ],
+          [
+            "B5",
+            1
+          ],
+          [
+            "B7",
+            0
+          ]
+        ],
+        "review": [],
+        "matches": [
+          [
+            "B4",
+            [
+              [
+                "R8",
+                400
+              ]
+            ],
+            0
+          ],
+          [
+            "B5",
+            [
+              [
+                "R8",
+                550
+              ]
+            ],
+            0
+          ]
+        ],
+        "open_banks": [
+          "B7"
+        ],
+        "open_receipts": [],
+        "net_cents": 950,
+        "peak_days": 2,
+        "cent_days": 1900,
+        "splits": 1
       }
     }
   ]

@@ -1624,522 +1624,6 @@
       }
     },
     {
-      "name": "逐笔分摊与同日等额重复业务",
-      "before": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 1,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0001"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 1,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0002"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 1,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0003"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "BANK",
-            "fen": 3,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0004"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 3,
-            "batch": "02",
-            "state": "posted",
-            "service": "2026-01-15",
-            "booked": "2026-01-16",
-            "id": "R0005"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "BANK",
-            "fen": 3,
-            "batch": "02",
-            "state": "posted",
-            "service": "2026-01-16",
-            "booked": "2026-01-20",
-            "id": "R0006"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "after": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 1,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0001"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 1,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0002"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 1,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0003"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "BANK",
-            "fen": 3,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-08",
-            "id": "R0004"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 3,
-            "batch": "02",
-            "state": "posted",
-            "service": "2026-01-15",
-            "booked": "2026-01-16",
-            "id": "R0005"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "BANK",
-            "fen": 3,
-            "batch": "02",
-            "state": "posted",
-            "service": "2026-01-16",
-            "booked": "2026-01-20",
-            "id": "R0006"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              },
-              {
-                "entity": "F2",
-                "pool": "C",
-                "weight": 1
-              },
-              {
-                "entity": "HQ",
-                "pool": "A",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "old": {
-        "open": [],
-        "cleared": 2,
-        "net": 0,
-        "exposure": 0
-      },
-      "new": {
-        "open": [
-          {
-            "entity": "F2",
-            "pool": "C",
-            "batch": "A",
-            "gl": 3,
-            "bank": 1,
-            "age": 113,
-            "gap": 2
-          },
-          {
-            "entity": "HQ",
-            "pool": "A",
-            "batch": "A",
-            "gl": 0,
-            "bank": 1,
-            "age": 113,
-            "gap": -1
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "batch": "A",
-            "gl": 0,
-            "bank": 1,
-            "age": 113,
-            "gap": -1
-          }
-        ],
-        "cleared": 3,
-        "net": 0,
-        "exposure": 4
-      }
-    },
-    {
-      "name": "双侧转委托和中间节点换约",
-      "before": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 88000,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-10",
-            "booked": "2026-01-13",
-            "id": "R0001"
-          },
-          {
-            "entity": "F2",
-            "pool": "C",
-            "side": "BANK",
-            "fen": 88000,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-11",
-            "booked": "2026-01-16",
-            "id": "R0002"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "BANK",
-            "fen": -200,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-10",
-            "booked": "2026-02-14",
-            "id": "R0003"
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "side": "GL",
-            "fen": -200,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-12",
-            "booked": "2026-02-11",
-            "id": "R0004"
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "side": "BANK",
-            "fen": 20,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-02-10",
-            "booked": "2026-02-14",
-            "id": "R0005"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "F2",
-            "pool": "C",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "after": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 88000,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-10",
-            "booked": "2026-01-13",
-            "id": "R0001"
-          },
-          {
-            "entity": "F2",
-            "pool": "C",
-            "side": "BANK",
-            "fen": 88000,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-11",
-            "booked": "2026-01-16",
-            "id": "R0002"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "BANK",
-            "fen": -200,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-10",
-            "booked": "2026-02-14",
-            "id": "R0003"
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "side": "GL",
-            "fen": -200,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-12",
-            "booked": "2026-02-11",
-            "id": "R0004"
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "side": "BANK",
-            "fen": 20,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-02-10",
-            "booked": "2026-02-14",
-            "id": "R0005"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "F2",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "F2",
-            "pool": "C",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "S2",
-                "pool": "R",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-01-11",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "start": "2026-01-11",
-            "end": "2026-02-10",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 7
-              },
-              {
-                "entity": "HQ",
-                "pool": "A",
-                "weight": 13
-              }
-            ]
-          }
-        ]
-      },
-      "old": {
-        "open": [
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "batch": "A",
-            "gl": 87800,
-            "bank": 87820,
-            "age": 108,
-            "gap": -20
-          }
-        ],
-        "cleared": 0,
-        "net": -20,
-        "exposure": 20
-      },
-      "new": {
-        "open": [
-          {
-            "entity": "HQ",
-            "pool": "A",
-            "batch": "A",
-            "gl": -130,
-            "bank": 57200,
-            "age": 105,
-            "gap": -57330
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "batch": "A",
-            "gl": 87930,
-            "bank": 30600,
-            "age": 108,
-            "gap": 57330
-          },
-          {
-            "entity": "S2",
-            "pool": "R",
-            "batch": "A",
-            "gl": 0,
-            "bank": 20,
-            "age": 76,
-            "gap": -20
-          }
-        ],
-        "cleared": 0,
-        "net": -20,
-        "exposure": 114680
-      }
-    },
-    {
       "name": "截止日入账与期间外记录",
       "before": {
         "cutoff": "2026-05-01",
@@ -2370,423 +1854,6 @@
         "cleared": 1,
         "net": 5507,
         "exposure": 5507
-      }
-    },
-    {
-      "name": "清算完成且原池无留存",
-      "before": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 32600,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-22",
-            "booked": "2026-01-23",
-            "id": "R0001"
-          },
-          {
-            "entity": "F2",
-            "pool": "C",
-            "side": "BANK",
-            "fen": 16300,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-24",
-            "booked": "2026-01-29",
-            "id": "R0002"
-          },
-          {
-            "entity": "HQ",
-            "pool": "A",
-            "side": "BANK",
-            "fen": 16300,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-24",
-            "booked": "2026-02-02",
-            "id": "R0003"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "after": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 32600,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-22",
-            "booked": "2026-01-23",
-            "id": "R0001"
-          },
-          {
-            "entity": "F2",
-            "pool": "C",
-            "side": "BANK",
-            "fen": 16300,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-24",
-            "booked": "2026-01-29",
-            "id": "R0002"
-          },
-          {
-            "entity": "HQ",
-            "pool": "A",
-            "side": "BANK",
-            "fen": 16300,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-24",
-            "booked": "2026-02-02",
-            "id": "R0003"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "A",
-                "weight": 1
-              },
-              {
-                "entity": "F2",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "old": {
-        "open": [
-          {
-            "entity": "F2",
-            "pool": "C",
-            "batch": "A",
-            "gl": 0,
-            "bank": 16300,
-            "age": 92,
-            "gap": -16300
-          },
-          {
-            "entity": "HQ",
-            "pool": "A",
-            "batch": "A",
-            "gl": 0,
-            "bank": 16300,
-            "age": 88,
-            "gap": -16300
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "batch": "A",
-            "gl": 32600,
-            "bank": 0,
-            "age": 98,
-            "gap": 32600
-          }
-        ],
-        "cleared": 0,
-        "net": 0,
-        "exposure": 65200
-      },
-      "new": {
-        "open": [],
-        "cleared": 2,
-        "net": 0,
-        "exposure": 0
-      }
-    },
-    {
-      "name": "有效期交错的反向委托",
-      "before": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": -42,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-03",
-            "booked": "2026-01-10",
-            "id": "R0001"
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "side": "BANK",
-            "fen": -42,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-17",
-            "id": "R0002"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 2500,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-31",
-            "booked": "2026-02-24",
-            "id": "R0003"
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "side": "BANK",
-            "fen": 2490,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-02-05",
-            "booked": "2026-02-26",
-            "id": "R0004"
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "side": "BANK",
-            "fen": -51,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-03-17",
-            "booked": "2026-03-18",
-            "id": "R0005"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": -40,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-03-10",
-            "booked": "2026-03-12",
-            "id": "R0006"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-05-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "after": {
-        "cutoff": "2026-05-01",
-        "entries": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": -42,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-03",
-            "booked": "2026-01-10",
-            "id": "R0001"
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "side": "BANK",
-            "fen": -42,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-04",
-            "booked": "2026-01-17",
-            "id": "R0002"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": 2500,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-01-31",
-            "booked": "2026-02-24",
-            "id": "R0003"
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "side": "BANK",
-            "fen": 2490,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-02-05",
-            "booked": "2026-02-26",
-            "id": "R0004"
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "side": "BANK",
-            "fen": -51,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-03-17",
-            "booked": "2026-03-18",
-            "id": "R0005"
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "side": "GL",
-            "fen": -40,
-            "batch": "A",
-            "state": "posted",
-            "service": "2026-03-10",
-            "booked": "2026-03-12",
-            "id": "R0006"
-          }
-        ],
-        "mandates": [
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-01-01",
-            "end": "2026-01-31",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "C",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "start": "2026-01-31",
-            "end": "2026-03-12",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "S1",
-                "pool": "R",
-                "weight": 1
-              }
-            ]
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "start": "2026-02-20",
-            "end": "2026-03-22",
-            "revision": 1,
-            "approved": "2026-01-01",
-            "targets": [
-              {
-                "entity": "HQ",
-                "pool": "A",
-                "weight": 1
-              }
-            ]
-          }
-        ]
-      },
-      "old": {
-        "open": [
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "batch": "A",
-            "gl": 2418,
-            "bank": 2397,
-            "age": 111,
-            "gap": 21
-          }
-        ],
-        "cleared": 0,
-        "net": 21,
-        "exposure": 21
-      },
-      "new": {
-        "open": [
-          {
-            "entity": "HQ",
-            "pool": "A",
-            "batch": "A",
-            "gl": -40,
-            "bank": 0,
-            "age": 50,
-            "gap": -40
-          },
-          {
-            "entity": "HQ",
-            "pool": "C",
-            "batch": "A",
-            "gl": -42,
-            "bank": -93,
-            "age": 111,
-            "gap": 51
-          },
-          {
-            "entity": "S1",
-            "pool": "R",
-            "batch": "A",
-            "gl": 2500,
-            "bank": 2490,
-            "age": 66,
-            "gap": 10
-          }
-        ],
-        "cleared": 0,
-        "net": 21,
-        "exposure": 101
       }
     },
     {
@@ -8351,6 +7418,3346 @@
         "net": 0,
         "exposure": 2
       }
+    },
+    {
+      "name": "跨行回流与同余尾差",
+      "before": {
+        "cutoff": "2026-04-01",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 101,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-19",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 51,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-22",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 50,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-22",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": -101,
+            "batch": "A2",
+            "state": "posted",
+            "service": "2026-02-10",
+            "booked": "2026-02-11",
+            "id": "L004"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -1,
+            "batch": "A2",
+            "state": "posted",
+            "service": "2026-01-09",
+            "booked": "2026-02-12",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-04-01",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 101,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-19",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 51,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-22",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 50,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-22",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": -101,
+            "batch": "A2",
+            "state": "posted",
+            "service": "2026-02-10",
+            "booked": "2026-02-11",
+            "id": "L004"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -1,
+            "batch": "A2",
+            "state": "posted",
+            "service": "2026-01-09",
+            "booked": "2026-02-12",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 2
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              },
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 101,
+            "bank": 51,
+            "age": 72,
+            "gap": 50
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A2",
+            "gl": -1,
+            "bank": -101,
+            "age": 49,
+            "gap": 100
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": 50,
+            "age": 69,
+            "gap": -50
+          }
+        ],
+        "cleared": 0,
+        "net": 100,
+        "exposure": 200
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A2",
+            "gl": -1,
+            "bank": -51,
+            "age": 49,
+            "gap": 50
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A2",
+            "gl": 0,
+            "bank": -50,
+            "age": 49,
+            "gap": 50
+          }
+        ],
+        "cleared": 2,
+        "net": 100,
+        "exposure": 100
+      }
+    },
+    {
+      "name": "循环代收无出口",
+      "before": {
+        "cutoff": "2026-04-16",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1451,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-04",
+            "booked": "2026-01-11",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 1590,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-16",
+            "booked": "2026-01-24",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "side": "GL",
+            "fen": 133,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-10",
+            "booked": "2026-01-20",
+            "id": "L003"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": -6,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-04",
+            "id": "L004"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "BANK",
+            "fen": 2,
+            "batch": "B",
+            "state": "posted",
+            "service": "2026-02-19",
+            "booked": "2026-02-26",
+            "id": "L005"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 8,
+            "batch": "B",
+            "state": "posted",
+            "service": "2026-01-21",
+            "booked": "2026-01-31",
+            "id": "L006"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-04-16",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1451,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-04",
+            "booked": "2026-01-11",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 1590,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-16",
+            "booked": "2026-01-24",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "side": "GL",
+            "fen": 133,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-10",
+            "booked": "2026-01-20",
+            "id": "L003"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": -6,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-04",
+            "id": "L004"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "BANK",
+            "fen": 2,
+            "batch": "B",
+            "state": "posted",
+            "service": "2026-02-19",
+            "booked": "2026-02-26",
+            "id": "L005"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 8,
+            "batch": "B",
+            "state": "posted",
+            "service": "2026-01-21",
+            "booked": "2026-01-31",
+            "id": "L006"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 1584,
+            "bank": 0,
+            "age": 95,
+            "gap": 1584
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": -6,
+            "age": 71,
+            "gap": 6
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "B",
+            "gl": 0,
+            "bank": 2,
+            "age": 49,
+            "gap": -2
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "A",
+            "gl": 0,
+            "bank": 1590,
+            "age": 82,
+            "gap": -1590
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "B",
+            "gl": 8,
+            "bank": 0,
+            "age": 75,
+            "gap": 8
+          }
+        ],
+        "cleared": 0,
+        "net": 6,
+        "exposure": 3190
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "B",
+            "gl": 8,
+            "bank": 0,
+            "age": 75,
+            "gap": 8
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "batch": "B",
+            "gl": 0,
+            "bank": 2,
+            "age": 49,
+            "gap": -2
+          }
+        ],
+        "cleared": 1,
+        "net": 6,
+        "exposure": 10
+      }
+    },
+    {
+      "name": "两处闭环合并待查",
+      "before": {
+        "cutoff": "2026-03-24",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 5,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-18",
+            "booked": "2026-01-19",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 2,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-18",
+            "booked": "2026-01-23",
+            "id": "L002"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "BANK",
+            "fen": 1,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-21",
+            "booked": "2026-01-26",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -7,
+            "batch": "F",
+            "state": "posted",
+            "service": "2026-02-08",
+            "booked": "2026-02-09",
+            "id": "L004"
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "side": "BANK",
+            "fen": -4,
+            "batch": "F",
+            "state": "posted",
+            "service": "2026-02-12",
+            "booked": "2026-02-18",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-03-24",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 5,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-18",
+            "booked": "2026-01-19",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 2,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-18",
+            "booked": "2026-01-23",
+            "id": "L002"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "BANK",
+            "fen": 1,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-21",
+            "booked": "2026-01-26",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -7,
+            "batch": "F",
+            "state": "posted",
+            "service": "2026-02-08",
+            "booked": "2026-02-09",
+            "id": "L004"
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "side": "BANK",
+            "fen": -4,
+            "batch": "F",
+            "state": "posted",
+            "service": "2026-02-12",
+            "booked": "2026-02-18",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 2
+              },
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              },
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 5,
+            "bank": 2,
+            "age": 64,
+            "gap": 3
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "F",
+            "gl": -7,
+            "bank": -4,
+            "age": 43,
+            "gap": -3
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": 1,
+            "age": 57,
+            "gap": -1
+          }
+        ],
+        "cleared": 0,
+        "net": -1,
+        "exposure": 7
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "A",
+            "gl": 3,
+            "bank": 1,
+            "age": 64,
+            "gap": 2
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "F",
+            "gl": -3,
+            "bank": 0,
+            "age": 43,
+            "gap": -3
+          }
+        ],
+        "cleared": 2,
+        "net": -1,
+        "exposure": 5
+      }
+    },
+    {
+      "name": "长期滚动留存与最终划拨",
+      "before": {
+        "cutoff": "2026-03-07",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 900001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-08",
+            "booked": "2026-01-09",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 300000,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-08",
+            "booked": "2026-01-10",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 600001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-08",
+            "booked": "2026-01-19",
+            "id": "L003"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -31765,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-21",
+            "id": "L004"
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "side": "BANK",
+            "fen": -31764,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-10",
+            "booked": "2026-01-15",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-03-07",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 900001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-08",
+            "booked": "2026-01-09",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 300000,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-08",
+            "booked": "2026-01-10",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 600001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-08",
+            "booked": "2026-01-19",
+            "id": "L003"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -31765,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-21",
+            "id": "L004"
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "side": "BANK",
+            "fen": -31764,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-10",
+            "booked": "2026-01-15",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 9997
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              },
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 9999
+              },
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 900001,
+            "bank": 300000,
+            "age": 57,
+            "gap": 600001
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": -31765,
+            "bank": 600001,
+            "age": 47,
+            "gap": -631766
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "A",
+            "gl": 0,
+            "bank": -31764,
+            "age": 51,
+            "gap": 31764
+          }
+        ],
+        "cleared": 0,
+        "net": -1,
+        "exposure": 1263531
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "A",
+            "gl": -31765,
+            "bank": -31764,
+            "age": 51,
+            "gap": -1
+          }
+        ],
+        "cleared": 2,
+        "net": -1,
+        "exposure": 1
+      }
+    },
+    {
+      "name": "多入口与跨池委托",
+      "before": {
+        "cutoff": "2026-04-12",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 221992,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-17",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 221992,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-20",
+            "id": "L002"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "GL",
+            "fen": -3130,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-30",
+            "booked": "2026-02-18",
+            "id": "L003"
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "side": "BANK",
+            "fen": -3344,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-19",
+            "id": "L004"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 39,
+            "batch": "03",
+            "state": "posted",
+            "service": "2026-02-10",
+            "booked": "2026-02-12",
+            "id": "L005"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 49,
+            "batch": "03",
+            "state": "posted",
+            "service": "2026-02-10",
+            "booked": "2026-02-14",
+            "id": "L006"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-04-12",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 221992,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-17",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 221992,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-13",
+            "booked": "2026-01-20",
+            "id": "L002"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "GL",
+            "fen": -3130,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-30",
+            "booked": "2026-02-18",
+            "id": "L003"
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "side": "BANK",
+            "fen": -3344,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-19",
+            "id": "L004"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 39,
+            "batch": "03",
+            "state": "posted",
+            "service": "2026-02-10",
+            "booked": "2026-02-12",
+            "id": "L005"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 49,
+            "batch": "03",
+            "state": "posted",
+            "service": "2026-02-10",
+            "booked": "2026-02-14",
+            "id": "L006"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 7
+              },
+              {
+                "entity": "TR",
+                "pool": "09",
+                "weight": 3
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 3
+              },
+              {
+                "entity": "TR",
+                "pool": "09",
+                "weight": 7
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 4
+              },
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 17
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              },
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 7
+              },
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 8
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 3
+              },
+              {
+                "entity": "TR",
+                "pool": "09",
+                "weight": 9
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 11
+              },
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 27
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "03",
+            "gl": 0,
+            "bank": 49,
+            "age": 57,
+            "gap": -49
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 221992,
+            "bank": -3344,
+            "age": 85,
+            "gap": 225336
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": -3130,
+            "bank": 221992,
+            "age": 82,
+            "gap": -225122
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "03",
+            "gl": 39,
+            "bank": 0,
+            "age": 59,
+            "gap": 39
+          }
+        ],
+        "cleared": 0,
+        "net": 204,
+        "exposure": 450546
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "03",
+            "gl": 11,
+            "bank": 21,
+            "age": 59,
+            "gap": -10
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 92076,
+            "bank": 57619,
+            "age": 85,
+            "gap": 34457
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "03",
+            "gl": 4,
+            "bank": 10,
+            "age": 59,
+            "gap": -6
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 45313,
+            "bank": 89602,
+            "age": 85,
+            "gap": -44289
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "03",
+            "gl": 24,
+            "bank": 18,
+            "age": 59,
+            "gap": 6
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "A",
+            "gl": 81473,
+            "bank": 71427,
+            "age": 85,
+            "gap": 10046
+          }
+        ],
+        "cleared": 0,
+        "net": 204,
+        "exposure": 88814
+      }
+    },
+    {
+      "name": "月中换约与到期恢复",
+      "before": {
+        "cutoff": "2026-03-17",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 9055,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-30",
+            "booked": "2026-02-02",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 9112,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-03",
+            "id": "L002"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1300,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-02-01",
+            "booked": "2026-03-03",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 1260,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-01",
+            "booked": "2026-03-04",
+            "id": "L004"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1090,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-02",
+            "booked": "2026-03-06",
+            "id": "L005"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 871,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-06",
+            "booked": "2026-03-14",
+            "id": "L006"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 249,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-02",
+            "booked": "2026-03-18",
+            "id": "L007"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -2300,
+            "batch": "A",
+            "state": "void",
+            "service": "2026-01-28",
+            "booked": "2026-02-08",
+            "id": "L008"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-03-17",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 9055,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-30",
+            "booked": "2026-02-02",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 9112,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-03",
+            "id": "L002"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1300,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-02-01",
+            "booked": "2026-03-03",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 1260,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-01",
+            "booked": "2026-03-04",
+            "id": "L004"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1090,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-02",
+            "booked": "2026-03-06",
+            "id": "L005"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 871,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-06",
+            "booked": "2026-03-14",
+            "id": "L006"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 249,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-02",
+            "booked": "2026-03-18",
+            "id": "L007"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": -2300,
+            "batch": "A",
+            "state": "void",
+            "service": "2026-01-28",
+            "booked": "2026-02-08",
+            "id": "L008"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 2
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              },
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-31",
+            "end": "2026-03-02",
+            "revision": 3,
+            "approved": "2026-03-09",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-02-01",
+            "end": "2026-03-02",
+            "revision": 2,
+            "approved": "2026-03-17",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-02-01",
+            "end": "2026-03-02",
+            "revision": 4,
+            "approved": "2026-03-18",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-03-02",
+            "end": "2026-04-01",
+            "revision": 5,
+            "approved": "2026-03-17",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              },
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 10145,
+            "bank": 1260,
+            "age": 43,
+            "gap": 8885
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 1300,
+            "bank": 9983,
+            "age": 42,
+            "gap": -8683
+          }
+        ],
+        "cleared": 0,
+        "net": 202,
+        "exposure": 17568
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "A",
+            "gl": 1736,
+            "bank": 1783,
+            "age": 14,
+            "gap": -47
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 5182,
+            "bank": 348,
+            "age": 43,
+            "gap": 4834
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 4527,
+            "bank": 9112,
+            "age": 43,
+            "gap": -4585
+          }
+        ],
+        "cleared": 0,
+        "net": 202,
+        "exposure": 9466
+      }
+    },
+    {
+      "name": "回流部分转入待查",
+      "before": {
+        "cutoff": "2026-04-26",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 10,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-05",
+            "booked": "2026-01-08",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 10,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-05",
+            "booked": "2026-01-16",
+            "id": "L002"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "BANK",
+            "fen": 42,
+            "batch": "C",
+            "state": "posted",
+            "service": "2026-01-10",
+            "booked": "2026-01-17",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 2,
+            "batch": "C",
+            "state": "posted",
+            "service": "2026-03-10",
+            "booked": "2026-03-26",
+            "id": "L004"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 6,
+            "batch": "C",
+            "state": "posted",
+            "service": "2026-03-08",
+            "booked": "2026-03-13",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-04-26",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 10,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-05",
+            "booked": "2026-01-08",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 10,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-05",
+            "booked": "2026-01-16",
+            "id": "L002"
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "side": "BANK",
+            "fen": 42,
+            "batch": "C",
+            "state": "posted",
+            "service": "2026-01-10",
+            "booked": "2026-01-17",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 2,
+            "batch": "C",
+            "state": "posted",
+            "service": "2026-03-10",
+            "booked": "2026-03-26",
+            "id": "L004"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 6,
+            "batch": "C",
+            "state": "posted",
+            "service": "2026-03-08",
+            "booked": "2026-03-13",
+            "id": "L005"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              },
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 3
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 2
+              },
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 10,
+            "bank": 0,
+            "age": 108,
+            "gap": 10
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "C",
+            "gl": 2,
+            "bank": 0,
+            "age": 31,
+            "gap": 2
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": 10,
+            "age": 100,
+            "gap": -10
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "C",
+            "gl": 0,
+            "bank": 42,
+            "age": 99,
+            "gap": -42
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "C",
+            "gl": 6,
+            "bank": 0,
+            "age": 44,
+            "gap": 6
+          }
+        ],
+        "cleared": 0,
+        "net": -34,
+        "exposure": 70
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "A",
+            "gl": 3,
+            "bank": 7,
+            "age": 108,
+            "gap": -4
+          },
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "C",
+            "gl": 7,
+            "bank": 21,
+            "age": 99,
+            "gap": -14
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 7,
+            "bank": 3,
+            "age": 108,
+            "gap": 4
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "C",
+            "gl": 1,
+            "bank": 21,
+            "age": 99,
+            "gap": -20
+          }
+        ],
+        "cleared": 0,
+        "net": -34,
+        "exposure": 42
+      }
+    },
+    {
+      "name": "多层尾款回流的近似平分",
+      "before": {
+        "cutoff": "2026-03-02",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 100001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-28",
+            "booked": "2026-01-30",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 50000,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-28",
+            "booked": "2026-02-08",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 50001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-29",
+            "booked": "2026-02-05",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": -1,
+            "batch": "D",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-11",
+            "id": "L004"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-03-02",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 100001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-28",
+            "booked": "2026-01-30",
+            "id": "L001"
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "side": "BANK",
+            "fen": 50000,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-28",
+            "booked": "2026-02-08",
+            "id": "L002"
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "side": "BANK",
+            "fen": 50001,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-01-29",
+            "booked": "2026-02-05",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": -1,
+            "batch": "D",
+            "state": "posted",
+            "service": "2026-01-31",
+            "booked": "2026-02-11",
+            "id": "L004"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 4999
+              },
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 5000
+              },
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9999
+              },
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9999
+              },
+              {
+                "entity": "HQ",
+                "pool": "07",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9999
+              },
+              {
+                "entity": "TR",
+                "pool": "09",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9999
+              },
+              {
+                "entity": "HQ",
+                "pool": "11",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "11",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9999
+              },
+              {
+                "entity": "NE",
+                "pool": "05",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "NE",
+            "pool": "05",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              },
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              },
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 9998
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 100001,
+            "bank": 50000,
+            "age": 31,
+            "gap": 50001
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "D",
+            "gl": 0,
+            "bank": -1,
+            "age": 19,
+            "gap": 1
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": 50001,
+            "age": 25,
+            "gap": -50001
+          }
+        ],
+        "cleared": 0,
+        "net": 1,
+        "exposure": 100003
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "D",
+            "gl": 0,
+            "bank": -1,
+            "age": 19,
+            "gap": 1
+          }
+        ],
+        "cleared": 2,
+        "net": 1,
+        "exposure": 1
+      }
+    },
+    {
+      "name": "暂挂清算后保留原账户",
+      "before": {
+        "cutoff": "2026-03-02",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1006,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-02-28",
+            "booked": "2026-03-02",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 1006,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-01",
+            "booked": "2026-03-02",
+            "id": "L002"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 307,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-02-08",
+            "booked": "2026-02-16",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1006,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-02",
+            "booked": "2026-03-03",
+            "id": "L004"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "cutoff": "2026-03-02",
+        "entries": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1006,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-02-28",
+            "booked": "2026-03-02",
+            "id": "L001"
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "side": "BANK",
+            "fen": 1006,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-01",
+            "booked": "2026-03-02",
+            "id": "L002"
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "side": "GL",
+            "fen": 307,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-02-08",
+            "booked": "2026-02-16",
+            "id": "L003"
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "side": "GL",
+            "fen": 1006,
+            "batch": "A",
+            "state": "posted",
+            "service": "2026-03-02",
+            "booked": "2026-03-03",
+            "id": "L004"
+          }
+        ],
+        "mandates": [
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "NW",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "HQ",
+            "pool": "07",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "01",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "TR",
+            "pool": "09",
+            "start": "2026-01-01",
+            "end": "2026-05-31",
+            "revision": 1,
+            "approved": "2026-01-01",
+            "targets": [
+              {
+                "entity": "HQ",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "NE",
+            "pool": "04",
+            "start": "2026-03-02",
+            "end": "2026-04-01",
+            "revision": 2,
+            "approved": "2026-03-02",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "04",
+            "start": "2026-03-02",
+            "end": "2026-04-01",
+            "revision": 2,
+            "approved": "2026-03-02",
+            "targets": [
+              {
+                "entity": "NE",
+                "pool": "04",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "entity": "SE",
+            "pool": "02",
+            "start": "2026-01-01",
+            "end": "2026-04-01",
+            "revision": 3,
+            "approved": "2026-03-03",
+            "targets": [
+              {
+                "entity": "SE",
+                "pool": "02",
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      "old": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 1006,
+            "bank": 0,
+            "age": 0,
+            "gap": 1006
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": 1006,
+            "age": 0,
+            "gap": -1006
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "A",
+            "gl": 307,
+            "bank": 0,
+            "age": 14,
+            "gap": 307
+          }
+        ],
+        "cleared": 0,
+        "net": 307,
+        "exposure": 2319
+      },
+      "new": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 1006,
+            "bank": 0,
+            "age": 0,
+            "gap": 1006
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 0,
+            "bank": 1006,
+            "age": 0,
+            "gap": -1006
+          },
+          {
+            "entity": "NW",
+            "pool": "01",
+            "batch": "A",
+            "gl": 307,
+            "bank": 0,
+            "age": 14,
+            "gap": 307
+          }
+        ],
+        "cleared": 0,
+        "net": 307,
+        "exposure": 2319
+      }
     }
   ],
   "negatives": [
@@ -8613,6 +11020,167 @@
         "cleared": 0,
         "net": -6668,
         "exposure": 13534
+      }
+    },
+    {
+      "name": "将首次回流的部分直接挂入待查",
+      "index": 9,
+      "wrong": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "A",
+            "gl": 22,
+            "bank": 0,
+            "age": 72,
+            "gap": 22
+          },
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "A2",
+            "gl": 0,
+            "bank": -22,
+            "age": 49,
+            "gap": 22
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 45,
+            "bank": 51,
+            "age": 72,
+            "gap": -6
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A2",
+            "gl": -1,
+            "bank": -45,
+            "age": 49,
+            "gap": 44
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 34,
+            "bank": 50,
+            "age": 72,
+            "gap": -16
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A2",
+            "gl": 0,
+            "bank": -34,
+            "age": 49,
+            "gap": 34
+          }
+        ],
+        "cleared": 0,
+        "net": 100,
+        "exposure": 144
+      }
+    },
+    {
+      "name": "按记账日套用回流协议",
+      "index": 14,
+      "wrong": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "A",
+            "gl": 10271,
+            "bank": 10139,
+            "age": 43,
+            "gap": 132
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 1174,
+            "bank": 1104,
+            "age": 14,
+            "gap": 70
+          }
+        ],
+        "cleared": 0,
+        "net": 202,
+        "exposure": 202
+      }
+    },
+    {
+      "name": "把待查份额分回可结算户",
+      "index": 15,
+      "wrong": {
+        "open": [
+          {
+            "entity": "HOLD",
+            "pool": "SUSPENSE",
+            "batch": "C",
+            "gl": 6,
+            "bank": 0,
+            "age": 44,
+            "gap": 6
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "C",
+            "gl": 2,
+            "bank": 42,
+            "age": 99,
+            "gap": -40
+          }
+        ],
+        "cleared": 1,
+        "net": -34,
+        "exposure": 46
+      }
+    },
+    {
+      "name": "尾差近似相同即视为并列",
+      "index": 16,
+      "wrong": {
+        "open": [
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "A",
+            "gl": 50001,
+            "bank": 50000,
+            "age": 31,
+            "gap": 1
+          },
+          {
+            "entity": "HQ",
+            "pool": "01",
+            "batch": "D",
+            "gl": 0,
+            "bank": -1,
+            "age": 19,
+            "gap": 1
+          },
+          {
+            "entity": "HQ",
+            "pool": "02",
+            "batch": "A",
+            "gl": 50000,
+            "bank": 50001,
+            "age": 31,
+            "gap": -1
+          }
+        ],
+        "cleared": 0,
+        "net": 1,
+        "exposure": 3
       }
     }
   ]
