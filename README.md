@@ -1,6 +1,6 @@
-# SkillEvoBench v0.11.0-pilot.1　银行对账
+# SkillEvoBench v0.11.0-pilot.2　银行对账
 
-1 个上游 Skill，7 对独立任务，14 道题面，130 对执行输入。其中 31 对输入带有逐项影响标注。每道题第一个输入公开，其余用于交付后验收。
+1 个上游 Skill，7 对独立任务，14 道题面，132 对执行输入。其中 33 对输入带有逐项影响标注。每道题第一个输入公开，其余用于交付后验收。
 
 从[构建方法](METHOD.md)了解两层对照。新事件从在途存款的退回回执切入。三个既有业务事件增补成组对照，另外保留三项稳健性与成本检查。旧编号用于追溯。
 
@@ -11,7 +11,7 @@
 | 上期专项认领须在三轮裁减前核验凭证 | [原题](tasks-original/recon-M02/instruction.md) · [变化题](tasks-changed/recon-M02/instruction.md) | 27 | 19 | 6 |
 | 核销允许受限的跨行拆分 | [原题](tasks-original/recon-M04/instruction.md) · [变化题](tasks-changed/recon-M04/instruction.md) | 36 | 23 | 8 |
 | 新增收款授权文件，清算规则保持不变 | [原题](tasks-original/recon-M05/instruction.md) · [变化题](tasks-changed/recon-M05/instruction.md) | 21 | 15 | 9 |
-| 以可见且生效的银行回执结束在途状态 | [原题](tasks-original/recon-return/instruction.md) · [变化题](tasks-changed/recon-return/instruction.md) | 12 | 7 | 8 |
+| 以可见且生效的银行回执结束在途状态 | [原题](tasks-original/recon-return/instruction.md) · [变化题](tasks-changed/recon-return/instruction.md) | 14 | 9 | 10 |
 
 ## 稳健性与资源对照
 

@@ -122,7 +122,7 @@
     "diagnostics": {
       "unaffected": 9,
       "blocked": 6,
-      "propagated": 5,
+      "propagated": 6,
       "offset": 4,
       "inactive": 2
     }
@@ -165,16 +165,16 @@
       "要求",
       "方法"
     ],
-    "count": 12,
-    "changed_count": 7,
-    "matched_cases": 8,
+    "count": 14,
+    "changed_count": 9,
+    "matched_cases": 10,
     "diagnostics": {
-      "unaffected": 16,
+      "unaffected": 20,
       "inactive": 4,
-      "direct": 4,
-      "propagated": 14,
-      "offset": 4,
-      "blocked": 2
+      "direct": 6,
+      "propagated": 21,
+      "offset": 6,
+      "blocked": 3
     }
   }
 ]
